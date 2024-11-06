@@ -4,7 +4,7 @@
 
   export let data: PageData;
   function changeWindow(location: string) {
-    goto("/"+location)
+    goto("/lesson/"+location)
   }
   function preloadlesson(lesson: string) {
     console.log(lesson);
@@ -15,7 +15,7 @@
 
 <div class="center">
   {#each data.lectures as lesson}
-    <button class="edublock" on:mouseenter={()=>preloadlesson(lesson)} on:click={() => changeWindow(lesson)}>{lesson}</button>
+    <button class="edublock" on:click={() => changeWindow(lesson)}>{lesson}</button>
   {/each}
 </div>
 
