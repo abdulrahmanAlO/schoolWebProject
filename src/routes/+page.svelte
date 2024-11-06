@@ -21,11 +21,12 @@
 
 <style>
   div.center {
+    margin-top: 13em;
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
     align-items: center;
     gap: 10px;
-    height: 1000px;
   }
   button.edublock {
     border: 0;
@@ -38,8 +39,12 @@
     padding: 20px;
     padding-top: 40px;
     padding-bottom: 40px;
+
+    width: 20em;    
+    height: 7em;
+    
+    
     background-color: cornflowerblue;
-    height: fit-content;
     cursor: pointer;
     font-size: larger;
   }
