@@ -4,6 +4,7 @@ type lecturejson = {
         "Thema":string,
         "Beispiel": string,
         "Uebungsaufgaben": string[],
+        "Loesungen": string[],
         "Verweis": string,
         "Erklaerung"?: string,
         "Formel"?: string
