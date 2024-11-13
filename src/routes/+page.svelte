@@ -36,11 +36,11 @@
 
 
 
-<div class="card-container">
+<!-- <div class="card-container">
   <a href="#" class="card">falsh</a>
   <a href="#" class="card1">richig</a>
   <a href="#" class="card2">noch nicht gemacht</a>
-</div>
+</div> -->
 
 
 <style>
