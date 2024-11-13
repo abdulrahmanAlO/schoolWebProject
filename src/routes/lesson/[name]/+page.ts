@@ -1,9 +1,6 @@
 import type { PageLoad } from "./$types";
-export const load: PageLoad = async ({params, fetch}) => {
-    let lectures: lecturejson = await fetch("/lecture.json").then(r=> r.json());
+export const load: PageLoad = async ({params, fetch, }) => {
     let lessonName = params.name
-    let lesson = lectures[lessonName]
-    console.log(lesson);
     
-    return {lessonName: lessonName, lesson: lesson}
+    return {lessonName: lessonName}
 };
