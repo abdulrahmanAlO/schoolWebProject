@@ -1,0 +1,53 @@
+{
+    "1":{
+        "Name": "sum"
+    },
+    "2":{
+        "Name": "sub"
+    },
+    "3":{
+        "Name": "mult"
+    },
+    "4":{
+        "Name": "div"
+    },
+    "5":{
+        "Name": "fraction"
+    },
+    "6":{
+        "Name": "fraction shorten/expanden"
+    },
+    "7": {
+        "Name": "squares and rectangles"
+    },
+    "8":{
+        "Name": "circumference"
+    },
+    "9":{
+        "Name": "area"
+    },
+    "10":{
+        "Name": "circumference circles"
+    },
+    "11":{
+        "Name": "volume of cuboid"
+    },
+    "12":{
+        "Name": "number splitting"
+    },
+    "13":{
+        "Name": "number rounding"
+    },
+    "14":{
+        "Name": "percentages"
+    },
+    "15":{
+        "Name": "interest rate"
+    },
+    "16":{
+        "Name": "propablity"
+    },
+    "17":{
+        "Name": "circle diagram"
+    }
+}
