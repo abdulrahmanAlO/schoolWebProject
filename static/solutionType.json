@@ -1,0 +1,14 @@
+{
+    "1":{
+        "op": "str_comp"
+    },
+    "2":{
+        "op": "part"
+    },
+    "3":{
+        "op": "split_decimal"
+    },
+    "4":{
+        "op": "chart"
+    }
+}

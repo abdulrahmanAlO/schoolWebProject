@@ -1,118 +1,118 @@
 {
     "1": {
         "Typ": "1",
-        "Loesungen": "16215"
+        "Loesung": "16215"
     },
     "2":{
-        "Typ": "2",
-        "Loesungen": "3287"
+        "Typ": "1",
+        "Loesung": "3287"
     },
     "3":{
-        "Typ": "3",
-        "Loesungen" : "10936"
+        "Typ": "1",
+        "Loesung" : "10936"
     },
     "4":{
-        "Typ": "4",
+        "Typ": "1",
         "Loesung": "80"
     },
     "5": {
-        "Typ": "5",
-        "Loesungen": "4/5"
+        "Typ": "2",
+        "Loesung": [4, 5]
     },
     "6":{
-        "Typ": "5",
-        "Loesungen": "2/7"
+        "Typ": "2",
+        "Loesung": [2, 7]
     },
     "7":{
-        "Typ": "6",
-        "Loesungen": "2/3"
+        "Typ": "2",
+        "Loesung": [2, 3]
     },
     "8":{
-        "Typ": "6",
-        "Loesungen": "5/15"
+        "Typ": "2",
+        "Loesung": [1, 3]
     },
     "9":{
-        "Typ": "7",
+        "Typ": "1",
         "Loesung": "16"
     },
     "10":{
-        "Typ": "7",
+        "Typ": "1",
         "Loesung": "14"
     },
     "11":{
-        "Typ": "8",
+        "Typ": "1",
         "Loesung": "24"
     },
     "12":{
-        "Typ": "8",
+        "Typ": "1",
         "Loesung": "24"
     },
     "13":{
-        "Typ": "9",
+        "Typ": "1",
         "Loesung": "20"
     },
     "14":{
-        "Typ": "9",
+        "Typ": "1",
         "Loesung": "35"
     },
     "15":{
-        "Typ": "10",
+        "Typ": "1",
         "Loesung": "25.12"
     },
     "16":{
-        "Typ": "10",
+        "Typ": "1",
         "Loesung": "31.4"
     },
     "17":{
-        "Typ": "11",
+        "Typ": "1",
         "Loesung": "24"
     },
     "18":{
-        "Typ": "11",
+        "Typ": "1",
         "Loesung": "72"
     },
     "19":{
-        "Typ": "11",
-        "Loesung": "7 x 100 + 3 x 10 + 2 x 1 + 4 x 0.1 + 5 x 0.01"
+        "Typ": "3",
+        "Loesung": [100, 7,3, 2, 4, 5]
     },
     "20":{
-        "Typ": "12",
-        "Loesungen": "5 x 10 + 6 x 1 + 7 x 0.1 + 8 x 0.01 + 9 x 0.001"
+        "Typ": "3",
+        "Loesung": [10, 5, 6, 7, 8, 9]
     },
     "21":{
-        "Typ": "12",
-        "Loesungen": "2.85"
+        "Typ": "1",
+        "Loesung": "2.85"
     },
     "22":{
-        "Typ": "12",
-        "Loesungen": "7.2"
+        "Typ": "1",
+        "Loesung": "7.2"
     },
     "23":{
-        "Typ": "13",
-        "Loesungen": "50"
+        "Typ": "1",
+        "Loesung": "50"
     },
     "24":{
-        "Typ": "13",
-        "Loesungen": "25"
+        "Typ": "1",
+        "Loesung": "25"
     },
     "25":{
-        "Typ": "14",
-        "Loesungen": "160"
+        "Typ": "1",
+        "Loesung": "160"
     },
     "26":{
-        "Typ": "14",
-        "Loesungen": "45"
+        "Typ": "1",
+        "Loesung": "45"
     },
     "27":{
-        "Typ": "15",
-        "Loesungen": "3/6"
+        "Typ": "2",
+        "Loesung": [1, 2]
     },
     "28":{
-        "Typ": "15",
-        "Loesungen": "26/52"
+        "Typ": "2",
+        "Loesung": [1, 2]
     },
     "29":{
-        "Typ": "16",
-        "Loesungen": ""
+        "Typ": "4",
+        "Loesung": [30, 40, 20, 10]
     }
 }

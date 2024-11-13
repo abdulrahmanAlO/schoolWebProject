@@ -1,21 +1,18 @@
 <script lang="ts">
-  import { goto, preloadData } from "$app/navigation";
+  import { goto } from "$app/navigation";
   import type { PageData } from "./$types";
 
-  export let data: PageData;
+  let {data}: {data: PageData} = $props();
+  let lectureKeys = Object.keys(data.lectures)
   function changeWindow(location: string) {
     goto("/lesson/" + location);
   }
-  function preloadlesson(lesson: string) {
-    console.log(lesson);
 
-    preloadData(lesson);
-  }
 </script>
 
 <div class="center">
-  {#each data.lectures as lesson}
-    <button class="edublock" on:click={() => changeWindow(lesson)}
+  {#each lectureKeys as lesson}
+    <button class="edublock" onclick={() => changeWindow(lesson)}
       >{lesson}</button
     >
   {/each}
