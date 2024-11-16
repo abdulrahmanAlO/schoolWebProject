@@ -1,33 +1,69 @@
 // place files you want to import through the `$lib` alias in this folder.
 interface lecturejson {
-  [key: string]: lecture
-};
+  [key: string]: lecture;
+}
 
 interface solutionjson {
-    [key: number]: solution
+  [key: number]: solution;
 }
 
 interface solutionTypejson {
-    [key: number]: solutionType
+  [key: number]: solutionType;
 }
 
 interface lecture {
-  Thema: string;
-  Beispiel: string;
-  Uebungsaufgaben: string[];
-  Loesungen: string[];
-  Verweis: string;
-  Erklaerung?: string;
-  Formel?: string;
-};
+  Header: string;
+  Topic: string;
+  Example: string;
+  Assignments: string[];
+  Solutions: string[];
+  ReferTo: string;
+  Description?: string;
+  Formula?: string;
+}
+interface lectureReferTo {
+  text: string;
+  id: number;
+}
 
 interface solution {
-    Typ: string,
-    Loesung: string | number[]
+  Typ: string;
+  Loesung: string | number[];
 }
 
 interface solutionType {
-    op: solutionOpType
+  op: solutionOpType;
 }
 
 type solutionOpType = "str_comp" | "part" | "split_decimal" | "chart";
+
+interface keys {
+  Descripton: {
+    de: "Beschreibung";
+    en: "Description";
+  };
+  Example: {
+    de: "Beispiel";
+    en: "Example";
+  };
+  Assignments: {
+    de: { title: string; solve: string };
+    en: { title: string; solve: string };
+  };
+  Verweis: {
+    de: "Verweis";
+    en: "Refer to";
+  };
+  Formula: {
+    de: "Formel";
+    en: "Formula";
+  };
+  password: {
+    de: ["Bitte Passwort eingeben", "Zugang prüfen"];
+    en: ["Enter password", "verify"];
+  };
+  solutions: {
+    de: string;
+    en: string;
+  };
+}

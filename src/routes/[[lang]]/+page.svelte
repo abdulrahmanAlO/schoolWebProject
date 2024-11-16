@@ -1,19 +1,20 @@
 <script lang="ts">
   import { goto } from "$app/navigation";
+  import { lang } from "$lib/stores/lang.svelte";
   import type { PageData } from "./$types";
 
   let {data}: {data: PageData} = $props();
-  let lectureKeys = Object.keys(data.lectures)
+  let lectureIds = $derived(Object.keys(data.lectures))
   function changeWindow(location: string) {
-    goto("/lesson/" + location);
+    goto("/"+$lang+"/lesson/" + location);
   }
 
 </script>
 
 <div class="center">
-  {#each lectureKeys as lesson}
-    <button class="edublock" onclick={() => changeWindow(lesson)}
-      >{lesson}</button
+  {#each lectureIds as lecture_id}
+    <button class="edublock" onclick={() => changeWindow(lecture_id)}
+      >{data.lectures[lecture_id].Topic}</button
     >
   {/each}
 </div>

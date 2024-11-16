@@ -1,0 +1,182 @@
+{
+  "1": {
+    "Header": "Addition and subtraction of large numbers",
+    "Topic": "Arithmetic with large numbers (addition and subtraction)",
+    "Description": "When adding and subtracting large numbers, it helps to write the numbers one below the other in the correct order.",
+    "Example": "7421 + 5634 = 13.055 and 9876 - 1234 = 8642",
+    "Assignments": ["1. 6342 + 9873 = ?", "4521 - 1234 = ?"],
+    "Solutions": ["1", "2"],
+    "ReferTo": {
+      "text": "Also take a look at multiplication and division",
+      "id": 2
+    }
+  },
+  "2": {
+    "Header": "Multiplication and division",
+    "Topic": "Arithmetic with large numbers (multiplication and division)",
+    "Description": "When multiplying and dividing large numbers, it is important to proceed step by step. Use the multiplication tables as a basis",
+    "Example": "234 x 12 = 2808 and 144 / 12 = 12",
+    "Assignments": ["1. 432 x 23 = ?", "2. 560 / 7 = ?"],
+    "Solutions": ["3", "4"],
+    "ReferTo": {
+      "text": "Review the basics of addition and subtraction",
+      "id": 1
+    }
+  },
+  "3": {
+    "Header": "Fractions: Introduction",
+    "Topic": "Fundamentals of fractions",
+    "Description": "A fraction is a part of a whole. The numerator is at the top and the denominator at the bottom",
+    "Example": "1/2 + 1/4 = 3/4",
+    "Assignments": ["3/5 + 1/5 = ?", "4/7 - 2/7 = ?"],
+    "Solutions": ["5", "6"],
+    "ReferTo": { "text": "Consolidation of fractions", "id": 4 }
+  },
+  "4": {
+    "Header": "Extend and shorten fractions",
+    "Topic": "Extend and shorten fractions",
+    "Description": "To expand, multiply the numerator and denominator by the same number. To shorten, divide by the greatest common divisor",
+    "Example": "2/4 = 1/2 and 3/6 = 1/2",
+    "Assignments": ["Shorten 6/9 with 3", "Extend 1/3 with 5"],
+    "Solutions": ["7", "8"],
+    "ReferTo": {
+      "text": "Linked to addition and subtraction of fractions",
+      "id": 3
+    }
+  },
+  "5": {
+    "Header": "Geometry: Rectangles and squares",
+    "Topic": "Calculation of areas",
+    "Description": "The area of a rectangle or square is calculated by length x width",
+    "Formula": "A = l x w",
+    "Example": "Rectangle with l = 5 cm and w = 3 cm: A = 5 x 3 = 15 cm2",
+    "Assignments": [
+      "A square with side length 4 cm - calculate the area.",
+      "A rectangle with l = 7 cm and b = 2 cm - calculate the area."
+    ],
+    "Solutions": ["9", "10"],
+    "ReferTo": { "text": "Next step: Circumference of figures", "id": 6 }
+  },
+  "6": {
+    "Header": "Geometry: Circumference of figures",
+    "Topic": "Calculating the perimeter of rectangles and squares",
+    "Formula": "U = 2 x (length + width)",
+    "Example": "Rectangle with l = 5 cm and w = 3 cm: U = 2 x (5 + 3) = 16 c",
+    "Assignments": [
+      "Calculate the circumference of a square with a = 6 cm.",
+      "Rectangle: l = 8 cm, w = 4 cm."
+    ],
+    "Solutions": ["11", "12"],
+    "ReferTo": { "text": "See area of triangles", "id": 7 }
+  },
+  "7": {
+    "Header": "Geometry: Area of triangles",
+    "Topic": "Area calculation for triangles",
+    "Formula": "A = (1/2) x baseline x height",
+    "Example": "A triangle with a base line of 6 cm and a height of 4 cm: A = (1/2) x 6 x 4 = 12cm2",
+    "Assignments": [
+      "Base line = 8 cm, height = 5 cm",
+      "Base line = 10 cm, height = 7 cm"
+    ],
+    "Solutions": ["13", "14"],
+    "ReferTo": { "text": "See circles: Circumference and area", "id": 8 }
+  },
+  "8": {
+    "Header": "Geometry: Circles",
+    "Topic": "Circumference and area of a circle",
+    "Formula": "U = 2 x pi x r and A = pi x r^2",
+    "Example": "Circle with r = 3 cm: U = 2 x 3.14 x 3 = 18.84 cm and A = 3.14 x 9 = 28.26 cm2",
+    "Assignments": [
+      "Radius = 4 cm: Calculate the circumference",
+      "Radius = 5 cm: Calculate the area"
+    ],
+    "Solutions": ["15", "16"],
+    "ReferTo": { "text": "See Volume of cuboids", "id": 9 }
+  },
+  "9": {
+    "Header": "Geometry: Volume of cuboids",
+    "Topic": "Volume calculation for cuboids",
+    "Formula": "V = length x width x height",
+    "Example": "A cuboid with l = 5 cm, w = 3 cm and h = 2 cm: V = 5 x 3 x 2 = 30 cm3",
+    "Assignments": ["l = 4, w = 3, h = 2 cm", "l = 6, w = 4, h = 3 cm"],
+    "Solutions": ["17", "18"],
+    "ReferTo": { "text": "See introduction to the decimal system", "id": 10 }
+  },
+  "10": {
+    "Header": "Decimalsystem: Introduction",
+    "Topic": "Basic concepts of the decimal system",
+    "Formula": "",
+    "Example": "The decimal system uses the base 10. Each digit represents a power of 10.",
+    "Assignments": [
+      "Decompose 732.45 into its components",
+      "What does the number 56.789 mean in the decimal system?"
+    ],
+    "Solutions": ["19", "20"],
+    "ReferTo": { "text": "Continue with rounding decimal numbers", "id": 11 }
+  },
+  "11": {
+    "Header": "Decimal system: Rounding",
+    "Topic": "Round decimal numbers to a specific digit",
+    "Formula": "Always round up or down to the next number, depending on whether the number is above or below 5.",
+    "Example": "3.146 rounded to two decimal places is: 3.15",
+    "Assignments": [
+      "Round 2,849 to two decimal places",
+      "Round 7,235 to one decimal place"
+    ],
+    "Solutions": ["21", "22"],
+    "ReferTo": { "text": "See Percentage calculation: Introduction", "id": 12 }
+  },
+  "12": {
+    "Header": "Percentage calculation: Introduction",
+    "Topic": "Basic percentage calculation",
+    "Formula": "Percentage = (part / whole) x 100",
+    "Example": "20 out of 100 students have an A: (20/100) x 100 = 20%",
+    "Assignments": [
+      "Calculate what 25% of 200 is",
+      "If 15 out of 60 students do sports, what percentage is that?"
+    ],
+    "Solutions": ["23", "24"],
+    "ReferTo": { "text": "More in-depth interest calculation", "id": 13 }
+  },
+  "13": {
+    "Header": "Interest calculation",
+    "Topic": "Simple Interest calculation",
+    "Formula": "Interest = (Capital x Interest Rate x Time) / 100",
+    "Example": "A capital of 1000 euros at 5% interest for 1 year: Interest = (1000 x 5 x 1) / 100 = 50 euros",
+    "Assignments": [
+      "Capital = 2000 euros, Interest Rate = 4%, Time = 2 years",
+      "Capital = 1500 euros, Interest Rate = 3%, Time = 1 year"
+    ],
+    "Solutions": ["25", "26"],
+    "ReferTo": {
+      "text": "Introduction to calculation with probabilities",
+      "id": 14
+    }
+  },
+  "14": {
+    "Header": "Propability calculation: Introduction",
+    "Topic": "Basic concepts of probability calculation",
+    "Formula": "Probability = (Desired Outcomes / Possible Outcomes)",
+    "Example": "For a die, the probability of rolling a 6 is: 1/6.",
+    "Assignments": [
+      "What is the probability of rolling an even number with a die?",
+      "Draw a red card from a deck of cards (52 cards, 26 red)"
+    ],
+    "Solutions": ["27", "28"],
+    "ReferTo": { "text": "Linked with graphs and diagrams", "id": 15 }
+  },
+  "15": {
+    "Header": "Graphs and diagrams",
+    "Topic": "Graphs and diagrams",
+    "Formula": "Graphs and diagrams represent data visually, e.g., as bar charts or pie charts.",
+    "Example": "Create a bar chart for the number of students in each class (Class A: 20, Class B: 18, Class C: 22).",
+    "Assignments": [
+      "Draw a pie chart for the distribution of favorite animals in a group (Dog: 40%, Cat: 30%, Bird: 20%, Fish: 10%)"
+    ],
+    "Solutions": ["29"],
+    "ReferTo": {
+      "text": "Further connection to percentage calculation",
+      "id": 12
+    }
+  }
+}

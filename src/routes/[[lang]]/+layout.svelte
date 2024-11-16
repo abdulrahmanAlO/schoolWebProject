@@ -1,8 +1,11 @@
 <script lang="ts">
   import Header from "$lib/components/Header.svelte";
+  import type { Snippet } from "svelte";
+  import type { LayoutData } from "./$types";
+  let {data, children}: {data: LayoutData, children: Snippet} = $props()
 </script>
-<Header/>
-<slot></slot>
+<Header keys={data.keys}/>
+{@render children()}
 <style>
     a {
         font-weight: 700;
