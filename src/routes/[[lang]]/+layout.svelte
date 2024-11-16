@@ -4,7 +4,7 @@
   import type { LayoutData } from "./$types";
   let {data, children}: {data: LayoutData, children: Snippet} = $props()
 </script>
-<Header keys={data.keys}/>
+<Header/>
 {@render children()}
 <style>
     a {

@@ -3,6 +3,7 @@
   import { onDestroy, onMount } from "svelte";
   let ctx: HTMLCanvasElement | null = $state(null);
   let {result=$bindable()}: {result: number[]} = $props()
+  import { keys, lang } from "$lib/stores/lang.svelte";
   let inputval = $state(1);
   let chart: Chart<"pie"> | null = null;
   function render(ev?: MouseEvent) {
@@ -57,13 +58,13 @@
 
 <div class="container">
   <div class="canvas">
-    <h1>Dein Diagramm:</h1>
+    <h2>{$keys.chart[$lang].head1}</h2>
     <canvas bind:this={ctx}></canvas>
   </div>
   <div>
-    <h1>
-      Anteilwerte (entferne per click)
-    </h1>
+    <h2>
+      {$keys.chart[$lang].head2}
+    </h2>
     <div class="list">
       <ul>
         {#each result as val, idx}
@@ -79,12 +80,12 @@
 </div>
 {#if result.length > 10}
   <div>
-    Bist Du sicher dass dies zielführend ist?
+    {$keys.chart[$lang].notice}
   </div>
 {/if}
 <div class="input">
   <input bind:value={inputval} type="number" min="1" />
-  <button onclick={add_to_valarr}>hinzufügen</button>
+  <button onclick={add_to_valarr}>{$keys.chart[$lang].add}</button>
 </div>
 
 <style>

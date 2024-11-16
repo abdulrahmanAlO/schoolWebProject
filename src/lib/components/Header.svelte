@@ -1,9 +1,8 @@
 <script lang="ts">
   import { goto } from "$app/navigation";
   import { accessGranted, password } from "$lib/stores/Authentification.svelte";
-  import { lang } from "$lib/stores/lang.svelte";
+  import { keys, lang } from "$lib/stores/lang.svelte";
   let inputpassword = "";
-  let { keys }: {keys: keys} = $props();
   function checkPassword() {
     if (inputpassword === $password) {
       $accessGranted = true; // Zugriff gewähren, wenn das Passwort korrekt ist
@@ -28,9 +27,9 @@
   <!-- Eingabefeld und Schaltfläche zur Passwortprüfung -->
   {#if !$accessGranted}
     <div>
-      <label for="password">{keys.password[$lang][0]}:</label>
+      <label for="password">{$keys.password[$lang][0]}:</label>
       <input type="password" bind:value={inputpassword} id="password" />
-      <button onclick={checkPassword}>{keys.password[$lang][1]}</button>
+      <button onclick={checkPassword}>{$keys.password[$lang][1]}</button>
     </div>
   {/if}
 
@@ -38,7 +37,7 @@
   {#if $accessGranted}
     <div>
         <a class="download" href="/Nachhilfematerial_fuer_fuenfte_Klasse_first_five.pdf" download
-          >{keys.solutions[$lang]}</a
+          >{$keys.solutions[$lang]}</a
         >
     </div>
   {/if}

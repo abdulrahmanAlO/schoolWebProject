@@ -36,7 +36,12 @@ interface solutionType {
 }
 
 type solutionOpType = "str_comp" | "part" | "split_decimal" | "chart";
-
+interface chart_keys {
+  head1: string;
+  head2: string;
+  notice: string;
+  add: string;
+}
 interface keys {
   Descripton: {
     de: "Beschreibung";
@@ -47,8 +52,8 @@ interface keys {
     en: "Example";
   };
   Assignments: {
-    de: { title: string; solve: string };
-    en: { title: string; solve: string };
+    de: { title: string; solve: string; add: string };
+    en: { title: string; solve: string; add: string };
   };
   Verweis: {
     de: "Verweis";
@@ -65,5 +70,9 @@ interface keys {
   solutions: {
     de: string;
     en: string;
+  };
+  chart: {
+    de: chart_keys;
+    en: chart_keys
   };
 }
