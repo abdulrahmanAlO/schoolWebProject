@@ -1,6 +1,6 @@
 import type { PageLoad } from "./$types";
-export const load: PageLoad = async ({params, fetch}) => {
-    let lessonName = params.id
+export const load: PageLoad = async ({params}) => {
+    let lesson_id = params.id
     
-    return {lessonName: lessonName}
+    return {lesson_id}
 };

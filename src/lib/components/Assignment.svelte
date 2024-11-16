@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { lang } from "$lib/stores/lang.svelte";
+  import { keys, lang } from "$lib/stores/lang.svelte";
   import Chart from "./of_assignment/chart.svelte";
 import SplitDecimal from "./of_assignment/split_decimal.svelte";
 
@@ -20,11 +20,11 @@ import SplitDecimal from "./of_assignment/split_decimal.svelte";
     (k, v) => solutionTypes[Number(k.Typ)]
   );
 
-  let response: string[] | number[][] = $state(type[0].op == "chart" ||type[0].op == "split_decimal"? Array.from(solutions, (sol,i) => []) : [])
-  $inspect(solutions, response)
+    let response: string[] | number[][] = $state(type[0].op == "chart" ||type[0].op == "split_decimal"? Array.from(solutions, (sol,i) => []) : [])
   let check_response: boolean[] = $state(
     new Array(lesson.Assignments.length)
   );
+  $inspect(check_response)
   function ueberpruefung(idx: number) {
     check_response[idx] = compareResult(idx);
   }
@@ -94,22 +94,22 @@ import SplitDecimal from "./of_assignment/split_decimal.svelte";
   {lesson.Topic}
 </h2>
 {#if lesson.Description}
-  <h3>{keys.Descripton[$lang]}</h3>
+  <h3>{$keys.Descripton[$lang]}</h3>
   <p>
     {lesson.Description}
   </p>
 {/if}
 {#if lesson.Formula}
-  <h3>{keys.Formula[$lang]}</h3>
+  <h3>{$keys.Formula[$lang]}</h3>
   <p>
     {lesson.Formula}
   </p>
 {/if}
-<h3>{keys.Example[$lang]}</h3>
+<h3>{$keys.Example[$lang]}</h3>
 <p>
   {lesson.Example}
 </p>
-<h3>{keys.Assignments[$lang].title}</h3>
+<h3>{$keys.Assignments[$lang].title}</h3>
 {#each lesson.Assignments as assignment, idx}
   <div>
     {assignment}
@@ -126,8 +126,8 @@ import SplitDecimal from "./of_assignment/split_decimal.svelte";
     {:else if type[idx].op == "chart"}
       <Chart bind:result={response[idx]}></Chart>
     {/if}
-    <button onclick={() => ueberpruefung(idx)}>{keys.Assignments[$lang].solve}</button>
-    {#if check_response[idx]}
+    <button onclick={() => ueberpruefung(idx)}>{$keys.Assignments[$lang].solve}</button>
+    {#if check_response[idx] !== undefined}
       {check_response[idx]}
     {/if}
   </div>

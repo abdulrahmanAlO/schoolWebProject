@@ -1,4 +1,4 @@
-import { lang } from "$lib/stores/lang.svelte";
+import { keys, lang } from "$lib/stores/lang.svelte";
 import type { LayoutLoad } from "./$types";
 
 export const load: LayoutLoad = async ({ data, params, fetch }) => {
@@ -8,7 +8,6 @@ export const load: LayoutLoad = async ({ data, params, fetch }) => {
   } else {
     pre_lang = "de";
   }
-  console.log(pre_lang);
 
   let lectures: lecturejson = await fetch(`/lectures/${pre_lang}.json`).then(
     (r) => r.json()
@@ -19,6 +18,8 @@ export const load: LayoutLoad = async ({ data, params, fetch }) => {
   let solutionTypes: solutionTypejson = await fetch("/solutionType.json").then(
     (r) => r.json()
   );
-  let keys: keys = await fetch("/keys.json").then((r) => r.json());
-  return { lectures, solutions, solutionTypes, keys };
+  let load_keys: keys = await fetch("/keys.json").then((r) => r.json());
+  keys.set(load_keys)
+
+  return { lectures, solutions, solutionTypes};
 };
