@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { lang } from "$lib/stores/lang.svelte";
   import Chart from "./of_assignment/chart.svelte";
 import SplitDecimal from "./of_assignment/split_decimal.svelte";
 
@@ -6,10 +7,12 @@ import SplitDecimal from "./of_assignment/split_decimal.svelte";
     lesson,
     solutions,
     solutionTypes,
+    keys
   }: {
     lesson: lecture;
     solutions: solution[];
     solutionTypes: solutionTypejson;
+    keys: keys
   } = $props();
 
   let type: solutionType[] = Array.from(
@@ -19,15 +22,15 @@ import SplitDecimal from "./of_assignment/split_decimal.svelte";
 
   let response: string[] | number[][] = $state(type[0].op == "chart" ||type[0].op == "split_decimal"? Array.from(solutions, (sol,i) => []) : [])
   $inspect(solutions, response)
-  let check_response: string[] = $state(
-    new Array(lesson.Uebungsaufgaben.length)
+  let check_response: boolean[] = $state(
+    new Array(lesson.Assignments.length)
   );
   function ueberpruefung(idx: number) {
     check_response[idx] = compareResult(idx);
   }
   function compareResult(idx: number) {
-    let correct = "richtig!";
-    let wrong = "falsch :(";
+    let correct = true;
+    let wrong = false;
     let s_ar: string[];
     let n_ar: number[];
     switch (type[idx].op) {
@@ -88,28 +91,28 @@ import SplitDecimal from "./of_assignment/split_decimal.svelte";
 </script>
 
 <h2>
-  {lesson.Thema}
+  {lesson.Topic}
 </h2>
-{#if lesson.Erklaerung}
-  <h3>Erklärung</h3>
+{#if lesson.Description}
+  <h3>{keys.Descripton[$lang]}</h3>
   <p>
-    {lesson.Erklaerung}
+    {lesson.Description}
   </p>
 {/if}
-{#if lesson.Formel}
-  <h3>Formel</h3>
+{#if lesson.Formula}
+  <h3>{keys.Formula[$lang]}</h3>
   <p>
-    {lesson.Formel}
+    {lesson.Formula}
   </p>
 {/if}
-<h3>Beispiel</h3>
+<h3>{keys.Example[$lang]}</h3>
 <p>
-  {lesson.Beispiel}
+  {lesson.Example}
 </p>
-<h3>Aufgaben</h3>
-{#each lesson.Uebungsaufgaben as aufgabe, idx}
+<h3>{keys.Assignments[$lang].title}</h3>
+{#each lesson.Assignments as assignment, idx}
   <div>
-    {aufgabe}
+    {assignment}
     {#if type[idx].op == "split_decimal"}
       <SplitDecimal
         high={getSplitDecimalHigh(idx)}
@@ -123,7 +126,7 @@ import SplitDecimal from "./of_assignment/split_decimal.svelte";
     {:else if type[idx].op == "chart"}
       <Chart bind:result={response[idx]}></Chart>
     {/if}
-    <button onclick={() => ueberpruefung(idx)}>überprüfen</button>
+    <button onclick={() => ueberpruefung(idx)}>{keys.Assignments[$lang].solve}</button>
     {#if check_response[idx]}
       {check_response[idx]}
     {/if}

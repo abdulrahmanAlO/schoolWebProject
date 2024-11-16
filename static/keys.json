@@ -1,0 +1,30 @@
+{
+  "Descripton": {
+    "de": "Beschreibung",
+    "en": "Description"
+  },
+  "Example": {
+    "de": "Beispiel",
+    "en": "Example"
+  },
+  "Assignments": {
+    "de": {"title":"Aufgaben", "solve":"überprüfen"},
+    "en": {"title":"Assignments", "solve":"solve"}
+  },
+  "Verweis": {
+    "de": "Verweis",
+    "en": "Refer to"
+  },
+  "Formula": {
+    "de": "Formel",
+    "en": "Formula"
+  },
+  "password": {
+    "de": ["Bitte Passwort eingeben", "Zugang prüfen"],
+    "en": ["Enter password", "verify"]
+  },
+  "solutions": {
+    "de": "Lade Lösungen herunter",
+    "en": "Download solutions of assignments"
+  }
+}
