@@ -7,12 +7,10 @@ import SplitDecimal from "./of_assignment/split_decimal.svelte";
     lesson,
     solutions,
     solutionTypes,
-    keys
   }: {
     lesson: lecture;
     solutions: solution[];
     solutionTypes: solutionTypejson;
-    keys: keys
   } = $props();
 
   let type: solutionType[] = Array.from(
