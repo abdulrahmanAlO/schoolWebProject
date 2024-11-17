@@ -17,7 +17,7 @@ interface lecture {
   Example: string;
   Assignments: string[];
   Solutions: string[];
-  ReferTo: string;
+  ReferTo: lectureReferTo;
   Description?: string;
   Formula?: string;
 }
