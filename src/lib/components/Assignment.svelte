@@ -30,7 +30,7 @@
   }
   function compareResult(idx: number) {
     let correct = "richtig!";
-    let wrong = "falsch :(";
+    let wrong = "falsch";
     let res_arr: number[];
     switch (type[idx].op) {
       case "str_comp":
@@ -50,7 +50,7 @@
         ) {
           return correct;
         }
-        return wrong;
+        return wrong + " (kürzen nicht vergessen!)";
       case "split_decimal":
         if (typeof solutions[idx].Loesung == "number")
           throw solution_format_error("split_decimal");
@@ -143,7 +143,10 @@
     {/if}
   </div>
 {/each}
-
+<h3>{$keys.Verweis[$lang]}</h3>
+<a href="/{$lang}/lesson/{lesson.ReferTo.id}">
+  {lesson.ReferTo.text}
+</a>
 <style>
   div.contain_sol {
     margin-left: 2em;
