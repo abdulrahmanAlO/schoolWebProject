@@ -1,38 +1,31 @@
-# create-svelte
+# Schoolwebproject
 
-Everything you need to build a Svelte project, powered by [`create-svelte`](https://github.com/sveltejs/kit/tree/main/packages/create-svelte).
+## Installation (deploy)
 
-## Creating a project
+### node installieren
 
-If you're seeing this, you've probably already done this step. Congrats!
+#### 0 . optional: nvm installieren
+- [linux nvm](https://github.com/nvm-sh/nvm)
+- [windows nvm](https://github.com/coreybutler/nvm-windows)
+#### 1 . node + npm installieren
 
-```bash
-# create a new project in the current directory
-npm create svelte@latest
+- [Offizielle node website](https://nodejs.org/en/download/package-manager)
+- ! windows: 
+  - testen dass node und npm als cmdlets erkannt wurden wie auf der website von node beschrieben
+- ! richtige node version: 
+  - ^20 getestet mit:
+    - 20.18.0
 
-# create a new project in my-app
-npm create svelte@latest my-app
+#### 2 . Projekt bauen
+
+1. Projekt als zip [herunterladen](https://git.fh-aachen.de/swe-c1-b-ws24-25/schoolwebproject/-/archive/main/schoolwebproject-main.zip) und entpacken.
+2. Skript ausführen (oder bearbeiten zB anderen Port einstellen)
+- windows mit powershell: 
+```ps1
+launch.ps1
 ```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
+- linux (nicht getestet) mit shell:
 ```bash
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
+launch.sh
 ```
-
-## Building
-
-To create a production version of your app:
-
-```bash
-npm run build
-```
-
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://kit.svelte.dev/docs/adapters) for your target environment.
+#### 3 .  Website besuchen
