@@ -28,7 +28,7 @@ interface lectureReferTo {
 
 interface solution {
   Typ: string;
-  Loesung: string | number[];
+  Loesung: number | number[];
 }
 
 interface solutionType {
@@ -41,6 +41,7 @@ interface chart_keys {
   head2: string;
   notice: string;
   add: string;
+  label: string;
 }
 interface keys {
   Descripton: {

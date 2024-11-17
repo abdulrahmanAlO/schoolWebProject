@@ -32,13 +32,15 @@
       "head1": "Dein Diagramm:",
       "head2": "Anteilwerte (entferne per click)",
       "notice": "Bist Du sicher dass dies zielführend ist?",
-      "add": "hinzufügen"
+      "add": "hinzufügen",
+      "label": "Anteil"
     },
     "en": {
       "head1": "Your diagram:",
-      "head2": "parts (remove by click)",
+      "head2": "Part list (remove by click)",
       "notice": "Are you sure this is a good idea?",
-      "add": "add"
+      "add": "add",
+      "label": "Part"
     }
   }
 }

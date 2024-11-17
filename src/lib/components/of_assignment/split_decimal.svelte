@@ -2,8 +2,8 @@
   let {
     high,
     steps,
-    choice = $bindable(),
-  }: { high: number; steps: number[]; choice: number[] } = $props();
+    result = $bindable(),
+  }: { high: number; steps: number[]; result: number[] } = $props();
 
   let steps_decimal_part = Array.from(
     steps,
@@ -11,7 +11,7 @@
   );
 </script>
 {#each steps as step, idx}
-  <input bind:value={choice[idx]} />
+  <input bind:value={result[idx]} />
   <span>
     x {steps_decimal_part[idx]}
   </span>
