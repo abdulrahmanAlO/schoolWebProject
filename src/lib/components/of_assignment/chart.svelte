@@ -1,11 +1,12 @@
 <script lang="ts">
   import Chart from "chart.js/auto";
   import { onDestroy, onMount } from "svelte";
+  import { keys, lang } from "$lib/stores/lang.svelte";
   let ctx: HTMLCanvasElement | null = $state(null);
   let {result=$bindable()}: {result: number[]} = $props()
-  import { keys, lang } from "$lib/stores/lang.svelte";
   let inputval = $state(1);
   let chart: Chart<"pie"> | null = null;
+  lang.subscribe(new_lang=> change_label_lang(new_lang))
   function render(ev?: MouseEvent) {
     if (!ctx || result.length == 0) {
       if (chart) {
@@ -24,7 +25,7 @@
             {
               data: $state.snapshot(result),
               borderWidth: 1,
-              label: "Anteil",
+              label: $keys.chart[$lang].label,
               backgroundColor: ["#020887", "#334195", "#647AA3", "#95B2B0", "#C6EBBE"]
             },
           ],
@@ -45,6 +46,13 @@
       result.push(inputval);
     }
     render();
+  }
+  function change_label_lang(lang: "de" | "en") {
+    if (!chart) {
+      return
+    }
+    chart.data.datasets[0].label = $keys.chart[lang].label
+    chart.update()
   }
   onDestroy(() => {
     if (chart) {
