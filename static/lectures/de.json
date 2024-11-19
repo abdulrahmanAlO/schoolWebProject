@@ -4,7 +4,7 @@
     "Topic": " Rechnen mit grossen Zahlen (Addition und Subtraktion)",
     "Description": "Bei der Addition und Subtraktion grosser Zahlen hilft es, die Zahlen stellengerecht untereinander zu schreiben.",
     "Example": "7421 + 5634 = 13.055 und 9876 - 1234 = 8642",
-    "Assignments": ["1. 6342 + 9873 = ?", "4521 - 1234 = ?"],
+    "Assignments": ["6342 + 9873 = ?", "4521 - 1234 = ?"],
     "Solutions": ["1", "2"],
     "ReferTo": {
       "text": "Schauen Sie sich auch Multiplikation und Division an",
@@ -16,7 +16,7 @@
     "Topic": "Rechnen mit grossen Zahlen (Multiplikation und Division)",
     "Description": "Bei der Multiplikation und Division grosser Zahlen ist es wichtig, Schritt fuer Schritt vorzugehen. Nutze das Einmaleins als Grundlage",
     "Example": "234 x 12 = 2808 und 144 / 12 = 12",
-    "Assignments": ["1. 432 x 23 = ?", "2. 560 / 7 = ?"],
+    "Assignments": ["432 x 23 = ?", "560 / 7 = ?"],
     "Solutions": ["3", "4"],
     "ReferTo": {
       "text": "Ueberpruefen Sie die Grundlagen der Addition und Subtraktion",

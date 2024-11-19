@@ -4,7 +4,7 @@
     "Topic": "Arithmetic with large numbers (addition and subtraction)",
     "Description": "When adding and subtracting large numbers, it helps to write the numbers one below the other in the correct order.",
     "Example": "7421 + 5634 = 13.055 and 9876 - 1234 = 8642",
-    "Assignments": ["1. 6342 + 9873 = ?", "4521 - 1234 = ?"],
+    "Assignments": ["6342 + 9873 = ?", "4521 - 1234 = ?"],
     "Solutions": ["1", "2"],
     "ReferTo": {
       "text": "Also take a look at multiplication and division",
@@ -16,7 +16,7 @@
     "Topic": "Arithmetic with large numbers (multiplication and division)",
     "Description": "When multiplying and dividing large numbers, it is important to proceed step by step. Use the multiplication tables as a basis",
     "Example": "234 x 12 = 2808 and 144 / 12 = 12",
-    "Assignments": ["1. 432 x 23 = ?", "2. 560 / 7 = ?"],
+    "Assignments": ["432 x 23 = ?", "560 / 7 = ?"],
     "Solutions": ["3", "4"],
     "ReferTo": {
       "text": "Review the basics of addition and subtraction",
