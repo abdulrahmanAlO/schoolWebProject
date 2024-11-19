@@ -29,3 +29,69 @@ launch.ps1
 launch.sh
 ```
 #### 3 .  Website besuchen
+
+## Bedienung
+
+### Zurück zur Hauptseite
+
+Sollten ein Nutzer zur Hauptseite zurückkehren wollen, so steht hierfür das Logo der HSGG als drückbares Element oben rechts zur Verfügung.
+
+### Themenübersicht
+
+Per click auf einen der Themenbereiche können diese Besucht werden. Es sind Zusammenfassungen, Beispielaufgaben und eine Weiterleitung vorhanden.
+
+### Themenbereich
+
+Jeweils die Themenbereiche sind in 5-6 Teile in folgender Reihenfolge aufgeteilt. Optionale Bereiche sind mit * markiert:
+* Zusammenfassung
+* Formel *
+* Beispiel
+* Aufgaben
+* Lösung *
+* Themenverweis
+
+### Aufgaben lösen
+
+#### Typen:
+
+Je nach Aufgabentyp stehen unterschiedliche Eingabefelder zur Verfügung.
+* Dezimalzahl: Normale Zahleneingabe. Es passiert ein einfacher Vergleich der Eingabe mit dem erwarteten Resultat
+* Bruch: Ein zweistelliges Eingabefeld. Es wird ein Nenner und ein Teiler erwartet.
+* Potenzzerlegung: Von der höchsten darzustellenden Potenz von 10 ausgehend, ermittelt sich die Stelligkeit der Eingabefelder.
+* Kreisdiagramm: Visualisierung mit einem Eingabefeld. Die Visualisierung stellt eine beliebige Anzahl Eingaben als Anteile auf einem Kreis dar. Die Stelligkeit des Anteils bestimmt sich aus dem Gesamtwert der Eingaben und deren Anzahl. Um beispielsweise einen Kreis mit 40/30/20/10 Anteilen zu füllen können auch die Zahlen 1/0.75/0.5/0.25 verwendet werden.
+
+#### Visualisierung
+
+Für richtige und falsche Antworten gibt es deutliche visuelle Indikatoren. 
+
+Darüber hinaus wird beim Besuch eines Themenbereichs der Aufgabenlösungsbereich visuell hervorgehoben.
+
+#### Lösungen anzeigen
+
+Wir gehen im Anschluss noch auf die Details für die Authentifizierung ein. Sollte ein Nutzer authentifiziert sein, so werden die erwarteten Antworten unter dem "Aufgaben"-Bereich und über dem "Themenverweis"-Bereich angezeigt.
+
+### Verweise
+
+Unter jedem Aufgabenbereicht findet sich ein Verweis zu einem anderen Thema. Per click kann dieses besucht werden.
+
+### Authentifizierung
+
+#### Methode:
+
+Über das Eingabefeld oben rechts kann sich jeder mit einem passenden Passwort anmelden. Vorerst haben wir dafür das Passwort "meinPasswort" gewählt.
+
+#### Effekte:
+* In den jeweiligen Themenbereichen werden die Lösungen der Aufgaben angezeigt
+* Es wird ein download Knopf sichtbar welcher das Dokument zur Verfügung stellt, das Inhaltlich zum Aufbau der Website verhalf
+
+### Sprachen
+
+#### Ändern
+
+Per Knopfdruck gleich neben dem Passwort Eingabefeld lassen sich die Sprachen ändern.
+
+Die Sprache lässt sich auch über die "URI" im Browser einstellen. Kurz im Detail: Das zweite Argument stellt die Sprache dar. Besucht ein Nutzer die Seite auf der Basisdomäne wird die Sprache deutsch gewählt.
+
+#### Umfang
+
+Alle Texte werden von der Website auf englisch und deutsch bedient.
