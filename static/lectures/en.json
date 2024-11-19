@@ -170,6 +170,7 @@
     "Topic": "Graphs and diagrams",
     "Formula": "Graphs and diagrams represent data visually, e.g., as bar charts or pie charts.",
     "Example": "Create a bar chart for the number of students in each class (Class A: 20, Class B: 18, Class C: 22).",
+    "Image" : {"title" : "Bar chart", "src" : "/grafik.png"},
     "Assignments": [
       "Draw a pie chart for the distribution of favorite animals in a group (Dog: 40%, Cat: 30%, Bird: 20%, Fish: 10%)"
     ],

@@ -130,6 +130,10 @@
   <p>
     {lesson.Example}
   </p>
+  {#if lesson.Image}
+    <h4>{lesson.Image.title}</h4>
+    <img src={lesson.Image.src}>
+  {/if}
   <h3>{$keys.Assignments[$lang].title}</h3>
   {#each lesson.Assignments as assignment, idx}
     <div>
