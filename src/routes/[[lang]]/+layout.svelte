@@ -6,24 +6,3 @@
 </script>
 <Header/>
 {@render children()}
-<style>
-    a {
-        font-weight: 700;
-        font-size: xx-large;
-        text-decoration: none;
-        margin: 20px;
-    }
-    a:first-child {
-        flex-grow: 1;
-    }
-    a:visited {
-        color: black;
-    }
-    header {
-        display: flex;
-    }
-</style>
-
-
-
-

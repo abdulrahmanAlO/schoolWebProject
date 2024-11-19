@@ -3,12 +3,11 @@
   import { lang } from "$lib/stores/lang.svelte";
   import type { PageData } from "./$types";
 
-  let {data}: {data: PageData} = $props();
-  let lectureIds = $derived(Object.keys(data.lectures))
+  let { data }: { data: PageData } = $props();
+  let lectureIds = $derived(Object.keys(data.lectures));
   function changeWindow(location: string) {
-    goto("/"+$lang+"/lesson/" + location);
+    goto("/" + $lang + "/lesson/" + location);
   }
-
 </script>
 
 <div class="center">
@@ -19,30 +18,22 @@
   {/each}
 </div>
 
-
 <div class="area">
   <div class="circles">
-      <img src="bild.png" alt="circle">
-      <img src="bild.png" alt="circle">
-      <img src="bild.png" alt="circle">
-      <img src="bild.png" alt="circle">
-      <img src="bild.png" alt="circle">
-      <img src="bild.png" alt="circle">
-      <img src="bild.png" alt="circle">
-      <img src="bild.png" alt="circle">
-      <img src="bild.png" alt="circle">
-      <img src="bild.png" alt="circle">
+    <img src="bild.png" alt="circle" />
+    <img src="bild.png" alt="circle" />
+    <img src="bild.png" alt="circle" />
+    <img src="bild.png" alt="circle" />
+    <img src="bild.png" alt="circle" />
+    <img src="bild.png" alt="circle" />
+    <img src="bild.png" alt="circle" />
+    <img src="bild.png" alt="circle" />
+    <img src="bild.png" alt="circle" />
+    <img src="bild.png" alt="circle" />
+    <img src="bild.png" alt="circle" />
+    <img src="bild.png" alt="circle" />
   </div>
 </div>
-
-
-
-<!-- <div class="card-container">
-  <a href="#" class="card">falsh</a>
-  <a href="#" class="card1">richig</a>
-  <a href="#" class="card2">noch nicht gemacht</a>
-</div> -->
-
 
 <style>
   * {
@@ -50,8 +41,6 @@
     padding: 0;
     box-sizing: border-box;
   }
-
-
 
   .area {
     background: linear-gradient(to left, #8f94fb, #ffffff);
@@ -107,8 +96,8 @@
   }
   .circles img:nth-child(5) {
     left: 65%;
-    width: 20px;
-    height: 20px;
+    width: 110px;
+    height: 115px;
     animation-delay: 0s;
   }
   .circles img:nth-child(6) {
@@ -137,12 +126,20 @@
     animation-delay: 2s;
     animation-duration: 35s;
   }
+
   .circles img:nth-child(10) {
-    left: 85%;
+    left: 10%;
     width: 150px;
     height: 150px;
     animation-delay: 0s;
-    animation-duration: 11s;
+    animation-duration: 8s;
+  }
+  .circles img:nth-child(11) {
+    left: 90%;
+    width: 60px;
+    height: 60px;
+    animation-delay: 0s;
+    animation-duration: 12s;
   }
 
   @keyframes animate {
@@ -154,167 +151,33 @@
     100% {
       transform: translateY(-1000px) rotate(720deg);
       opacity: 0;
-      border-radius: 50%;
-    }
-  }
-
-  /* Card styles */
-  .card-container {
-    display: flex;
-    gap: 2em;
-    z-index: 1;
-    position: relative;
-  }
-
-  .card {
-    margin: 2em;
-    font-size: 2em;
-    box-shadow: 0 0 3px black;
-    padding: 3em;
-    border-radius: 10%;
-    background-color: rgba(206, 243, 113, 0.1);
-    transition: box-shadow 0.2s;
-  }
-
-  .card:hover {
-    animation: box-shadow-pulse 2s infinite;
-  }
-
-  @keyframes box-shadow-pulse {
-    0% {
-      box-shadow: 0 0 0em rgb(255, 0, 0);
-    }
-    50% {
-      box-shadow: 0 0 3em rgb(245, 26, 26);
-    }
-    100% {
-      box-shadow: 0 0 0em rgb(255, 0, 0);
-    }
-  }
-
-  .card1 {
-    margin: 2em;
-    font-size: 2em;
-    box-shadow: 0 0 3px black;
-    padding: 3em;
-    border-radius: 10%;
-    background-color: rgba(206, 243, 113, 0.1);
-    transition: box-shadow 0.2s;
-  }
-
-  .card1:hover {
-    animation: box-shadow-pulse1 2s infinite;
-  }
-
-  @keyframes box-shadow-pulse1 {
-    0% {
-      box-shadow: 0 0 0em rgb(56, 255, 0);
-    }
-    50% {
-      box-shadow: 0 0 3em rgb(56, 255, 0);
-    }
-    100% {
-      box-shadow: 0 0 0em rgb(56, 255, 0);
-    }
-  }
-
-  .card2 {
-    margin: 2em;
-    font-size: 2em;
-    box-shadow: 0 0 3px black;
-    padding: 3em;
-    border-radius: 10%;
-    background-color: rgba(206, 243, 113, 0.1);
-    transition: box-shadow 0.2s;
-  }
-
-  .card2:hover {
-    animation: box-shadow-pulse2 2s infinite;
-  }
-
-  @keyframes box-shadow-pulse2 {
-    0% {
-      box-shadow: 0 0 0em rgb(255, 255, 255);
-    }
-    50% {
-      box-shadow: 0 0 3em rgb(255, 255, 255);
-    }
-    100% {
-      box-shadow: 0 0 0em rgb(255, 255, 255);
-    }
-  }
-
-  a {
-    text-decoration: none;
-    color: grey;
-  }
-
-  .Module-List {
-    margin-top: 2em;
-    display: flex;
-    justify-content: center;
-    flex-direction: row;
-    align-items: center;
-    animation: myAnimation 1s forwards;
-    height: 100px;
-    width: 50%;
-    margin-left: 25%;
-    border-radius: 2em;
-  }
-
-  li {
-    list-style: none;
-    padding: 20px;
-    display: inline;
-    font-size: 20px;
-  }
-
-  li:hover {
-    list-style: none;
-    padding: 20px;
-    display: inline;
-    transition: all 100ms;
-    font-size: 3em;
-  }
-
-  .center {
-    display: flex;
-    justify-content: center;
-    gap: 10px;
-    z-index: 1;
-  }
-
-  button.edublock {
-    padding: 20px;
-    background-color: cornflowerblue;
-    cursor: pointer;
-    animation: myAnimation 1s forwards;
-    color: white;
-    font-size: 1.2em;
-    border: none;
-    border-radius: 8px;
-  }
-
-  @keyframes myAnimation {
-    0% {
-      transform: scale(1);
-      transform: translateY(3em);
-      box-shadow: 0 0 0px;
-    }
-    100% {
-      transform: scale(1.2);
-      transform: translateY(-3em);
-      box-shadow: 0 0 20px;
+      border-radius: 80%;
     }
   }
 
   div.center {
+    background-color: transparent;
     margin-top: 13em;
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     align-items: center;
     gap: 10px;
+    animation: aasba 2s forwards;
+    will-change: transform, box-shadow;
+    backface-visibility: hidden;
+  }
+  @keyframes aasba {
+    0% {
+      transform: scale(1);
+      transform: translateY(3em);
+      box-shadow: none;
+    }
+    100% {
+      transform: scale(1.2);
+      transform: translateY(-3em);
+      box-shadow: none;
+    }
   }
   button.edublock {
     border: 0;
@@ -331,8 +194,20 @@
     width: 20em;
     height: 7em;
 
-    background-color: cornflowerblue;
+    background-color: rgba(0, 18, 178, 0.716);
     cursor: pointer;
     font-size: larger;
+  }
+  button.edublock:hover {
+    animation: box-shadow 1s forwards cubic-bezier(0.075, 0.82, 0.165, 1);
+  }
+
+  @keyframes box-shadow {
+    0% {
+      box-shadow: 0 0 0px rgb(0, 0, 0);
+    }
+    100% {
+      box-shadow: 0 0 2em rgb(0, 0, 0);
+    }
   }
 </style>

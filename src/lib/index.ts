@@ -43,37 +43,30 @@ interface chart_keys {
   add: string;
   label: string;
 }
+interface assignment_keys {
+  title: string;
+  solve: string;
+  add: string;
+}
 interface keys {
-  Descripton: {
-    de: "Beschreibung";
-    en: "Description";
-  };
-  Example: {
-    de: "Beispiel";
-    en: "Example";
-  };
-  Assignments: {
-    de: { title: string; solve: string; add: string };
-    en: { title: string; solve: string; add: string };
-  };
-  Verweis: {
-    de: "Verweis";
-    en: "Refer to";
-  };
-  Formula: {
-    de: "Formel";
-    en: "Formula";
-  };
-  password: {
-    de: ["Bitte Passwort eingeben", "Zugang prüfen"];
-    en: ["Enter password", "verify"];
-  };
-  solutions: {
-    de: string;
-    en: string;
-  };
-  chart: {
-    de: chart_keys;
-    en: chart_keys
-  };
+  Descripton: lang_generic<string>;
+  Example: lang_generic<string>;
+  Assignments: lang_generic<assignment_keys>;
+  Verweis: lang_generic<string>;
+  Formula: lang_generic<string>;
+  Password: lang_generic<string[]>;
+  Solution: lang_generic<solution_keys>;
+  Chart: lang_generic<chart_keys>;
+}
+
+interface solution_keys {
+  head: string;
+  download: string;
+  wrong: string;
+  right: string;
+}
+
+interface lang_generic<P> {
+  de: P;
+  en: P;
 }
