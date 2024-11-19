@@ -13,7 +13,10 @@
 <div class="center">
   {#each lectureIds as lecture_id}
     <button class="edublock" onclick={() => changeWindow(lecture_id)}
-      >{data.lectures[lecture_id].Topic}</button
+      ><div>
+        <p>{data.lectures[lecture_id].Topic}</p>
+        <img src="/{data.svgrefs[lecture_id]?.ref}" alt="img">
+      </div></button
     >
   {/each}
 </div>
@@ -36,6 +39,13 @@
 </div>
 
 <style>
+  .edublock img {
+    display: inline-block;
+    vertical-align: middle;
+    margin: 0.5em;
+    height: 2em;
+    object-fit: contain;
+  }
   * {
     margin: 0;
     padding: 0;
