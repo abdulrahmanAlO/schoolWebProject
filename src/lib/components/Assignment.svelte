@@ -132,7 +132,7 @@
   {#each lesson.Assignments as assignment, idx}
     <div>
       <p>
-        {idx + 1}. {assignment}
+        {idx + 1}&#41; {assignment}
       </p>
       <div id={String(idx)} class="contain_sol animate_solution">
         {#if type[idx].op == "split_decimal"}

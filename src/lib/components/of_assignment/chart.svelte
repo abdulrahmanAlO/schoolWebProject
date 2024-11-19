@@ -131,6 +131,9 @@
 </div>
 
 <style>
+  *{
+    align-content: center;
+  }
   .container {
     width: 5000%;
     display: flex;

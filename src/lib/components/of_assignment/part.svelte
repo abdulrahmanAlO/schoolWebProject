@@ -21,6 +21,9 @@
 </div>
 
 <style>
+  *{
+    align-content: center;
+  }
   div.main {
     display: flex;
     flex-direction: column;
