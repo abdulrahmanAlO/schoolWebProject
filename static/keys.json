@@ -33,14 +33,16 @@
       "head2": "Anteilwerte (entferne per click)",
       "notice": "Bist Du sicher dass dies zielführend ist?",
       "add": "hinzufügen",
-      "label": "Anteil"
+      "label": "Anteil",
+      "error": {"overflow": "Du überschreitest die 100%!", "negative_input": "Wir benötigen positive Zahlen!"}
     },
     "en": {
       "head1": "Your diagram:",
       "head2": "Part list (remove by click)",
       "notice": "Are you sure this is a good idea?",
       "add": "add",
-      "label": "Part"
+      "label": "Part",
+      "error": {"overflow": "You're surpassing 100%!", "negative_input": "We require a positive number!"}
     }
   }
 }

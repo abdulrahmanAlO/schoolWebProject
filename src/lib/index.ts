@@ -42,6 +42,10 @@ interface chart_keys {
   notice: string;
   add: string;
   label: string;
+  error: {
+    overflow: string;
+    negative_input: string;
+  };
 }
 interface assignment_keys {
   title: string;

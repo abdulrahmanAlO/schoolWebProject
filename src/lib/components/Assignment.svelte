@@ -81,18 +81,12 @@
         if (res_arr.length != solutions[idx].Loesung.length) {
           return wrong;
         }
-        let multiplier_to_100 =
-          100 / res_arr.reduce((prev, cur, cur_i, arr) => (prev += cur));
-        for (let i = 0; i < res_arr.length; i++) {
-          if (
-            !(solutions[idx].Loesung as number[]).includes(
-              res_arr[i] * multiplier_to_100
-            )
-          ) {
-            return wrong;
-          }
+        if (
+          res_arr.every((r) => (solutions[idx].Loesung as number[]).includes(r))
+        ) {
+          return correct;
         }
-        return correct;
+        return wrong;
     }
     return wrong;
   }
@@ -161,7 +155,7 @@
           class:correct={check_response[idx]}
           class:incorrect={!check_response[idx]}
         >
-          {$keys.Solution[$lang][check_response[idx]?'right':'wrong']}
+          {$keys.Solution[$lang][check_response[idx] ? "right" : "wrong"]}
         </div>
       {/if}
     </div>
