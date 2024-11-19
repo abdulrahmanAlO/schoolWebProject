@@ -25,7 +25,7 @@
             {
               data: $state.snapshot(result),
               borderWidth: 1,
-              label: $keys.chart[$lang].label,
+              label: $keys.Chart[$lang].label,
               backgroundColor: ["#020887", "#334195", "#647AA3", "#95B2B0", "#C6EBBE"]
             },
           ],
@@ -51,7 +51,7 @@
     if (!chart) {
       return
     }
-    chart.data.datasets[0].label = $keys.chart[lang].label
+    chart.data.datasets[0].label = $keys.Chart[lang].label
     chart.update()
   }
   onDestroy(() => {
@@ -66,12 +66,12 @@
 
 <div class="container">
   <div class="canvas">
-    <h2>{$keys.chart[$lang].head1}</h2>
+    <h2>{$keys.Chart[$lang].head1}</h2>
     <canvas bind:this={ctx}></canvas>
   </div>
   <div>
     <h2>
-      {$keys.chart[$lang].head2}
+      {$keys.Chart[$lang].head2}
     </h2>
     <div class="list">
       <ul>
@@ -88,17 +88,17 @@
 </div>
 {#if result.length > 10}
   <div>
-    {$keys.chart[$lang].notice}
+    {$keys.Chart[$lang].notice}
   </div>
 {/if}
 <div class="input">
   <input bind:value={inputval} type="number" min="1" />
-  <button onclick={add_to_valarr}>{$keys.chart[$lang].add}</button>
+  <button onclick={add_to_valarr}>{$keys.Chart[$lang].add}</button>
 </div>
 
 <style>
   .container {
-    width: 30%;
+    width: 5000%;
     display: flex;
   }
   .list {

@@ -1,12 +1,59 @@
 <!doctype html>
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" href="%sveltekit.assets%/favicon.png" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		%sveltekit.head%
-	</head>
-	<body data-sveltekit-preload-data="hover">
-		<div style="display: contents">%sveltekit.body%</div>
-	</body>
+
+<head>
+	<meta charset="utf-8" />
+	<link rel="icon" href="%sveltekit.assets%/favicon.png" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	%sveltekit.head%
+</head>
+
+<body data-sveltekit-preload-data="hover"  class="area">
+	<div style="display: contents">%sveltekit.body%</div>
+</body>
+<style>
+
+.area {
+    background: linear-gradient(to left, #8f94fb, #ffffff);
+  }
+
+	.cardGreen {
+		animation: box-shadow-pulseR;
+		animation-duration: 2s;
+	}
+
+	.cardRed {
+		animation: box-shadow-pulseF 2s;
+	}
+
+	@keyframes box-shadow-pulseR {
+		0% {
+			box-shadow: 0 0 0em green;
+		}
+
+		50% {
+			box-shadow: 0 0 3em green;
+		}
+
+		100% {
+			box-shadow: 0 0 0em green;
+		}
+	}
+
+
+	@keyframes box-shadow-pulseF {
+		0% {
+			box-shadow: 0 0 0em red;
+		}
+
+		50% {
+			box-shadow: 0 0 3em red;
+		}
+
+		100% {
+			box-shadow: 0 0 0em red;
+		}
+	}
+</style>
+
 </html>

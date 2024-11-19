@@ -19,15 +19,15 @@
     "de": "Formel",
     "en": "Formula"
   },
-  "password": {
+  "Password": {
     "de": ["Bitte Passwort eingeben", "Zugang prüfen"],
     "en": ["Enter password", "verify"]
   },
-  "solutions": {
-    "de": "Lade Lösungen herunter",
-    "en": "Download solutions of assignments"
+  "Solution": {
+    "de": {"head": "Lösungen", "download": "Lade Lösungen herunter", "wrong": "falsch", "right": "richtig!"},
+    "en": {"head": "Solutions", "download": "Download solutions of assignments", "wrong":"wrong", "right": "correct!"}
   },
-  "chart": {
+  "Chart": {
     "de": {
       "head1": "Dein Diagramm:",
       "head2": "Anteilwerte (entferne per click)",

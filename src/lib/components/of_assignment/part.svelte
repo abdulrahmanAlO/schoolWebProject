@@ -37,7 +37,7 @@
     width: 100%;
     border-width: 1px;
     border-style: solid;
-    border-color: black;
+    border-color: rgb(255, 0, 0), 0, 0;
     border-top: 0px;
     border-right: 0px;
     border-left: 0px;
