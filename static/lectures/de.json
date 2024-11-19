@@ -170,6 +170,7 @@
     "Topic": "Graphen und Diagramme",
     "Formula": "Graphen und Diagramme stellen Daten visuell dar, z.B. als Balkendiagramm oder Kreisdiagramm.",
     "Example": "Erstelle ein Balkendiagramm fuer die Anzahl der Schueler in jeder Klasse (Klasse A: 20, Klasse B: 18, Klasse C: 22).",
+    "Image" : {"title" : "Balkendiagramm", "src" : "/grafik.png"},
     "Assignments": [
       "Zeichne ein Kreisdiagramm fuer die Aufteilung der Lieblingstiere in einer Gruppe (Hund: 40 %, Katze: 30 %, Vogel: 20 %, Fisch: 10 %)"
     ],

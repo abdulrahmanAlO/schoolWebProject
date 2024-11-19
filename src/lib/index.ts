@@ -15,6 +15,7 @@ interface lecture {
   Header: string;
   Topic: string;
   Example: string;
+  Image?: { "title": string, "src": "/grafik.png" };
   Assignments: string[];
   Solutions: string[];
   ReferTo: lectureReferTo;
