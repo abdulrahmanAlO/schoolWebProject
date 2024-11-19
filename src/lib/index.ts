@@ -11,6 +11,10 @@ interface solutionTypejson {
   [key: number]: solutionType;
 }
 
+interface svgrefjson {
+  [key: string]: {ref: null | string}
+}
+
 interface lecture {
   Header: string;
   Topic: string;

@@ -126,7 +126,7 @@
   </p>
   {#if lesson.Image}
     <h4>{lesson.Image.title}</h4>
-    <img src={lesson.Image.src}>
+    <img src={lesson.Image.src} alt="{lesson.Image.title} accompanying image">
   {/if}
   <h3>{$keys.Assignments[$lang].title}</h3>
   {#each lesson.Assignments as assignment, idx}
@@ -181,6 +181,9 @@
 </div>
 
 <style>
+  img {
+    height: 20em;
+  }
   .response-container {
     margin: 1em;
     padding-left: 1em;
