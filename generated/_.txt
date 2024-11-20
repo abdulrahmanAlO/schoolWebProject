@@ -1,19 +1,19 @@
-Simple Interest calculation
+Einfache Zinsrechnung
 
- * Example
+ * Beispiel
 
-A capital of 1000 euros at 5% interest for 1 year: Interest = (1000 x 5 x 1) / 100 = 50 euros
+Ein Kapital von 1000 Euro bei 5 % Zinsen für 1 Jahr: Zinsen = (1000 x 5 x 1) / 100 = 50 Euro.
 
- * Formula
+ * Formel
 
-Interest = (Capital x Interest Rate x Time) / 100
+Zinsen = (Kapital x Zinssatz x Zeit) / 100
 
- * Assignments
+ * Aufgaben
 
-1) Capital = 2000 euros, Interest Rate = 4%, Time = 2 years
-2) Capital = 1500 euros, Interest Rate = 3%, Time = 1 year
+1) Kapital = 2000 Euro, Zinssatz = 4 %, Zeit = 2 Jahre
+2) Kapital = 1500 Euro, Zinssatz = 3 %, Zeit = 1 Jahr
 
- * Solutions
+ * Lösungen
 
 1) 160
 2) 45

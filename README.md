@@ -34,7 +34,7 @@ launch.sh
 
 ### Zurück zur Hauptseite
 
-Sollten ein Nutzer zur Hauptseite zurückkehren wollen, so steht hierfür das Logo der HSGG als drückbares Element oben rechts zur Verfügung.
+Sollten ein Nutzer zur Hauptseite zurückkehren wollen, so steht hierfür das Logo der HSGG als drückbares Element oben links zur Verfügung.
 
 ### Themenübersicht
 
@@ -74,15 +74,17 @@ Wir gehen im Anschluss noch auf die Details für die Authentifizierung ein. Soll
 
 Unter jedem Aufgabenbereicht findet sich ein Verweis zu einem anderen Thema. Per click kann dieses besucht werden.
 
-### Authentifizierung
+### Authentifizierung und Download von Aufgabenbereichen
 
-#### Methode:
+#### Anmelden:
 
-Über das Eingabefeld oben rechts kann sich jeder mit einem passenden Passwort anmelden. Vorerst haben wir dafür das Passwort "meinPasswort" gewählt.
+* Über das Eingabefeld oben rechts kann sich jeder mit einem passenden Passwort anmelden. Vorerst haben wir dafür das Passwort "meinPasswort" gewählt.
 
 #### Effekte:
 * In den jeweiligen Themenbereichen werden die Lösungen der Aufgaben angezeigt
-* Es wird ein download Knopf sichtbar welcher das Dokument zur Verfügung stellt, das Inhaltlich zum Aufbau der Website verhalf
+
+#### Download
+* Abhängig davon ob ein authentifizierter oder normaler Benutzer sich auf der Website befindet, erscheint in den jeweiligen Themenbereichen ein Donload link welcher eine Text-Datei generiert. Diese enthält dann die Lösungen wenn der Nuetzer sich zuvor auf der Website angemeldet haben sollte.
 
 ### Sprachen
 
