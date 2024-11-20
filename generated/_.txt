@@ -1,20 +1,16 @@
-Einfache Zinsrechnung
+Brueche erweitern und kuerzen
+
+ * Beschreibung
+
+Zum Erweitern multipliziere Zaehler und Nenner mit der gleichen Zahl. Zum Kuerzen  dividiere sie durch den groessten gemeinsamen Teiler
 
  * Beispiel
 
-Ein Kapital von 1000 Euro bei 5 % Zinsen für 1 Jahr: Zinsen = (1000 x 5 x 1) / 100 = 50 Euro.
-
- * Formel
-
-Zinsen = (Kapital x Zinssatz x Zeit) / 100
+2/4 = 1/2 und 3/6 = 1/2
 
  * Aufgaben
 
-1) Kapital = 2000 Euro, Zinssatz = 4 %, Zeit = 2 Jahre
-2) Kapital = 1500 Euro, Zinssatz = 3 %, Zeit = 1 Jahr
+1) Kuerze 6/9
+2) Erweitere 1/3 mit 5
 
- * Lösungen
-
-1) 160
-2) 45
 
