@@ -13,13 +13,13 @@
   },
   "2": {
     "Header": "Multiplikation und Division",
-    "Topic": "Rechnen mit grossen Zahlen (Multiplikation und Division)",
-    "Description": "Bei der Multiplikation und Division grosser Zahlen ist es wichtig, Schritt für Schritt vorzugehen. Nutze das Einmaleins als Grundlage.",
+    "Topic": "Rechnen mit großen Zahlen (Multiplikation und Division)",
+    "Description": "Bei der Multiplikation und Division großer Zahlen ist es wichtig, Schritt für Schritt vorzugehen. Nutze das Einmaleins als Grundlage.",
     "Example": "234 x 12 = 2808 und 144 / 12 = 12",
     "Assignments": ["432 x 23 = ?", "560 / 7 = ?"],
     "Solutions": ["3", "4"],
     "ReferTo": {
-      "text": "Überpruefen Sie die Grundlagen der Addition und Subtraktion",
+      "text": "Überprüfen Sie die Grundlagen der Addition und Subtraktion",
       "id": 1
     }
   },
@@ -35,7 +35,7 @@
   "4": {
     "Header": "Erweitern und Kürzen von Brüchen",
     "Topic": "Brüche erweitern und kürzen",
-    "Description": "Zum Erweitern multipliziere Zähler und Nenner mit der gleichen Zahl. Zum Kürzen dividiere sie durch den grössten gemeinsamen Teiler",
+    "Description": "Zum Erweitern multipliziere Zähler und Nenner mit der gleichen Zahl. Zum Kürzen dividiere sie durch den größten gemeinsamen Teiler",
     "Example": "2/4 = 1/2 und 3/6 = 1/2",
     "Assignments": ["Kürze 6/9", "Erweitere 1/3 mit 5"],
     "Solutions": ["7", "8"],
@@ -51,7 +51,7 @@
     "Formula": "A = l x b",
     "Example": "Rechteck mit l = 5 cm und b = 3 cm: A = 5 x 3 = 15 cm2",
     "Assignments": [
-      "Ein Quadrat mit Seitenlaenge 4 cm - berechne die Fläche.",
+      "Ein Quadrat mit Seitenlänge 4 cm - berechne die Fläche.",
       "Ein Rechteck mit l = 7 cm und b = 2 cm - berechne die Fläche."
     ],
     "Solutions": ["9", "10"],
@@ -157,7 +157,7 @@
     "Header": "Wahrscheinlichkeitsrechnung: Einführung",
     "Topic": "Grundbegriffe der Wahrscheinlichkeitsrechnung",
     "Formula": "Wahrscheinlichkeit = (Gewünschte Ereignisse / Mögliche Ereignisse)",
-    "Example": "Bei einem Würfel ist die Wahrscheinlichkeit fuer eine 6: 1/6",
+    "Example": "Bei einem Würfel ist die Wahrscheinlichkeit für eine 6: 1/6",
     "Assignments": [
       "Was ist die Wahrscheinlichkeit, bei einem Würfel eine gerade Zahl zu würfeln?",
       "Ziehen Sie eine rote Karte aus einem Kartenspiel (52 Karten, 26 rot)"
