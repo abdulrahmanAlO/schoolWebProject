@@ -28,6 +28,8 @@ launch.ps1
 ```bash
 launch.sh
 ```
+#### Bekannte Fehler
+Windows erkennt höchstwahrscheinlich das Skript als Bedrohung. Die ```get-executionpolicy``` sollte ```unrestricted``` sein. Sollte das nicht klappen kann auch ```remotesigned``` verwendet werden. In dem Fall müssen Sie allerdings die auszuführende Datei einmal "neu erstellen" bzw die Inhalte in eine powershell kopieren. Viel Glück! (die Signatur kostet Geld)
 #### 3 .  Website besuchen
 
 ## Bedienung
