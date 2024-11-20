@@ -13,9 +13,10 @@
 <div class="center">
   {#each lectureIds as lecture_id}
     <button class="edublock" onclick={() => changeWindow(lecture_id)}
-      ><div>
+      ><div class="distribute">
         <p>{data.lectures[lecture_id].Topic}</p>
-        <img src="/{data.svgrefs[lecture_id]?.ref}" alt="img">
+        <p class="grow"></p>
+        <img src="/topic_svgs/{data.svgrefs[lecture_id]?.ref}" alt="img" />
       </div></button
     >
   {/each}
@@ -35,10 +36,41 @@
     <img src="bild.png" alt="circle" />
     <img src="bild.png" alt="circle" />
     <img src="bild.png" alt="circle" />
+    <img src="bild.png" alt="circle" />
+    <img src="bild.png" alt="circle" />
+    <img src="bild.png" alt="circle" />
   </div>
 </div>
 
 <style>
+  button.edublock {
+    border: 0;
+    cursor: pointer;
+    border-radius: 6px;
+    font-weight: bold;
+    box-shadow: 1px 2px 3px rgba(0, 0, 0, 0.2);
+    color: white;
+
+    align-content: center;
+    padding: 0px 10px;
+
+    width: 20em;
+    height: 7em;
+
+    background-color: rgba(0, 18, 178, 0.716);
+    cursor: pointer;
+    font-size: larger;
+  }
+  button.edublock:hover {
+    animation: box-shadow 1s forwards cubic-bezier(0.075, 0.82, 0.165, 1);
+  }
+  .distribute {
+    display: flex;
+    flex-direction: column;
+  }
+  .grow {
+    flex-grow: 1;
+  }
   .edublock img {
     display: inline-block;
     vertical-align: middle;
@@ -188,28 +220,6 @@
       transform: translateY(-3em);
       box-shadow: none;
     }
-  }
-  button.edublock {
-    border: 0;
-    cursor: pointer;
-    border-radius: 6px;
-    font-weight: bold;
-    box-shadow: 1px 2px 3px rgba(0, 0, 0, 0.2);
-    color: white;
-
-    padding: 20px;
-    padding-top: 40px;
-    padding-bottom: 40px;
-
-    width: 20em;
-    height: 7em;
-
-    background-color: rgba(0, 18, 178, 0.716);
-    cursor: pointer;
-    font-size: larger;
-  }
-  button.edublock:hover {
-    animation: box-shadow 1s forwards cubic-bezier(0.075, 0.82, 0.165, 1);
   }
 
   @keyframes box-shadow {
