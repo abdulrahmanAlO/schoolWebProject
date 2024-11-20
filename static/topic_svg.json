@@ -1,45 +1,48 @@
 {
     "1": {
-      "ref": "ger.png"
+      "ref": "ruler-solid.svg"
     },
     "2": {
-      "ref": null
+      "ref": "ruler-solid.svg"
     },
     "3": {
-      "ref": null
+      "ref": "fraction.svg"
     },
     "4": {
-      "ref": null
+      "ref": "fraction.svg"
     },
     "5": {
-      "ref": null
+      "ref": "square.svg"
     },
     "6": {
-      "ref": null
+      "ref": "square_solid.svg"
     },
     "7": {
-      "ref": null
+      "ref": "shapes-solid.svg"
     },
     "8": {
-      "ref": null
+      "ref": "circle-notch-solid.svg"
     },
     "9": {
-      "ref": null
+      "ref": "cube-solid.svg"
     },
     "10": {
-      "ref": null
+      "ref": "calculator-solid.svg"
     },
     "11": {
-      "ref": null
+      "ref": "calculator-solid.svg"
+    },
+    "12":{
+      "ref":"lightbulb-solid.svg"
     },
     "13": {
-      "ref": null
+      "ref": "coins-solid.svg"
     },
     "14": {
-      "ref": null
+      "ref": "dice-solid.svg"
     },
     "15": {
-      "ref": null
+      "ref": "react-brands-solid.svg"
     }
   }
   

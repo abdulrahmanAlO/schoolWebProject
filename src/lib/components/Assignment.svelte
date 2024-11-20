@@ -190,7 +190,7 @@
   }
   .contain_sol {
     width: fit-content;
-    padding: 2em 4em;
+    margin: 2em 4em;
   }
   .animate_solution {
     animation: box-shadow-pulse 2s;
