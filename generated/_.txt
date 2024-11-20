@@ -1,0 +1,20 @@
+Simple Interest calculation
+
+ * Example
+
+A capital of 1000 euros at 5% interest for 1 year: Interest = (1000 x 5 x 1) / 100 = 50 euros
+
+ * Formula
+
+Interest = (Capital x Interest Rate x Time) / 100
+
+ * Assignments
+
+1) Capital = 2000 euros, Interest Rate = 4%, Time = 2 years
+2) Capital = 1500 euros, Interest Rate = 3%, Time = 1 year
+
+ * Solutions
+
+1) 160
+2) 45
+

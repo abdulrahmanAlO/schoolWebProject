@@ -1,0 +1,1 @@
+fetch("http://localhost:5173/api", {method:"PUT"}).catch(e=>console.log(e))

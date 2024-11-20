@@ -4,7 +4,7 @@ interface lecturejson {
 }
 
 interface solutionjson {
-  [key: number]: solution;
+  [key: string]: solution;
 }
 
 interface solutionTypejson {
@@ -12,14 +12,14 @@ interface solutionTypejson {
 }
 
 interface svgrefjson {
-  [key: string]: {ref: null | string}
+  [key: string]: { ref: null | string };
 }
 
 interface lecture {
   Header: string;
   Topic: string;
   Example: string;
-  Image?: { "title": string, "src": "/grafik.png" };
+  Image?: { title: string; src: "/grafik.png" };
   Assignments: string[];
   Solutions: string[];
   ReferTo: lectureReferTo;
@@ -56,6 +56,7 @@ interface assignment_keys {
   title: string;
   solve: string;
   add: string;
+  download: string;
 }
 interface keys {
   Descripton: lang_generic<string>;
@@ -73,6 +74,7 @@ interface solution_keys {
   download: string;
   wrong: string;
   right: string;
+  notice: string;
 }
 
 interface lang_generic<P> {
