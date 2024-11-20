@@ -3,6 +3,7 @@ import type { LayoutLoad } from "./$types";
 
 export const load: LayoutLoad = async ({ data, params, fetch }) => {
   let pre_lang = params.lang;
+  let lesson_id = params.id
   if (pre_lang && ["de", "en"].includes(pre_lang)) {
     lang.set(pre_lang as "de" | "en");
   } else {
@@ -23,8 +24,6 @@ export const load: LayoutLoad = async ({ data, params, fetch }) => {
   
   let load_keys: keys = await fetch("/keys.json").then((r) => r.json());
   keys.set(load_keys);
-  console.log(svgrefs[Object.keys(lectures)[0]].ref);
-  
 
-  return { lectures, solutions, solutionTypes, svgrefs };
+  return { lectures, solutions, solutionTypes, svgrefs, lesson_id };
 };

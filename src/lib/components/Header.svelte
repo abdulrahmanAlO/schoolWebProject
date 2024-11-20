@@ -2,7 +2,12 @@
   import { goto } from "$app/navigation";
   import { accessGranted, password } from "$lib/stores/Authentification.svelte";
   import { keys, lang } from "$lib/stores/lang.svelte";
-  let inputpassword = "";
+  let {
+    lesson_id,
+    lesson_topic,
+  }: { lesson_id: string | undefined; lesson_topic: string | undefined } =
+    $props();
+  let inputpassword = $state("");
   function checkPassword() {
     if (inputpassword === $password) {
       $accessGranted = true; // Zugriff gewähren, wenn das Passwort korrekt ist
@@ -12,13 +17,19 @@
     }
   }
   function logout() {
-    $accessGranted = false
+    $accessGranted = false;
   }
   function change_language(new_lang: "de" | "en") {
     let new_ref = "/" + new_lang;
-    let keep_path = window.location.pathname.split("/").slice(2).join("/");
+    let keep_path = "";
+    let domain_args = window.location.pathname.split("/");
+    if (["de", "en"].includes(domain_args[1])) {
+      keep_path = "/" + window.location.pathname.split("/").slice(2).join("/");
+    } else {
+      keep_path = window.location.pathname;
+    }
     if (keep_path) {
-      new_ref += "/" + keep_path;
+      new_ref += keep_path;
     }
     goto(new_ref);
   }
@@ -28,31 +39,46 @@
   <a class="title" href="/{$lang}"
     ><img src="/bild.png" alt="School Project Logo" /></a
   >
-
+  {#if lesson_id}
+    {#if !$accessGranted}
+      <div class="access assignmentdownload">
+        <a
+          class="download"
+          href="/generated/{$lang}/{lesson_id}/format.txt"
+          download="{lesson_topic?.replaceAll(" ", "_")}.txt"
+          >{$keys.Assignments[$lang].download}</a
+        >
+      </div>
+    {:else}
+      <div class="access assignmentdownload">
+        <a
+          class="download"
+          href="/generated/{$lang}/{lesson_id}/solved/format.txt"
+          download="{lesson_topic?.replaceAll(" ", "_")}.txt">{$keys.Solution[$lang].download}</a
+        >
+        <button type="button" class="logout" onclick={logout}
+          ><img src="/right-from-bracket-solid.svg" alt="logout" /></button
+        >
+      </div>
+    {/if}
+  {/if}
   <!-- Eingabefeld und Schaltfläche zur Passwortprüfung -->
   {#if !$accessGranted}
-    <div>
+    <div class="pwinput">
       <label for="password">{$keys.Password[$lang][0]}:</label>
       <input type="password" bind:value={inputpassword} id="password" />
       <button onclick={checkPassword}>{$keys.Password[$lang][1]}</button>
     </div>
+  {:else if $accessGranted && !lesson_id}
+    <div class="access">
+      {$keys.Solution[$lang].notice}
+      <button type="button" class="logout" onclick={logout}
+        ><img src="/right-from-bracket-solid.svg" alt="logout" /></button
+      >
+    </div>
   {/if}
 
   <!-- Geschützter Bereich, der nur bei korrektem Passwort angezeigt wird -->
-  {#if $accessGranted}
-    <div class="access">
-      <a
-        class="download"
-        href="/Nachhilfematerial_fuer_fuenfte_Klasse_first_five.pdf"
-        download>{$keys.Solution[$lang].download}</a
-      >
-      <button
-        type="button"
-        class="logout"
-        onclick={logout}
-      ><img src="/right-from-bracket-solid.svg" alt="logout" /></button>
-    </div>
-  {/if}
 
   <div class="lang">
     <button
@@ -73,6 +99,9 @@
 </div>
 
 <style>
+  .assignmentdownload {
+    margin-right: 1em;
+  }
   .access {
     display: flex;
     gap: 1em;
@@ -88,7 +117,8 @@
     height: 2em;
     width: 2em;
   }
-  .transport, .logout {
+  .transport,
+  .logout {
     background: transparent;
     border: none;
     cursor: pointer;

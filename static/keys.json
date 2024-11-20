@@ -8,8 +8,8 @@
     "en": "Example"
   },
   "Assignments": {
-    "de": {"title":"Aufgaben", "solve":"überprüfen"},
-    "en": {"title":"Assignments", "solve":"solve"}
+    "de": {"title":"Aufgaben", "solve":"überprüfen", "download": "Lade Aufgaben herunter"},
+    "en": {"title":"Assignments", "solve":"solve", "download": "Download assignment"}
   },
   "Verweis": {
     "de": "Verweis",
@@ -24,8 +24,8 @@
     "en": ["Enter password", "verify"]
   },
   "Solution": {
-    "de": {"head": "Lösungen", "download": "Lade Lösungen herunter", "wrong": "falsch", "right": "richtig!"},
-    "en": {"head": "Solutions", "download": "Download solutions of assignments", "wrong":"wrong", "right": "correct!"}
+    "de": {"head": "Lösungen", "download": "Lade Aufgaben und Lösungen herunter", "wrong": "falsch", "right": "richtig!", "notice": "Lösungen freigeschaltet!"},
+    "en": {"head": "Solutions", "download": "Download assignment and solutions", "wrong":"wrong", "right": "correct!", "notice": "Solutions unlocked"}
   },
   "Chart": {
     "de": {
