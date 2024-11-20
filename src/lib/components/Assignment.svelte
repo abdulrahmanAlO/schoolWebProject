@@ -20,10 +20,15 @@
   let type: solutionType[] = $derived(
     Array.from(solutions, (k, v) => solutionTypes[Number(k.Typ)])
   );
-  let response: number[] | number[][] | undefined = $state(undefined);
+  let response: number[] | undefined = $state(undefined);
+  let response_complex: number[][] | undefined = $state(undefined);
+
   $effect(() => {
-    response =
-      type[0].op == "str_comp" ? [] : Array.from(solutions, (sol, i) => []);
+    if (type[0].op == "str_comp") {
+      response = [];
+    } else {
+      response_complex = Array.from(solutions, (sol, i) => []);
+    }
   });
   let check_response: boolean[] = $state(new Array());
   afterNavigate(() => (check_response = []));
@@ -41,23 +46,24 @@
     }
   }
   function compareResult(idx: number) {
-    if (!response) {
-      return false;
-    }
     let correct = true;
     let wrong = false;
     let res_arr: number[];
     switch (type[idx].op) {
       case "str_comp":
+        if (!response) {
+          return false
+        }
         if (solutions[idx].Loesung == response[idx]) {
           return correct;
         } else {
           return wrong;
         }
       case "part":
-        console.log(solutions[idx].Loesung, response[idx]);
-
-        res_arr = response[idx] as number[];
+        if (!response_complex) {
+          return false;
+        }
+        res_arr = response_complex[idx] as number[];
         if (
           (solutions[idx].Loesung as number[]).every(
             (num, i) => res_arr[i] == num
@@ -67,9 +73,12 @@
         }
         return wrong;
       case "split_decimal":
+        if (!response_complex) {
+          return false;
+        }
         if (typeof solutions[idx].Loesung == "number")
           throw solution_format_error("split_decimal");
-        res_arr = response[idx] as number[];
+        res_arr = response_complex[idx];
         if (res_arr.length != solutions[idx].Loesung.length - 1) {
           return wrong;
         }
@@ -80,14 +89,17 @@
         }
         return correct;
       case "chart":
+        if (!response_complex) {
+          return false;
+        }
         if (typeof solutions[idx].Loesung == "number")
           throw solution_format_error("chart");
-        res_arr = response[idx] as number[];
+        res_arr = response_complex[idx];
         if (res_arr.length != solutions[idx].Loesung.length) {
           return wrong;
         }
         if (
-          res_arr.every((r) => (solutions[idx].Loesung as number[]).includes(r))
+          (solutions[idx].Loesung as number[]).every((r) => (res_arr).includes(r))
         ) {
           return correct;
         }
@@ -140,19 +152,19 @@
         {idx + 1}&#41; {assignment}
       </p>
       <div id={String(idx)} class="contain_sol animate_solution">
-        {#if response}
-          {#if type[idx].op == "split_decimal" && response[0] instanceof Array}
+        {#if response && type[idx].op == "str_comp"}
+          <input bind:value={response[idx]} type="number" />
+        {:else if response_complex && response_complex[idx]}
+          {#if type[idx].op == "split_decimal"}
             <SplitDecimal
               high={getSplitDecimalHigh(idx)}
               steps={getSplitDecimalsSteps(idx)}
-              bind:result={response[idx]}
+              bind:result={response_complex[idx]}
             ></SplitDecimal>
-          {:else if type[idx].op == "str_comp"}
-            <input bind:value={response[idx]} type="number" />
-          {:else if type[idx].op == "part" && response[0] instanceof Array}
-            <Part bind:result={response[idx]}></Part>
-          {:else if type[idx].op == "chart" && response[0] instanceof Array}
-            <Chart bind:result={response[idx]}></Chart>
+          {:else if type[idx].op == "part"}
+            <Part bind:result={response_complex[idx]}></Part>
+          {:else if type[idx].op == "chart"}
+            <Chart bind:result={response_complex[idx]}></Chart>
           {/if}
         {/if}
       </div>
@@ -177,7 +189,7 @@
     </h3>
     {#each solutions as solution, idx}
       <p>
-        {idx + 1}) {solution.Loesung}
+        {idx + 1}&#41; {solution.Loesung}
       </p>
     {/each}
   {/if}

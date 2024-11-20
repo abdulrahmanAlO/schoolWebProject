@@ -2,12 +2,13 @@
   import Chart from "chart.js/auto";
   import { onDestroy, onMount } from "svelte";
   import { keys, lang } from "$lib/stores/lang.svelte";
+  import { afterNavigate, beforeNavigate } from "$app/navigation";
   let ctx: HTMLCanvasElement | null = $state(null);
   let { result = $bindable() }: { result: number[] } = $props();
-  $inspect(result)
   let inputval = $state(1);
   let chart: Chart<"pie"> | null = null;
   let fill = 100;
+  afterNavigate(()=>{fill=100;render()})
   let unsubscribe = lang.subscribe((new_lang) => change_label_lang(new_lang));
   let error = $state({ overflow: false, negative_input: false });
   function render(ev?: MouseEvent) {
@@ -132,9 +133,6 @@
 </div>
 
 <style>
-  *{
-    align-content: center;
-  }
   .container {
     width: 5000%;
     display: flex;
