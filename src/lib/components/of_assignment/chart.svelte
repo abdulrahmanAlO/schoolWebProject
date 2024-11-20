@@ -4,6 +4,7 @@
   import { keys, lang } from "$lib/stores/lang.svelte";
   let ctx: HTMLCanvasElement | null = $state(null);
   let { result = $bindable() }: { result: number[] } = $props();
+  $inspect(result)
   let inputval = $state(1);
   let chart: Chart<"pie"> | null = null;
   let fill = 100;

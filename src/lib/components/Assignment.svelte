@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { afterNavigate } from "$app/navigation";
   import { solution_format_error } from "$lib/assignment";
   import { accessGranted } from "$lib/stores/Authentification.svelte";
   import { keys, lang } from "$lib/stores/lang.svelte";
@@ -16,15 +17,16 @@
     solutionTypes: solutionTypejson;
   } = $props();
 
-  let type: solutionType[] = Array.from(
-    solutions,
-    (k, v) => solutionTypes[Number(k.Typ)]
+  let type: solutionType[] = $derived(
+    Array.from(solutions, (k, v) => solutionTypes[Number(k.Typ)])
   );
-
-  let response: number[] | number[][] = $state(
-    type[0].op == "str_comp" ? [] : Array.from(solutions, (sol, i) => [])
-  );
-  let check_response: boolean[] = $state(new Array(lesson.Assignments.length));
+  let response: number[] | number[][] | undefined = $state(undefined);
+  $effect(() => {
+    response =
+      type[0].op == "str_comp" ? [] : Array.from(solutions, (sol, i) => []);
+  });
+  let check_response: boolean[] = $state(new Array());
+  afterNavigate(() => (check_response = []));
   function ueberpruefung(idx: number) {
     check_response[idx] = compareResult(idx);
     let element = document.getElementById(String(idx));
@@ -39,6 +41,9 @@
     }
   }
   function compareResult(idx: number) {
+    if (!response) {
+      return false;
+    }
     let correct = true;
     let wrong = false;
     let res_arr: number[];
@@ -126,7 +131,7 @@
   </p>
   {#if lesson.Image}
     <h4>{lesson.Image.title}</h4>
-    <img src={lesson.Image.src} alt="{lesson.Image.title} accompanying image">
+    <img src={lesson.Image.src} alt="{lesson.Image.title} accompanying image" />
   {/if}
   <h3>{$keys.Assignments[$lang].title}</h3>
   {#each lesson.Assignments as assignment, idx}
@@ -135,18 +140,20 @@
         {idx + 1}&#41; {assignment}
       </p>
       <div id={String(idx)} class="contain_sol animate_solution">
-        {#if type[idx].op == "split_decimal"}
-          <SplitDecimal
-            high={getSplitDecimalHigh(idx)}
-            steps={getSplitDecimalsSteps(idx)}
-            bind:result={response[idx]}
-          ></SplitDecimal>
-        {:else if type[idx].op == "str_comp"}
-          <input bind:value={response[idx]} type="number" />
-        {:else if type[idx].op == "part"}
-          <Part bind:result={response[idx]}></Part>
-        {:else if type[idx].op == "chart"}
-          <Chart bind:result={response[idx]}></Chart>
+        {#if response}
+          {#if type[idx].op == "split_decimal" && response[0] instanceof Array}
+            <SplitDecimal
+              high={getSplitDecimalHigh(idx)}
+              steps={getSplitDecimalsSteps(idx)}
+              bind:result={response[idx]}
+            ></SplitDecimal>
+          {:else if type[idx].op == "str_comp"}
+            <input bind:value={response[idx]} type="number" />
+          {:else if type[idx].op == "part" && response[0] instanceof Array}
+            <Part bind:result={response[idx]}></Part>
+          {:else if type[idx].op == "chart" && response[0] instanceof Array}
+            <Chart bind:result={response[idx]}></Chart>
+          {/if}
         {/if}
       </div>
       <button class="solve" onclick={() => ueberpruefung(idx)}
@@ -170,7 +177,7 @@
     </h3>
     {#each solutions as solution, idx}
       <p>
-        {idx + 1}. {solution.Loesung}
+        {idx + 1}) {solution.Loesung}
       </p>
     {/each}
   {/if}
@@ -191,9 +198,6 @@
   .contain_sol {
     width: fit-content;
     margin: 2em 4em;
-  }
-  .animate_solution {
-    animation: box-shadow-pulse 2s;
   }
   @keyframes box-shadow-pulse {
     0% {
