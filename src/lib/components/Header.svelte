@@ -44,8 +44,8 @@
       <div class="access assignmentdownload">
         <a
           class="download"
-          href="/generated/{$lang}/{lesson_id}/format.txt"
-          download="{lesson_topic?.replaceAll(" ", "_")}.txt"
+          href="/generated/{$lang}/{lesson_id}/format.pdf"
+          download="{lesson_topic?.replaceAll(" ", "_")}.pdf"
           >{$keys.Assignments[$lang].download}</a
         >
       </div>
@@ -53,8 +53,8 @@
       <div class="access assignmentdownload">
         <a
           class="download"
-          href="/generated/{$lang}/{lesson_id}/solved/format.txt"
-          download="{lesson_topic?.replaceAll(" ", "_")}.txt">{$keys.Solution[$lang].download}</a
+          href="/generated/{$lang}/{lesson_id}/solved/format.pdf"
+          download="{lesson_topic?.replaceAll(" ", "_")}.pdf">{$keys.Solution[$lang].download}</a
         >
         <button type="button" class="logout" onclick={logout}
           ><img src="/right-from-bracket-solid.svg" alt="logout" /></button

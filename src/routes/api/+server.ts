@@ -3,6 +3,8 @@ import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { error } from "@sveltejs/kit";
 import { keys } from "$lib/stores/lang.svelte";
 import { get } from "svelte/store";
+import PDFDocument from "pdfkit";
+import fs from "node:fs";
 interface requesttype {
   lang: "de" | "en";
   lesson_id: number;
@@ -22,51 +24,76 @@ export const POST: RequestHandler = async ({ request, fetch }) => {
       (id_string) => (solutionjson as solutionjson)[id_string].Loesung
     );
   }
+
   await mkdir("generated").catch((e) => {});
-  let s = generateLecture(lesson, req.lang, solutions);
-  await writeFile("generated/_.txt", s).then((r) => console.log(r));
-  let file = await readFile("generated/_.txt");
-  if (file) {
-    return new Response(file);
-  } else {
-    return error(404);
-  }
+  let write_promise = fs.createWriteStream("generated/_.pdf")
+  let doc = new PDFDocument();
+  doc.pipe(write_promise);
+  generateLecture(doc, lesson, req.lang, solutions);
+  doc.end();
+  return new Promise((res, rej)=> {
+    write_promise.on("close",async ()=> {
+      let file = await readFile("generated/_.pdf");
+      if (file) {
+        res(new Response(file));
+      } else {
+        res(error(404));
+      }
+    })
+  })
+  
 };
 
 function generateLecture(
+  doc: PDFKit.PDFDocument,
   lesson: lecture,
   lang: "de" | "en",
   solutions?: solution["Loesung"][]
 ) {
   let k = get(keys);
-  let s = lesson.Topic + "\n\n";
+  add_paragraph(doc, lesson.Topic)
+  //doc.moveDown();
   if (lesson.Description) {
-    s += " * " + k.Descripton[lang] + "\n\n";
-    s += lesson.Description + "\n\n";
+    add_paragraph(doc, k.Descripton[lang], lesson.Description)
   }
-  s += " * " + k.Example[lang] + "\n\n";
-  s += lesson.Example + "\n\n";
+  add_paragraph(doc, k.Example[lang], lesson.Example)
   if (lesson.Formula) {
-    s += " * " + k.Formula[lang] + "\n\n";
-    s += lesson.Formula + "\n\n";
+    add_paragraph(doc, k.Example[lang], lesson.Example)
   }
-  s += " * " + k.Assignments[lang].title + "\n\n";
+  add_paragraph(doc, k.Assignments[lang].title)
   for (let i = 0; i < lesson.Assignments.length; i++) {
-    s += `${i + 1}) ` + lesson.Assignments[i] + "\n";
+    add_line(doc, lesson.Assignments[i]);
   }
-  s+="\n"
   if (solutions) {
-    s += " * " + k.Solution[lang].head + "\n\n";
+    add_paragraph(doc, k.Solution[lang].head)
     for (let i = 0; i < solutions.length; i++) {
-      s += `${i + 1}) `;
-      if (solutions[i] instanceof Array) {
-        s += (solutions[i] as Array<number>).join(" - ");
-      } else {
-        s += solutions[i];
-      }
-      s += "\n";
+      add_line(doc, `${i + 1}) ${
+        solutions[i] instanceof Array? (solutions[i] as Array<number>).join(" - "):solutions[i]
+      }`);
     }
   }
-  s+="\n"
-  return s;
+  return;
+}
+
+function set_font(doc: PDFKit.PDFDocument, type: "h1" | "p") {
+  if (type == "h1") {
+    doc.font("Times-Bold");
+    doc.fontSize(20);
+  } else {
+    doc.font("Times-Roman");
+    doc.fontSize(14);
+  }
+}
+
+function add_paragraph(doc: PDFKit.PDFDocument, title: string, paragraph?: string) {
+  set_font(doc, "h1");
+  doc.text(title);
+  if (paragraph) {
+    add_line(doc, paragraph)
+  }
+}
+
+function add_line(doc:PDFKit.PDFDocument, line:string) {
+  set_font(doc, "p");
+  doc.text(line);
 }
