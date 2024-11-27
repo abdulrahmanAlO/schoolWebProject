@@ -22,7 +22,7 @@
   );
   let response: number[] | undefined = $state(undefined);
   let response_complex: number[][] | undefined = $state(undefined);
-
+  $inspect(response)
   $effect(() => {
     if (type[0].op == "str_comp") {
       response = [];
