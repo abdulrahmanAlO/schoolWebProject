@@ -1,0 +1,73 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Subject {
+  id      Int             @id @default(autoincrement())
+  name    string_content?
+  lessons Lesson[]
+}
+
+model Lesson {
+  id          Int             @id @default(autoincrement())
+  Subject     Subject         @relation(fields: [subject_id], references: [id], onDelete: Cascade)
+  subject_id  Int
+  Header      string_content? @relation("HeaderContent")
+  Topic       string_content? @relation("TopicContent")
+  Description string_content? @relation("DescriptionContent")
+  Example     string_content? @relation("ExampleContent")
+  Assignments Assignment[]
+  ReferTo     Lesson          @relation(fields: [refer_to_id], references: [id], name: "parent")
+  refer_to_id Int
+
+  Lesson Lesson[] @relation(name: "parent")
+}
+
+enum SolutionTypeEnum {
+  str_comp
+  part
+  split_decimal
+  chart
+}
+
+model Solution {
+  id            Int        @id
+  num           Int
+  Assignment    Assignment @relation(fields: [assignment_id], references: [id], onDelete: Cascade)
+  assignment_id Int
+}
+
+model Assignment {
+  id        Int              @id @default(autoincrement())
+  Lesson    Lesson           @relation(fields: [lesson_id], references: [id])
+  lesson_id Int
+  text      string_content?
+  solutions Solution[]
+  op        SolutionTypeEnum
+}
+
+model string_content {
+  id            Int         @id
+  en            String
+  de            String
+  forAssignment Assignment? @relation(fields: [assignment_id], references: [id], onDelete: Cascade)
+  assignment_id Int?        @unique
+  forExample    Lesson?     @relation("ExampleContent", fields: [lesson_id], references: [id], onDelete: Cascade, map: "example_content_id")
+  forDesciption Lesson?     @relation("DescriptionContent", fields: [lesson_id], references: [id], onDelete: Cascade, map: "description_content_id")
+  forTopic      Lesson?     @relation("TopicContent", fields: [lesson_id], references: [id], onDelete: Cascade, map: "topic_content_id")
+  forHeader     Lesson?     @relation("HeaderContent", fields: [lesson_id], references: [id], onDelete: Cascade, map: "header_content_id")
+  lesson_id     Int?        @unique
+  forSubject    Subject?    @relation(fields: [subject_id], references: [id], onDelete: Cascade)
+  subject_id    Int?        @unique
+}

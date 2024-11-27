@@ -134,7 +134,7 @@
 
 <style>
   .container {
-    width: 5000%;
+    width: 100%;
     display: flex;
   }
   .list {
