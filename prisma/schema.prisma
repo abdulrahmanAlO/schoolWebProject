@@ -58,7 +58,7 @@ model Assignment {
 }
 
 model string_content {
-  id            Int         @id
+  id            Int         @id @default(autoincrement())
   en            String
   de            String
   forAssignment Assignment? @relation(fields: [assignment_id], references: [id], onDelete: Cascade)
