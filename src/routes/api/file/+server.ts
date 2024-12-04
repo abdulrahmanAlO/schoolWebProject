@@ -1,35 +1,31 @@
-import type { RequestHandler } from "./$types";
-import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
+import type { RequestHandler } from "../$types";
+import { mkdir, readFile } from "node:fs/promises";
 import { error } from "@sveltejs/kit";
 import { keys } from "$lib/stores/lang.svelte";
 import { get } from "svelte/store";
 import PDFDocument from "pdfkit";
 import fs from "node:fs";
+import type { lang, load_lesson, load_lesson_req } from "$lib/server/api";
+import { mapAssignmentSolutions } from "$lib/assignment";
 interface requesttype {
-  lang: "de" | "en";
-  lesson_id: number;
+  lang: lang;
+  lesson_header: string;
   solved: undefined | boolean;
 }
 export const POST: RequestHandler = async ({ request, fetch }) => {
   let req: requesttype = await request.json();
-  let lectures: lecturejson = await fetch(`/lectures/${req.lang}.json`).then(
-    (r) => r.json()
-  );
-  let lesson = lectures[req.lesson_id];
-  let solutionjson: solutionjson | undefined = undefined;
-  let solutions: solution["Loesung"][] | undefined = undefined;
+  let req_to_load: load_lesson_req = {lang: req.lang, text_content: req.lesson_header}
+
+  let lesson: load_lesson = await fetch("/api/lesson", {method: "PUT", body: JSON.stringify(req_to_load)}).then(r=>r.json())
   if (req.solved) {
-    solutionjson = await fetch("/solution.json").then((r) => r.json());
-    solutions = lesson.Solutions.map(
-      (id_string) => (solutionjson as solutionjson)[id_string].Loesung
-    );
+
   }
 
   await mkdir("generated").catch((e) => {});
   let write_promise = fs.createWriteStream("generated/_.pdf")
   let doc = new PDFDocument();
   doc.pipe(write_promise);
-  generateLecture(doc, lesson, req.lang, solutions);
+  generateLecture(doc, lesson, req.lang, mapAssignmentSolutions(lesson));
   doc.end();
   return new Promise((res, rej)=> {
     write_promise.on("close",async ()=> {
@@ -46,23 +42,32 @@ export const POST: RequestHandler = async ({ request, fetch }) => {
 
 function generateLecture(
   doc: PDFKit.PDFDocument,
-  lesson: lecture,
+  lesson: load_lesson,
   lang: "de" | "en",
-  solutions?: solution["Loesung"][]
+  solutions?: number[][]
 ) {
   let k = get(keys);
-  add_paragraph(doc, lesson.Topic)
+  if (lesson.Topic) {
+    add_paragraph(doc, lesson.Topic[lang])
+  }
   //doc.moveDown();
   if (lesson.Description) {
-    add_paragraph(doc, k.Descripton[lang], lesson.Description)
+    add_paragraph(doc, k.Descripton[lang], lesson.Description[lang])
   }
-  add_paragraph(doc, k.Example[lang], lesson.Example)
-  if (lesson.Formula) {
-    add_paragraph(doc, k.Example[lang], lesson.Example)
+  if (lesson.Example) {
+    add_paragraph(doc, k.Example[lang], lesson.Example[lang])
+  }
+  if (lesson.formula) {
+    add_paragraph(doc, k.Example[lang], lesson.formula)
   }
   add_paragraph(doc, k.Assignments[lang].title)
   for (let i = 0; i < lesson.Assignments.length; i++) {
-    add_line(doc, lesson.Assignments[i]);
+    let text = lesson.Assignments[i].text
+    if (text) {
+      add_line(doc, text[lang]);
+    } else {
+      console.log("ERROR! > Assignment " + lesson.Assignments[i].id + " doesn't have a solution text assigned...");
+    }
   }
   if (solutions) {
     add_paragraph(doc, k.Solution[lang].head)

@@ -1,20 +1,3 @@
-// place files you want to import through the `$lib` alias in this folder.
-interface lecturejson {
-  [key: string]: lecture;
-}
-
-interface solutionjson {
-  [key: string]: solution;
-}
-
-interface solutionTypejson {
-  [key: number]: solutionType;
-}
-
-interface svgrefjson {
-  [key: string]: { ref: null | string };
-}
-
 interface lecture {
   Header: string;
   Topic: string;
@@ -31,16 +14,6 @@ interface lectureReferTo {
   id: number;
 }
 
-interface solution {
-  Typ: string;
-  Loesung: number | number[];
-}
-
-interface solutionType {
-  op: solutionOpType;
-}
-
-type solutionOpType = "str_comp" | "part" | "split_decimal" | "chart";
 interface chart_keys {
   head1: string;
   head2: string;
@@ -67,6 +40,7 @@ interface keys {
   Password: lang_generic<string[]>;
   Solution: lang_generic<solution_keys>;
   Chart: lang_generic<chart_keys>;
+  Grade: lang_generic<string>;
 }
 
 interface solution_keys {

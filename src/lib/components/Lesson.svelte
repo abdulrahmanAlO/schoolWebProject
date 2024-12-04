@@ -1,8 +1,13 @@
 <script lang="ts">
   import { afterNavigate } from "$app/navigation";
-  import { solution_format_error } from "$lib/assignment";
+  import {
+    response_array_format_error,
+    solution_format_error,
+  } from "$lib/assignment";
+  import type { load_lesson } from "$lib/server/api";
   import { accessGranted } from "$lib/stores/Authentification.svelte";
   import { keys, lang } from "$lib/stores/lang.svelte";
+  import type { SolutionTypeEnum } from "@prisma/client";
   import Chart from "./of_assignment/chart.svelte";
   import Part from "./of_assignment/part.svelte";
   import SplitDecimal from "./of_assignment/split_decimal.svelte";
@@ -10,25 +15,20 @@
   let {
     lesson,
     solutions,
-    solutionTypes,
   }: {
-    lesson: lecture;
-    solutions: solution[];
-    solutionTypes: solutionTypejson;
+    lesson: load_lesson;
+    solutions: number[][];
   } = $props();
 
-  let type: solutionType[] = $derived(
-    Array.from(solutions, (k, v) => solutionTypes[Number(k.Typ)])
+  let type: SolutionTypeEnum[] = $derived(
+    Array.from(lesson.Assignments, (k, v) => k.op)
   );
   let response: number[] | undefined = $state(undefined);
   let response_complex: number[][] | undefined = $state(undefined);
-  $inspect(response)
+  $inspect(response);
   $effect(() => {
-    if (type[0].op == "str_comp") {
-      response = [];
-    } else {
-      response_complex = Array.from(solutions, (sol, i) => []);
-    }
+    response = [];
+    response_complex = Array.from(lesson.Assignments, (sol, i) => []);
   });
   let check_response: boolean[] = $state(new Array());
   afterNavigate(() => (check_response = []));
@@ -48,42 +48,48 @@
   function compareResult(idx: number) {
     let correct = true;
     let wrong = false;
-    let res_arr: number[];
-    switch (type[idx].op) {
+    switch (type[idx]) {
       case "str_comp":
+        // catching wrong formats
         if (!response) {
-          return false
+          throw response_array_format_error("number", 53);
         }
-        if (solutions[idx].Loesung == response[idx]) {
+
+        // solution logic
+        if (solutions[idx][0] == response[idx]) {
           return correct;
         } else {
           return wrong;
         }
       case "part":
-        if (!response_complex) {
-          return false;
+        // catching wrong formats
+
+        if (!response_complex || !response_complex[idx]) {
+          throw response_array_format_error("number array", 68);
         }
-        res_arr = response_complex[idx] as number[];
+
+        // solution logic
         if (
-          (solutions[idx].Loesung as number[]).every(
-            (num, i) => res_arr[i] == num
+          (solutions[idx] as number[]).every(
+            (num, i) => (response_complex as number[][])[idx][i] == num
           )
         ) {
           return correct;
         }
         return wrong;
       case "split_decimal":
+        // catching wrong formats
+
         if (!response_complex) {
           return false;
         }
-        if (typeof solutions[idx].Loesung == "number")
-          throw solution_format_error("split_decimal");
-        res_arr = response_complex[idx];
-        if (res_arr.length != solutions[idx].Loesung.length - 1) {
+
+        // solution logic
+        if (response_complex[idx].length != solutions[idx].length - 1) {
           return wrong;
         }
-        for (let i = 0; i < res_arr.length; i++) {
-          if (res_arr[i] != solutions[idx].Loesung[i + 1]) {
+        for (let i = 0; i < response_complex[idx].length; i++) {
+          if (response_complex[idx][i] != solutions[idx][i + 1]) {
             return wrong;
           }
         }
@@ -92,14 +98,13 @@
         if (!response_complex) {
           return false;
         }
-        if (typeof solutions[idx].Loesung == "number")
-          throw solution_format_error("chart");
-        res_arr = response_complex[idx];
-        if (res_arr.length != solutions[idx].Loesung.length) {
+        if (response_complex[idx].length != solutions[idx].length) {
           return wrong;
         }
         if (
-          (solutions[idx].Loesung as number[]).every((r) => (res_arr).includes(r))
+          (solutions[idx] as number[]).every((r) =>
+            (response_complex as number[][])[idx].includes(r)
+          )
         ) {
           return correct;
         }
@@ -109,15 +114,15 @@
   }
 
   function getSplitDecimalHigh(idx: number) {
-    if (typeof solutions[idx].Loesung == "number")
-      throw solution_format_error("split_decimal");
-    return solutions[idx].Loesung[0] as number;
+    if (typeof solutions[idx] == "number")
+      throw solution_format_error("split_decimal", 121);
+    return solutions[idx][0] as number;
   }
 
   function getSplitDecimalsSteps(idx: number) {
-    if (typeof solutions[idx].Loesung == "number")
-      throw solution_format_error("split_decimal");
-    return solutions[idx].Loesung.slice(1) as number[];
+    if (typeof solutions[idx] == "number")
+      throw solution_format_error("split_decimal", 127);
+    return solutions[idx].slice(1) as number[];
   }
 </script>
 
@@ -131,10 +136,10 @@
       {lesson.Description}
     </p>
   {/if}
-  {#if lesson.Formula}
+  {#if lesson.formula}
     <h3>{$keys.Formula[$lang]}</h3>
     <p>
-      {lesson.Formula}
+      {lesson.formula}
     </p>
   {/if}
   <h3>{$keys.Example[$lang]}</h3>
@@ -152,18 +157,18 @@
         {idx + 1}&#41; {assignment}
       </p>
       <div id={String(idx)} class="contain_sol animate_solution">
-        {#if response && type[idx].op == "str_comp"}
+        {#if response && type[idx] == "str_comp"}
           <input bind:value={response[idx]} type="number" />
         {:else if response_complex && response_complex[idx]}
-          {#if type[idx].op == "split_decimal"}
+          {#if type[idx] == "split_decimal"}
             <SplitDecimal
               high={getSplitDecimalHigh(idx)}
               steps={getSplitDecimalsSteps(idx)}
               bind:result={response_complex[idx]}
             ></SplitDecimal>
-          {:else if type[idx].op == "part"}
+          {:else if type[idx] == "part"}
             <Part bind:result={response_complex[idx]}></Part>
-          {:else if type[idx].op == "chart"}
+          {:else if type[idx] == "chart"}
             <Chart bind:result={response_complex[idx]}></Chart>
           {/if}
         {/if}
@@ -189,14 +194,16 @@
     </h3>
     {#each solutions as solution, idx}
       <p>
-        {idx + 1}&#41; {solution.Loesung}
+        {idx + 1}&#41; {solution}
       </p>
     {/each}
   {/if}
-  <h3>{$keys.Verweis[$lang]}</h3>
-  <a href="/{$lang}/lesson/{lesson.ReferTo.id}">
-    {lesson.ReferTo.text}
-  </a>
+  {#if lesson.ReferTo.Header}
+    <h3>{$keys.Verweis[$lang]}</h3>
+    <a href="/{$lang}/lesson/{lesson.ReferTo.Header[$lang]}">
+      {lesson.ReferTo.Header[$lang]}
+    </a>
+  {/if}
 </div>
 
 <style>

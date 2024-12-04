@@ -3,9 +3,8 @@
   import { accessGranted, password } from "$lib/stores/Authentification.svelte";
   import { keys, lang } from "$lib/stores/lang.svelte";
   let {
-    lesson_id,
     lesson_topic,
-  }: { lesson_id: string | undefined; lesson_topic: string | undefined } =
+  }: { lesson_topic: string | undefined } =
     $props();
   let inputpassword = $state("");
   function checkPassword() {
@@ -39,12 +38,12 @@
   <a class="title" href="/{$lang}"
     ><img src="/bild.png" alt="School Project Logo" /></a
   >
-  {#if lesson_id}
+  {#if lesson_topic}
     {#if !$accessGranted}
       <div class="access assignmentdownload">
         <a
           class="download"
-          href="/generated/{$lang}/{lesson_id}/format.pdf"
+          href="/generated/{$lang}/{lesson_topic}/format.pdf"
           download="{lesson_topic?.replaceAll(" ", "_")}.pdf"
           >{$keys.Assignments[$lang].download}</a
         >
@@ -53,7 +52,7 @@
       <div class="access assignmentdownload">
         <a
           class="download"
-          href="/generated/{$lang}/{lesson_id}/solved/format.pdf"
+          href="/generated/{$lang}/{lesson_topic}/solved/format.pdf"
           download="{lesson_topic?.replaceAll(" ", "_")}.pdf">{$keys.Solution[$lang].download}</a
         >
         <button type="button" class="logout" onclick={logout}
@@ -69,7 +68,7 @@
       <input type="password" bind:value={inputpassword} id="password" />
       <button onclick={checkPassword}>{$keys.Password[$lang][1]}</button>
     </div>
-  {:else if $accessGranted && !lesson_id}
+  {:else if $accessGranted && !lesson_topic}
     <div class="access">
       {$keys.Solution[$lang].notice}
       <button type="button" class="logout" onclick={logout}
