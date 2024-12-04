@@ -10,6 +10,7 @@ export const load: PageLoad = async ({fetch, params}) => {
     let req: load_lessons_from_subject_req = {lang: params.lang as lang, text_content: params.subject_name}
 
     let lessons: load_lessons_from_subject | undefined = await fetch("/api/subject", {method: "PUT", body: JSON.stringify(req)}).then(r=> r.json())
-
+    console.log(lessons);
+    
     return {lessons}
 };

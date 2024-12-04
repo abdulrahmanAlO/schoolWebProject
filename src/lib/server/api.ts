@@ -43,6 +43,7 @@ export type load_lesson_req = text_content_based_request
 
 
 export type load_lesson_includes = {
+    Header: {select: lang_optional_arg}
     Assignments: {
         include: {
             text: {select: lang_optional_arg};

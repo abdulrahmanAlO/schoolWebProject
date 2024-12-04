@@ -127,13 +127,20 @@
 </script>
 
 <div>
-  <h2>
-    {lesson.Topic}
-  </h2>
+  {#if lesson.Header}
+    <h2>
+      {lesson.Header[$lang]}
+    </h2>
+  {/if}
+  {#if lesson.Topic}
+    <h2>
+      {lesson.Topic[$lang]}
+    </h2>
+  {/if}
   {#if lesson.Description}
     <h3>{$keys.Descripton[$lang]}</h3>
     <p>
-      {lesson.Description}
+      {lesson.Description[$lang]}
     </p>
   {/if}
   {#if lesson.formula}
@@ -142,10 +149,12 @@
       {lesson.formula}
     </p>
   {/if}
-  <h3>{$keys.Example[$lang]}</h3>
-  <p>
-    {lesson.Example}
-  </p>
+  {#if lesson.Example}
+    <h3>{$keys.Example[$lang]}</h3>
+    <p>
+      {lesson.Example[$lang]}
+    </p>
+  {/if}
   {#if lesson.Image}
     <h4>{lesson.Image.title}</h4>
     <img src={lesson.Image.src} alt="{lesson.Image.title} accompanying image" />
@@ -198,7 +207,7 @@
       </p>
     {/each}
   {/if}
-  {#if lesson.ReferTo.Header}
+  {#if lesson.ReferTo?.Header}
     <h3>{$keys.Verweis[$lang]}</h3>
     <a href="/{$lang}/lesson/{lesson.ReferTo.Header[$lang]}">
       {lesson.ReferTo.Header[$lang]}

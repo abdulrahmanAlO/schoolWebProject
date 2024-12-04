@@ -13,7 +13,7 @@
   );
   function changeWindow(arg: string | number) {
     goto(
-      `${data.lang}/grade/${data.grade_number}/subject/${data.subject_name}/lesson/${arg}`
+      `/${data.lang}/grade/${data.grade_number}/subject/${data.subject_name}/lesson/${arg}`
     );
   }
 
@@ -24,17 +24,26 @@
   }
 </script>
 
-{#if string_contents}
-  <EdublockList
-    {changeWindowToForm}
-    {changeWindow}
-    {string_contents}
-    unique_keys={string_contents}
-  ></EdublockList>
-{:else}
-  Keine lessons :&#40;
-{/if}
+<div>
+  {#if string_contents}
+    <EdublockList
+      {changeWindowToForm}
+      {changeWindow}
+      {string_contents}
+      unique_keys={string_contents}
+    ></EdublockList>
+  {:else}
+    Keine lessons :&#40;
+  {/if}
+  
+  {#if display_lesson_form}
+    <LessonForm subject_id={data.subject_id}></LessonForm>
+  {/if}
+</div>
 
-{#if display_lesson_form}
-  <LessonForm subject_id={data.subject_id}></LessonForm>
-{/if}
+<style>
+  div {
+    display: flex;
+    justify-content: space-evenly;
+  }
+</style>

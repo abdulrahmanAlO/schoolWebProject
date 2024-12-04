@@ -5,7 +5,7 @@
   let { grade_id }: { grade_id: number } = $props();
   let req = { Grade: { connect: { id: grade_id } }, name: {create: {de: "", en: ""}} } satisfies Prisma.SubjectCreateInput;
   async function submit(event: MouseEvent) {
-    let res = await fetch("/api/grade", {method: "POST", body: JSON.stringify(req)}).then(r=> r.json())
+    let res = await fetch("/api/subject", {method: "POST", body: JSON.stringify(req)}).then(r=> r.json())
     console.log("created", res);
     
   }
