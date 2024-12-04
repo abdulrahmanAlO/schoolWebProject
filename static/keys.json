@@ -44,5 +44,9 @@
       "label": "Part",
       "error": {"overflow": "You're surpassing 100%!", "negative_input": "We require a positive number!"}
     }
+  },
+  "Grade": {
+    "de": "Stufe",
+    "en": "Grade"
   }
 }

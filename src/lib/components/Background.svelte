@@ -1,27 +1,3 @@
-<script lang="ts">
-  import { goto } from "$app/navigation";
-  import { lang } from "$lib/stores/lang.svelte";
-  import type { PageData } from "./$types";
-
-  let { data }: { data: PageData } = $props();
-  let lectureIds = $derived(Object.keys(data.lectures));
-  function changeWindow(location: string) {
-    goto("/" + $lang + "/lesson/" + location);
-  }
-</script>
-
-<div class="center">
-  {#each lectureIds as lecture_id}
-    <button class="edublock" onclick={() => changeWindow(lecture_id)}
-      ><div class="distribute">
-        <p>{data.lectures[lecture_id].Topic}</p>
-        <p class="grow"></p>
-        <img src="/topic_svgs/{data.svgrefs[lecture_id]?.ref}" alt="img" />
-      </div></button
-    >
-  {/each}
-</div>
-
 <div class="area">
   <div class="circles">
     <img src="bild.png" alt="circle" />
@@ -43,41 +19,6 @@
 </div>
 
 <style>
-  button.edublock {
-    border: 0;
-    cursor: pointer;
-    border-radius: 6px;
-    font-weight: bold;
-    box-shadow: 1px 2px 3px rgba(0, 0, 0, 0.2);
-    color: white;
-
-    align-content: center;
-    padding: 0px 10px;
-
-    width: 20em;
-    height: 7em;
-
-    background-color: rgba(0, 18, 178, 0.716);
-    cursor: pointer;
-    font-size: larger;
-  }
-  button.edublock:hover {
-    animation: box-shadow 1s forwards cubic-bezier(0.075, 0.82, 0.165, 1);
-  }
-  .distribute {
-    display: flex;
-    flex-direction: column;
-  }
-  .grow {
-    flex-grow: 1;
-  }
-  .edublock img {
-    display: inline-block;
-    vertical-align: middle;
-    margin: 0.5em;
-    height: 2em;
-    object-fit: contain;
-  }
   * {
     margin: 0;
     padding: 0;
@@ -194,40 +135,6 @@
       transform: translateY(-1000px) rotate(720deg);
       opacity: 0;
       border-radius: 80%;
-    }
-  }
-
-  div.center {
-    background-color: transparent;
-    margin-top: 13em;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 10px;
-    animation: aasba 2s forwards;
-    will-change: transform, box-shadow;
-    backface-visibility: hidden;
-  }
-  @keyframes aasba {
-    0% {
-      transform: scale(1);
-      transform: translateY(3em);
-      box-shadow: none;
-    }
-    100% {
-      transform: scale(1.2);
-      transform: translateY(-3em);
-      box-shadow: none;
-    }
-  }
-
-  @keyframes box-shadow {
-    0% {
-      box-shadow: 0 0 0px rgb(0, 0, 0);
-    }
-    100% {
-      box-shadow: 0 0 2em rgb(0, 0, 0);
     }
   }
 </style>

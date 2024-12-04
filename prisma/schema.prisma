@@ -13,10 +13,24 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+model Grade {
+  id       Int       @id @default(autoincrement())
+  number   Int       @unique
+  Subjects Subject[]
+}
+
 model Subject {
+  id       Int             @id @default(autoincrement())
+  Grade    Grade           @relation(fields: [grade_id], references: [id], onDelete: Cascade)
+  grade_id Int
+  name     string_content?
+  Lessons  Lesson[]
+}
+
+model Category {
   id      Int             @id @default(autoincrement())
   name    string_content?
-  lessons Lesson[]
+  Lessons Lesson[]
 }
 
 model Lesson {
@@ -28,10 +42,23 @@ model Lesson {
   Description string_content? @relation("DescriptionContent")
   Example     string_content? @relation("ExampleContent")
   Assignments Assignment[]
-  ReferTo     Lesson          @relation(fields: [refer_to_id], references: [id], name: "parent")
+  ReferTo     Lesson          @relation(fields: [refer_to_id], references: [id], name: "refer")
   refer_to_id Int
+  Category    Category?       @relation(fields: [category_id], references: [id])
+  category_id Int?
+  Image       Image?          @relation(fields: [image_id], references: [id])
+  image_id    Int?
+  formula     String?
 
-  Lesson Lesson[] @relation(name: "parent")
+  ReferedToBy Lesson[] @relation(name: "refer")
+}
+
+model Image {
+  id     Int      @id @default(autoincrement())
+  src    String
+  title  String
+  alt    String
+  Lesson Lesson[]
 }
 
 enum SolutionTypeEnum {
@@ -41,19 +68,12 @@ enum SolutionTypeEnum {
   chart
 }
 
-model Solution {
-  id            Int        @id
-  num           Int
-  Assignment    Assignment @relation(fields: [assignment_id], references: [id], onDelete: Cascade)
-  assignment_id Int
-}
-
 model Assignment {
   id        Int              @id @default(autoincrement())
   Lesson    Lesson           @relation(fields: [lesson_id], references: [id])
   lesson_id Int
   text      string_content?
-  solutions Solution[]
+  solution  String
   op        SolutionTypeEnum
 }
 
@@ -70,4 +90,6 @@ model string_content {
   lesson_id     Int?        @unique
   forSubject    Subject?    @relation(fields: [subject_id], references: [id], onDelete: Cascade)
   subject_id    Int?        @unique
+  forCategory   Category?   @relation(fields: [category_id], references: [id], onDelete: Cascade)
+  category_id   Int?        @unique
 }
