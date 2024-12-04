@@ -4,7 +4,7 @@ import type { LayoutLoad } from "./$types";
 
 export const load: LayoutLoad = async ({ data, params, fetch }) => {
   let pre_lang = params.lang as lang_type;
-  let lesson = params.lesson_name
+  let lesson = params.lesson_header
   if (!["de", "en"].includes(pre_lang)) {
     pre_lang = "en";
   }
