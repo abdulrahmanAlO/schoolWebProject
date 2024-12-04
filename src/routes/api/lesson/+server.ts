@@ -26,6 +26,7 @@ export const PUT: RequestHandler = async ({ request }) => {
   let header_where: Prisma.string_contentWhereInput = {};
   header_where[req.lang] = req.text_content;
   let includes: load_lesson_includes = {
+    Header: { select: {} },
     Assignments: { include: { text: { select: {} } } },
     Description: { select: {} },
     Example: { select: {} },
@@ -38,6 +39,7 @@ export const PUT: RequestHandler = async ({ request }) => {
   includes["Example"]["select"][req.lang] = true;
   includes["ReferTo"]["select"]["Header"]["select"][req.lang] = true;
   includes["Topic"]["select"][req.lang] = true;
+  includes["Header"]["select"][req.lang] = true;
 
   let lesson = (await db.lesson.findFirst({
     where: { Header: header_where },

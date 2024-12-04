@@ -1,5 +1,5 @@
 <script>
-  import { mapAssignmentSolutions } from "$lib/assignment.js";
+  import { mapAssignmentSolutions } from "$lib/assignment";
   import Lesson from "$lib/components/Lesson.svelte";
   let {data} = $props();
   let solutions = $derived(mapAssignmentSolutions(data.lesson))
