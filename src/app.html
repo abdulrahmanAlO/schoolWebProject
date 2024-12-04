@@ -1,60 +1,59 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="%sveltekit.assets%/favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    %sveltekit.head%
+  </head>
 
-<head>
-	<meta charset="utf-8" />
-	<link rel="icon" href="%sveltekit.assets%/favicon.png" />
-	<meta name="viewport" content="width=device-width, initial-scale=1" />
-	%sveltekit.head%
-</head>
+  <body data-sveltekit-preload-data="hover" class="area">
+    <div style="display: contents">%sveltekit.body%</div>
+  </body>
+  <style>
+    .area {
+      background: linear-gradient(to left, #8f94fb, #ffffff);
+      font-family: "Bangers", cursive;
+	  margin: 0;
+	  height: 100vh;
+	  margin: 0 2em;
+    }
 
-<body data-sveltekit-preload-data="hover"  class="area">
-	<div style="display: contents">%sveltekit.body%</div>
-</body>
-<style>
+    .cardGreen {
+      animation: box-shadow-pulseR;
+      animation-duration: 2s;
+    }
 
-.area {
-    background: linear-gradient(to left, #8f94fb, #ffffff);
-	font-family: 'Bangers', cursive;
-  }
+    .cardRed {
+      animation: box-shadow-pulseF 2s;
+    }
 
-	.cardGreen {
-		animation: box-shadow-pulseR;
-		animation-duration: 2s;
-	}
+    @keyframes box-shadow-pulseR {
+      0% {
+        box-shadow: 0 0 0em green;
+      }
 
-	.cardRed {
-		animation: box-shadow-pulseF 2s;
-	}
+      50% {
+        box-shadow: 0 0 3em green;
+      }
 
-	@keyframes box-shadow-pulseR {
-		0% {
-			box-shadow: 0 0 0em green;
-		}
+      100% {
+        box-shadow: 0 0 0em green;
+      }
+    }
 
-		50% {
-			box-shadow: 0 0 3em green;
-		}
+    @keyframes box-shadow-pulseF {
+      0% {
+        box-shadow: 0 0 0em red;
+      }
 
-		100% {
-			box-shadow: 0 0 0em green;
-		}
-	}
+      50% {
+        box-shadow: 0 0 3em red;
+      }
 
-
-	@keyframes box-shadow-pulseF {
-		0% {
-			box-shadow: 0 0 0em red;
-		}
-
-		50% {
-			box-shadow: 0 0 3em red;
-		}
-
-		100% {
-			box-shadow: 0 0 0em red;
-		}
-	}
-</style>
-
+      100% {
+        box-shadow: 0 0 0em red;
+      }
+    }
+  </style>
 </html>

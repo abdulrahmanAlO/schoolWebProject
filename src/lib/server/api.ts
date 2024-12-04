@@ -68,3 +68,5 @@ export type load_lesson_includes = {
 }
 
 export type load_lesson = Prisma.LessonGetPayload<{include: load_lesson_includes}>
+
+export type find_subject_id_by_name = text_content_based_request
