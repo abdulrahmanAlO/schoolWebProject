@@ -95,4 +95,10 @@ model string_content {
   subject_id            Int?        @unique
   forCategory           Category?   @relation(fields: [category_id], references: [id], onDelete: Cascade)
   category_id           Int?        @unique
+
+  @@unique([subject_id, en])
+  @@unique([subject_id, de])
+  @@unique([lesson_header_id, de])
+  @@unique([lesson_header_id, en])
+
 }

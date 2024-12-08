@@ -28,7 +28,7 @@ export const PATCH: RequestHandler = async ({request}) => {
 
 export const PUT: RequestHandler = async ({ params, request }) => {
   let req: load_subjects_from_grade_req = await request.json();
-  let text_content: Prisma.string_contentSelect = {}
+  let text_content: Prisma.string_contentSelect = {id: true}
   text_content[req.lang] = true
   let grade = await db.grade.findFirst({
     where: {number:req.number},

@@ -18,5 +18,9 @@ export function response_array_format_error(type: "number" | "number array", lin
 }
 
 export function mapAssignmentSolutions(lesson: load_lesson) {
+    console.log(lesson);
+    if (!lesson) {
+        return []
+    }
     return lesson.Assignments.map(assignment=>assignment.solution.split(";").map(entry=> Number(entry)))
 }

@@ -6,6 +6,7 @@
   }: { click: Function; display: string; svg_ref?: string } = $props();
 </script>
 
+{#key display}
 <button class="edublock" onclick={() => click()}
   ><div class="flex">
     <p>{display}</p>
@@ -15,6 +16,7 @@
     {/if}
   </div></button
 >
+{/key}
 
 <style>
   .edublock {

@@ -5,7 +5,7 @@
   let {data, children}: {data: LayoutData, children: Snippet} = $props()
 </script>
 <div>
-  <Header lesson_topic={data.lesson}/>
+  <Header lesson_topic={data.lesson} url={data.url.pathname}/>
   {@render children()}
 </div>
 <style>
