@@ -1,16 +1,24 @@
 <script lang="ts">
-  import { afterNavigate } from "$app/navigation";
+  import { afterNavigate, goto, invalidate } from "$app/navigation";
   import {
     response_array_format_error,
     solution_format_error,
   } from "$lib/assignment";
-  import type { load_lesson } from "$lib/server/api";
-  import { accessGranted } from "$lib/stores/Authentification.svelte";
+  import type {
+    forSelect as forSelectType,
+    load_lesson,
+  } from "$lib/server/api";
+  import {
+    accessGranted,
+    edit_mode,
+  } from "$lib/stores/Authentification.svelte";
   import { keys, lang } from "$lib/stores/lang.svelte";
   import type { SolutionTypeEnum } from "@prisma/client";
   import Chart from "./of_assignment/chart.svelte";
   import Part from "./of_assignment/part.svelte";
   import SplitDecimal from "./of_assignment/split_decimal.svelte";
+  import StringContent from "./forms/StringContentEdit.svelte";
+  import StringContentCreate from "./forms/StringContentCreate.svelte";
 
   let {
     lesson,
@@ -124,98 +132,197 @@
       throw solution_format_error("split_decimal", 127);
     return solutions[idx].slice(1) as number[];
   }
+  let forSelect: forSelectType | undefined = $state(undefined);
+  let createForSelectId: number | undefined = $state(undefined);
+  let editForSelectId: number | undefined = $state(undefined)
+  function setEditStringContent(
+    forSelectChoice: forSelectType,
+    id: number | undefined
+  ) {
+    if (!id) throw "Id should exist here";
+    forSelect = forSelectChoice
+    editForSelectId = id;
+  }
+
+  function setCreateStringContent(
+    forSelectChoice: forSelectType,
+    forSelectIdChoice: number
+  ) {
+    forSelect = forSelectChoice;
+    createForSelectId = forSelectIdChoice;
+  }
+
+  function notifyCreator() {
+    forSelect = undefined;
+    createForSelectId = undefined;
+    invalidate("/api/lesson")
+  }
+
+  async function notifyEditor(new_text_de?: string, new_string_en?: string) {
+    editForSelectId = undefined;
+    if (forSelect == "forHeader") {
+      goto(window.location.pathname.split("/").slice(0,-1).join("/")+`/${$lang == "de"? new_text_de: new_string_en}`)
+    } else {
+      invalidate("/api/lesson")
+    }
+    forSelect = undefined
+    
+  }
 </script>
 
-<div>
-  {#if lesson.Header}
-    <h2>
-      {lesson.Header[$lang]}
-    </h2>
+<div class="top">
+  {#if $edit_mode == "edit" && editForSelectId}
+    <StringContent
+      string_content_id={editForSelectId}
+      notify={notifyEditor}
+    ></StringContent>
   {/if}
-  {#if lesson.Topic}
-    <h2>
-      {lesson.Topic[$lang]}
-    </h2>
+  {#if $edit_mode == "create" && forSelect && createForSelectId}
+    <StringContentCreate
+      {forSelect}
+      parent_id={createForSelectId}
+      notify={notifyCreator}
+    ></StringContentCreate>
   {/if}
-  {#if lesson.Description}
-    <h3>{$keys.Descripton[$lang]}</h3>
-    <p>
-      {lesson.Description[$lang]}
-    </p>
-  {/if}
-  {#if lesson.formula}
-    <h3>{$keys.Formula[$lang]}</h3>
-    <p>
-      {lesson.formula}
-    </p>
-  {/if}
-  {#if lesson.Example}
-    <h3>{$keys.Example[$lang]}</h3>
-    <p>
-      {lesson.Example[$lang]}
-    </p>
-  {/if}
-  {#if lesson.Image}
-    <h4>{lesson.Image.title}</h4>
-    <img src={lesson.Image.src} alt="{lesson.Image.title} accompanying image" />
-  {/if}
-  <h3>{$keys.Assignments[$lang].title}</h3>
-  {#each lesson.Assignments as assignment, idx}
-    <div>
+  <div>
+    {#if lesson.Header}
+      <h2>
+        {lesson.Header[$lang]}
+      </h2>
+      {#if $edit_mode == "edit"}
+        <button onclick={() => setEditStringContent("forHeader", lesson.Header?.id)}
+          >edit</button
+        >
+      {/if}
+    {:else if $edit_mode == "create"}
+      <h2>Kopfzeile</h2>
+      <button onclick={() => setCreateStringContent("forHeader", lesson.id)}
+        >anlegen</button
+      >
+    {/if}
+    {#if lesson.Topic}
+      <h2>
+        {lesson.Topic[$lang]}
+      </h2>
+      {#if $edit_mode == "edit"}
+        <button onclick={() => setEditStringContent("forTopic",lesson.Topic?.id)}
+          >edit</button
+        >
+      {/if}
+    {:else if $edit_mode == "create"}
+      <h2>Thema Zeile</h2>
+      <button onclick={() => setCreateStringContent("forTopic", lesson.id)}
+        >anlegen</button
+      >
+    {/if}
+    {#if lesson.Description}
+      <h3>{$keys.Descripton[$lang]}</h3>
       <p>
-        {idx + 1}&#41; {assignment}
+        {lesson.Description[$lang]}
       </p>
-      <div id={String(idx)} class="contain_sol animate_solution">
-        {#if response && type[idx] == "str_comp"}
-          <input bind:value={response[idx]} type="number" />
-        {:else if response_complex && response_complex[idx]}
-          {#if type[idx] == "split_decimal"}
-            <SplitDecimal
-              high={getSplitDecimalHigh(idx)}
-              steps={getSplitDecimalsSteps(idx)}
-              bind:result={response_complex[idx]}
-            ></SplitDecimal>
-          {:else if type[idx] == "part"}
-            <Part bind:result={response_complex[idx]}></Part>
-          {:else if type[idx] == "chart"}
-            <Chart bind:result={response_complex[idx]}></Chart>
+      {#if $edit_mode == "edit"}
+        <button onclick={() => setEditStringContent("forDesciption",lesson.Description?.id)}
+          >edit</button
+        >
+      {/if}
+    {:else if $edit_mode == "create"}
+      <h2>Beschreibung</h2>
+      <button onclick={() => setCreateStringContent("forDesciption", lesson.id)}
+        >anlegen</button
+      >
+    {/if}
+    {#if lesson.formula}
+      <h3>{$keys.Formula[$lang]}</h3>
+      <p>
+        {lesson.formula}
+      </p>
+    {/if}
+    {#if lesson.Example}
+      <h3>{$keys.Example[$lang]}</h3>
+      <p>
+        {lesson.Example[$lang]}
+      </p>
+      {#if $edit_mode == "edit"}
+        <button onclick={() => setEditStringContent("forExample", lesson.Example?.id)}
+          >edit</button
+        >
+      {/if}
+    {:else if $edit_mode == "create"}
+      <h2>Beispiel</h2>
+      <button onclick={() => setCreateStringContent("forExample", lesson.id)}
+        >anlegen</button
+      >
+    {/if}
+    {#if lesson.Image}
+      <h4>{lesson.Image.title}</h4>
+      <img
+        src={lesson.Image.src}
+        alt="{lesson.Image.title} accompanying image"
+      />
+    {/if}
+    <h3>{$keys.Assignments[$lang].title}</h3>
+    {#each lesson.Assignments as assignment, idx}
+      <div>
+        <p>
+          {idx + 1}&#41; {#if assignment.text}
+            {assignment.text[$lang]}
           {/if}
+        </p>
+        <div id={String(idx)} class="contain_sol animate_solution">
+          {#if response && type[idx] == "str_comp"}
+            <input bind:value={response[idx]} type="number" />
+          {:else if response_complex && response_complex[idx]}
+            {#if type[idx] == "split_decimal"}
+              <SplitDecimal
+                high={getSplitDecimalHigh(idx)}
+                steps={getSplitDecimalsSteps(idx)}
+                bind:result={response_complex[idx]}
+              ></SplitDecimal>
+            {:else if type[idx] == "part"}
+              <Part bind:result={response_complex[idx]}></Part>
+            {:else if type[idx] == "chart"}
+              <Chart bind:result={response_complex[idx]}></Chart>
+            {/if}
+          {/if}
+        </div>
+        <button class="solve" onclick={() => ueberpruefung(idx)}
+          >{$keys.Assignments[$lang].solve}</button
+        >
+
+        {#if check_response[idx] !== undefined}
+          <div
+            class="response-container"
+            class:correct={check_response[idx]}
+            class:incorrect={!check_response[idx]}
+          >
+            {$keys.Solution[$lang][check_response[idx] ? "right" : "wrong"]}
+          </div>
         {/if}
       </div>
-      <button class="solve" onclick={() => ueberpruefung(idx)}
-        >{$keys.Assignments[$lang].solve}</button
-      >
-
-      {#if check_response[idx] !== undefined}
-        <div
-          class="response-container"
-          class:correct={check_response[idx]}
-          class:incorrect={!check_response[idx]}
-        >
-          {$keys.Solution[$lang][check_response[idx] ? "right" : "wrong"]}
-        </div>
-      {/if}
-    </div>
-  {/each}
-  {#if $accessGranted}
-    <h3>
-      {$keys.Solution[$lang].head}
-    </h3>
-    {#each solutions as solution, idx}
-      <p>
-        {idx + 1}&#41; {solution}
-      </p>
     {/each}
-  {/if}
-  {#if lesson.ReferTo?.Header}
-    <h3>{$keys.Verweis[$lang]}</h3>
-    <a href="/{$lang}/lesson/{lesson.ReferTo.Header[$lang]}">
-      {lesson.ReferTo.Header[$lang]}
-    </a>
-  {/if}
+    {#if $accessGranted}
+      <h3>
+        {$keys.Solution[$lang].head}
+      </h3>
+      {#each solutions as solution, idx}
+        <p>
+          {idx + 1}&#41; {solution}
+        </p>
+      {/each}
+    {/if}
+    {#if lesson.ReferTo?.Header}
+      <h3>{$keys.Verweis[$lang]}</h3>
+      <a href="/{$lang}/lesson/{lesson.ReferTo.Header[$lang]}">
+        {lesson.ReferTo.Header[$lang]}
+      </a>
+    {/if}
+  </div>
 </div>
 
 <style>
+  .top {
+    position: relative;
+  }
   img {
     height: 20em;
   }

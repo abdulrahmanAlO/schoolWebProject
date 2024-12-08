@@ -26,12 +26,12 @@ export const PUT: RequestHandler = async ({ request }) => {
   let header_where: Prisma.string_contentWhereInput = {};
   header_where[req.lang] = req.text_content;
   let includes: load_lesson_includes = {
-    Header: { select: {} },
+    Header: { select: {id: true} },
     Assignments: { include: { text: { select: {} } } },
-    Description: { select: {} },
-    Example: { select: {} },
+    Description: { select: {id: true} },
+    Example: { select: {id: true} },
     ReferTo: { select: { Header: { select: {} } } },
-    Topic: { select: {} },
+    Topic: { select: {id: true} },
     Image: true,
   } satisfies Prisma.LessonInclude;
   includes["Assignments"]["include"]["text"]["select"][req.lang] = true;

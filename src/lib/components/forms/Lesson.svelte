@@ -1,11 +1,14 @@
 <script lang="ts">
-  import type { Prisma } from "@prisma/client";
+  import { SolutionTypeEnum, type Prisma } from "@prisma/client";
   import SubmitButton from "./SubmitButton.svelte";
   import { fly } from "svelte/transition";
+  import Assignment from "./Assignment.svelte";
+  import { keys, lang } from "$lib/stores/lang.svelte";
   type LessonCreate = Prisma.LessonCreateInput;
   type Optional<T> = T | undefined;
   type stringcontent = Prisma.string_contentCreateInput;
   type ImageCreate = Prisma.ImageCreateInput;
+  type AssignmentCreate = Prisma.AssignmentCreateWithoutLessonInput & {text: Prisma.string_contentCreateNestedOneWithoutForAssignmentInput & {create: Prisma.string_contentCreateWithoutForAssignmentInput}}
   interface lesson_recipe_type {
     description: Optional<stringcontent>;
     example: Optional<stringcontent>;
@@ -14,6 +17,7 @@
     image: Optional<ImageCreate>;
     refer_to: Optional<number>;
     topic: Optional<stringcontent>;
+    assignments: AssignmentCreate[];
   }
   let { subject_id }: { subject_id: number } = $props();
 
@@ -25,7 +29,12 @@
     image: undefined,
     refer_to: undefined,
     topic: undefined,
+    assignments: [],
   });
+
+  let solution_ops = Object.keys(SolutionTypeEnum) as SolutionTypeEnum[];
+  // svelte-ignore non_reactive_update
+  let new_assignment_op: SolutionTypeEnum;
 
   function unlockstring_content(key: keyof lesson_recipe_type) {
     if (!lesson_recipe[key]) {
@@ -38,8 +47,33 @@
     }
   }
 
+  function addAssignment() {
+    let a = {
+      op: new_assignment_op,
+      solution: "",
+      text: { create: { de: "", en: "" } },
+    };
+    lesson_recipe.assignments.push({
+      op: new_assignment_op,
+      solution: "",
+      text: { create: { de: "", en: "" } },
+    });
+  }
+
+  function removeAssignment(filter_idx: number) {
+    lesson_recipe.assignments = lesson_recipe.assignments.filter((a, idx) => idx!=filter_idx)
+    
+  }
+
   async function submit() {
-    let req: Prisma.LessonCreateInput = {
+    if (
+      lesson_recipe.header.de.length == 0 ||
+      lesson_recipe.header.en.length == 0
+    ) {
+      alert("Name muss gesetzt sein");
+      return;
+    }
+    let req: LessonCreate = {
       Subject: { connect: { id: subject_id } },
     };
     if (lesson_recipe.description) {
@@ -63,6 +97,9 @@
     if (lesson_recipe.topic) {
       req.Topic = { create: lesson_recipe.topic };
     }
+    if (lesson_recipe.assignments.length > 0) {
+      req.Assignments = { create: lesson_recipe.assignments };
+    }
     let res = await fetch("/api/lesson", {
       method: "POST",
       body: JSON.stringify(req),
@@ -71,8 +108,7 @@
   }
 </script>
 
-<div transition:fly={{x: 100}}>
-
+<div transition:fly={{ x: 100 }}>
   <input
     type="text"
     bind:value={lesson_recipe.header.de}
@@ -83,9 +119,9 @@
     bind:value={lesson_recipe.header.en}
     placeholder="english title"
   />
-  
+
   <button onclick={() => unlockstring_content("description")}>
-    Beschribung hinzufügen
+    Beschreibung hinzufügen
   </button>
   {#if lesson_recipe.description}
     <input
@@ -99,7 +135,7 @@
       placeholder="englischer text"
     />
   {/if}
-  
+
   <button onclick={() => unlockstring_content("example")}>
     Beispiel hinzufügen
   </button>
@@ -115,9 +151,7 @@
       placeholder="englischer text"
     />
   {/if}
-  
-  
-  
+
   <button onclick={() => unlockstring_content("topic")}>
     Thema hinzufügen
   </button>
@@ -133,7 +167,7 @@
       placeholder="englischer text"
     />
   {/if}
-  
+
   <button onclick={unlockformula}> Formel hinzufügen </button>
   {#if lesson_recipe.formula == ""}
     <input
@@ -142,13 +176,31 @@
       placeholder="formel für alle Sprachen gleich"
     />
   {/if}
-  
+
+  <div>
+    <select bind:value={new_assignment_op}>
+      {#each solution_ops as op}
+        <option value={op}>{$keys.SolutionType[$lang][op].op}</option>
+      {/each}
+    </select>
+    <button onclick={addAssignment}> + </button>
+  </div>
+  {#each lesson_recipe.assignments as assignment, i}
+    <Assignment
+      bind:de_text={lesson_recipe.assignments[i].text.create.de}
+      bind:en_text={lesson_recipe.assignments[i].text.create.en}
+      op={assignment.op}
+      bind:solution_str={lesson_recipe.assignments[i].solution}
+    ></Assignment>
+    <button onclick={()=>removeAssignment(i)}>-</button>
+  {/each}
+
   <SubmitButton submit_func={submit}></SubmitButton>
 </div>
 
 <style>
   div {
-    display: flex ;
+    display: flex;
     flex-direction: column;
     gap: 1em;
     width: 30%;
@@ -156,5 +208,4 @@
     padding: 2em;
     border-radius: 1em;
   }
-
 </style>

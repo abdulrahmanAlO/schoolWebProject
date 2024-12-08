@@ -74,6 +74,10 @@ CREATE TABLE `string_content` (
     UNIQUE INDEX `string_content_lesson_header_id_key`(`lesson_header_id`),
     UNIQUE INDEX `string_content_subject_id_key`(`subject_id`),
     UNIQUE INDEX `string_content_category_id_key`(`category_id`),
+    UNIQUE INDEX `string_content_subject_id_en_key`(`subject_id`, `en`),
+    UNIQUE INDEX `string_content_subject_id_de_key`(`subject_id`, `de`),
+    UNIQUE INDEX `string_content_lesson_header_id_de_key`(`lesson_header_id`, `de`),
+    UNIQUE INDEX `string_content_lesson_header_id_en_key`(`lesson_header_id`, `en`),
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 

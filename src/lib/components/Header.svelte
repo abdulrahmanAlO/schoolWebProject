@@ -1,11 +1,15 @@
 <script lang="ts">
   import { goto } from "$app/navigation";
-  import { accessGranted, password } from "$lib/stores/Authentification.svelte";
+  import {
+    accessGranted,
+    edit_mode,
+    password,
+  } from "$lib/stores/Authentification.svelte";
   import { keys, lang } from "$lib/stores/lang.svelte";
-  let {
-    lesson_topic,
-  }: { lesson_topic: string | undefined } =
+  let { lesson_topic, url }: { lesson_topic: string | undefined; url: string } =
     $props();
+
+  let url_decomposed = $derived(url.split("/").map((s)=> decodeURI(s)));
   let inputpassword = $state("");
   function checkPassword() {
     if (inputpassword === $password) {
@@ -32,19 +36,52 @@
     }
     goto(new_ref);
   }
+
+  function fill_url(index_of_url_part: number) {
+    return url_decomposed.slice(0, index_of_url_part + 1).join("/");
+  }
+
+  function switchAuthMode() {
+    switch ($edit_mode) {
+      case "create":
+        $edit_mode = "edit";
+        break;
+      case "edit":
+        $edit_mode = undefined;
+        break;
+      default:
+        $edit_mode = "create";
+        break;
+    }
+  }
 </script>
 
 <div class="area1">
   <a class="title" href="/{$lang}"
     ><img src="/bild.png" alt="School Project Logo" /></a
   >
+  <div class="router">
+    {#each url_decomposed as url_part, i}
+      {#if i % 2}
+        <a href={fill_url(i)}>
+          {url_part}
+        </a>/
+      {:else}
+        {url_part}/
+      {/if}
+    {/each}
+  </div>
+  <div>
+    {$edit_mode}
+    <button onclick={switchAuthMode}>Switch auth mode</button>
+  </div>
   {#if lesson_topic}
     {#if !$accessGranted}
       <div class="access assignmentdownload">
         <a
           class="download"
           href="/generated/{$lang}/{lesson_topic}/format.pdf"
-          download="{lesson_topic?.replaceAll(" ", "_")}.pdf"
+          download="{lesson_topic?.replaceAll(' ', '_')}.pdf"
           >{$keys.Assignments[$lang].download}</a
         >
       </div>
@@ -53,7 +90,8 @@
         <a
           class="download"
           href="/generated/{$lang}/{lesson_topic}/solved/format.pdf"
-          download="{lesson_topic?.replaceAll(" ", "_")}.pdf">{$keys.Solution[$lang].download}</a
+          download="{lesson_topic?.replaceAll(' ', '_')}.pdf"
+          >{$keys.Solution[$lang].download}</a
         >
         <button type="button" class="logout" onclick={logout}
           ><img src="/right-from-bracket-solid.svg" alt="logout" /></button
@@ -136,8 +174,11 @@
     display: flex;
     align-items: center;
   }
-  a.title {
+  div.router {
     flex-grow: 1;
+    align-items: left;
+  }
+  a.title {
     font-weight: 700;
     font-size: xx-large;
     text-decoration: none;

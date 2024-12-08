@@ -8,8 +8,30 @@
     "en": "Example"
   },
   "Assignments": {
-    "de": {"title":"Aufgaben", "solve":"überprüfen", "download": "Lade Aufgaben herunter"},
-    "en": {"title":"Assignments", "solve":"solve", "download": "Download assignment"}
+    "de": {
+      "title": "Aufgaben",
+      "solve": "überprüfen",
+      "download": "Lade Aufgaben herunter"
+    },
+    "en": {
+      "title": "Assignments",
+      "solve": "solve",
+      "download": "Download assignment"
+    }
+  },
+  "SolutionType": {
+    "de": {
+      "chart": { "create": "Enter chart data", "op": "Diagramm" },
+      "str_comp": { "create": "Enter compare value", "op": "Rechnen" },
+      "part": { "create": "Enter fraction values", "op": "Bruchrechnung" },
+      "split_decimal": { "create": "Enter decimal parts", "op":"Dezimalaufteilung" }
+    },
+    "en": {
+      "chart": {"create": "Chart Daten eingeben", "op":"Diagram"},
+      "str_comp": {"create": "Vergleichswert eingeben", "op":"Calculate"},
+      "part": {"create": "Bruchwerte eingeben", "op":"Fraction"},
+      "split_decimal": {"create": "Dezimalwerte eingeben", "op":"Decimalpart"}
+    }
   },
   "Verweis": {
     "de": "Verweis",
@@ -24,8 +46,20 @@
     "en": ["Enter password", "verify"]
   },
   "Solution": {
-    "de": {"head": "Lösungen", "download": "Lade Aufgaben und Lösungen herunter", "wrong": "falsch", "right": "richtig!", "notice": "Lösungen freigeschaltet!"},
-    "en": {"head": "Solutions", "download": "Download assignment and solutions", "wrong":"wrong", "right": "correct!", "notice": "Solutions unlocked"}
+    "de": {
+      "head": "Lösungen",
+      "download": "Lade Aufgaben und Lösungen herunter",
+      "wrong": "falsch",
+      "right": "richtig!",
+      "notice": "Lösungen freigeschaltet!"
+    },
+    "en": {
+      "head": "Solutions",
+      "download": "Download assignment and solutions",
+      "wrong": "wrong",
+      "right": "correct!",
+      "notice": "Solutions unlocked"
+    }
   },
   "Chart": {
     "de": {
@@ -34,7 +68,10 @@
       "notice": "Bist Du sicher dass dies zielführend ist?",
       "add": "hinzufügen",
       "label": "Anteil",
-      "error": {"overflow": "Du überschreitest die 100%!", "negative_input": "Wir benötigen positive Zahlen!"}
+      "error": {
+        "overflow": "Du überschreitest die 100%!",
+        "negative_input": "Wir benötigen positive Zahlen!"
+      }
     },
     "en": {
       "head1": "Your diagram:",
@@ -42,7 +79,10 @@
       "notice": "Are you sure this is a good idea?",
       "add": "add",
       "label": "Part",
-      "error": {"overflow": "You're surpassing 100%!", "negative_input": "We require a positive number!"}
+      "error": {
+        "overflow": "You're surpassing 100%!",
+        "negative_input": "We require a positive number!"
+      }
     }
   },
   "Grade": {

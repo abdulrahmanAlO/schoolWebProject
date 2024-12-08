@@ -1,39 +1,43 @@
 <script lang="ts">
+  import { fly } from "svelte/transition";
   import Edublock from "./Edublock.svelte";
+  import { edit_mode } from "$lib/stores/Authentification.svelte";
 
   let {
     unique_keys,
     string_contents,
-    changeWindow,
+    clickAction,
     changeWindowToForm,
   }: {
     unique_keys: (string | number)[];
-    changeWindow: (arg: string | number) => void;
+    clickAction: (arg: string | number) => void;
     string_contents: string[];
     changeWindowToForm: () => void;
   } = $props();
 </script>
 
-<div>
-  <div class="center">
-    {#each unique_keys as key, i}
-      <Edublock click={() => changeWindow(key)} display={string_contents[i]}
-      ></Edublock>
-    {/each}
+  <div>
+    <div class="center">
+      {#each unique_keys as key, i}
+        <Edublock click={() => clickAction(key)} display={string_contents[i]}
+        ></Edublock>
+      {/each}
+    </div>
+    {#if $edit_mode == "create"}
+      <Edublock display="+" click={changeWindowToForm}></Edublock>    
+    {/if}
   </div>
-  <Edublock display="+" click={changeWindowToForm}></Edublock>
-</div>
 
 <style>
   div.center {
     background-color: transparent;
-    margin-top: 13em;
+    margin: 5em 0em;
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     align-items: center;
     gap: 10px;
-    animation: aasba 2s forwards;
+    /* animation: aasba 2s forwards; */
     will-change: transform, box-shadow;
     backface-visibility: hidden;
   }

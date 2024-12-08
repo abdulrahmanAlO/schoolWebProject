@@ -34,7 +34,7 @@ export const PUT: RequestHandler = async ({ request }) => {
     name: {},
   } satisfies Prisma.SubjectWhereInput;
   where["name"][args.lang] = args.text_content;
-  let lang_select: Prisma.string_contentSelect = {};
+  let lang_select: Prisma.string_contentSelect = {id: true};
   lang_select[args.lang] = true;
   let subject: Prisma.SubjectGetPayload<{
     include: {
