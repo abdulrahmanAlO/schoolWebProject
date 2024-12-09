@@ -37,13 +37,13 @@ model Lesson {
   id          Int             @id @default(autoincrement())
   Subject     Subject         @relation(fields: [subject_id], references: [id], onDelete: Cascade)
   subject_id  Int
-  Header      string_content? @relation("HeaderContent")
-  Topic       string_content? @relation("TopicContent")
-  Description string_content? @relation("DescriptionContent")
-  Example     string_content? @relation("ExampleContent")
+  Header      string_content? @relation("HeaderContent", map: "header_string_content_id")
+  Topic       string_content? @relation("TopicContent", map: "topic_string_content_id")
+  Description string_content? @relation("DescriptionContent", map: "description_string_content_id")
+  Example     string_content? @relation("ExampleContent", map: "example_string_content_id")
   Assignments Assignment[]
-  ReferTo     Lesson          @relation(fields: [refer_to_id], references: [id], name: "refer")
-  refer_to_id Int
+  ReferTo     Lesson?         @relation(fields: [refer_to_id], references: [id], name: "refer")
+  refer_to_id Int?
   Category    Category?       @relation(fields: [category_id], references: [id])
   category_id Int?
   Image       Image?          @relation(fields: [image_id], references: [id])
@@ -78,18 +78,27 @@ model Assignment {
 }
 
 model string_content {
-  id            Int         @id @default(autoincrement())
-  en            String
-  de            String
-  forAssignment Assignment? @relation(fields: [assignment_id], references: [id], onDelete: Cascade)
-  assignment_id Int?        @unique
-  forExample    Lesson?     @relation("ExampleContent", fields: [lesson_id], references: [id], onDelete: Cascade, map: "example_content_id")
-  forDesciption Lesson?     @relation("DescriptionContent", fields: [lesson_id], references: [id], onDelete: Cascade, map: "description_content_id")
-  forTopic      Lesson?     @relation("TopicContent", fields: [lesson_id], references: [id], onDelete: Cascade, map: "topic_content_id")
-  forHeader     Lesson?     @relation("HeaderContent", fields: [lesson_id], references: [id], onDelete: Cascade, map: "header_content_id")
-  lesson_id     Int?        @unique
-  forSubject    Subject?    @relation(fields: [subject_id], references: [id], onDelete: Cascade)
-  subject_id    Int?        @unique
-  forCategory   Category?   @relation(fields: [category_id], references: [id], onDelete: Cascade)
-  category_id   Int?        @unique
+  id                    Int         @id @default(autoincrement())
+  en                    String
+  de                    String
+  forAssignment         Assignment? @relation(fields: [assignment_id], references: [id], onDelete: Cascade)
+  assignment_id         Int?        @unique
+  forExample            Lesson?     @relation("ExampleContent", fields: [lesson_example_id], references: [id], onDelete: Cascade)
+  forDesciption         Lesson?     @relation("DescriptionContent", fields: [lesson_description_id], references: [id], onDelete: Cascade)
+  forTopic              Lesson?     @relation("TopicContent", fields: [lesson_topic_id], references: [id], onDelete: Cascade)
+  forHeader             Lesson?     @relation("HeaderContent", fields: [lesson_header_id], references: [id], onDelete: Cascade)
+  lesson_example_id     Int?        @unique
+  lesson_description_id Int?        @unique
+  lesson_topic_id       Int?        @unique
+  lesson_header_id      Int?        @unique
+  forSubject            Subject?    @relation(fields: [subject_id], references: [id], onDelete: Cascade)
+  subject_id            Int?        @unique
+  forCategory           Category?   @relation(fields: [category_id], references: [id], onDelete: Cascade)
+  category_id           Int?        @unique
+
+  @@unique([subject_id, en])
+  @@unique([subject_id, de])
+  @@unique([lesson_header_id, de])
+  @@unique([lesson_header_id, en])
+
 }

@@ -4,6 +4,12 @@
   import type { LayoutData } from "./$types";
   let {data, children}: {data: LayoutData, children: Snippet} = $props()
 </script>
-
-<Header lesson_topic={data.lesson}/>
-{@render children()}
+<div>
+  <Header lesson_topic={data.lesson} url={data.url.pathname}/>
+  {@render children()}
+</div>
+<style>
+  div {
+    height: 100%;
+  }
+</style>

@@ -1,17 +1,39 @@
 <script lang="ts">
+  import type { ChangeEventHandler } from "svelte/elements";
+
   let {
-    high,
+    high = $bindable(),
     steps,
     result = $bindable(),
   }: { high: number; steps: number[]; result: number[] } = $props();
 
-  let steps_decimal_part = Array.from(
-    steps,
-    (setp, idx) => high / Math.pow(10, idx)
+  let steps_decimal_part = $derived(
+    Array.from(steps, (step, idx) => high / Math.pow(10, idx))
   );
+  let changeValue: (
+    event: Event & { currentTarget: HTMLInputElement },
+    idx: number
+  ) => any = (ev, idx) => {
+    let int = Number(ev.currentTarget.value)
+    console.log(int, ev.currentTarget.max, ev.currentTarget.min, int>9);
+    if (int > 9) {
+      int = Number(ev.currentTarget.max)
+      ev.currentTarget.value = String(int)
+    } else if (int <0) {
+      int = Number(ev.currentTarget.min)
+      ev.currentTarget.value = String(int)
+    }
+    result[idx] = Number(ev.currentTarget.value);
+  };
 </script>
+
 {#each steps as step, idx}
-  <input bind:value={result[idx]} />
+  <input
+    type="number"
+    min="0"
+    max="9"
+    oninput={(ev) => changeValue(ev, idx)}
+  />
   <span>
     x {steps_decimal_part[idx]}
   </span>
