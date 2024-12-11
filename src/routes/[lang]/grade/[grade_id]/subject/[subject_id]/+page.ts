@@ -7,7 +7,7 @@ export const load: PageLoad = async ({fetch, params}) => {
     let include_args: Prisma.string_contentSelect = {}
     include_args[params.lang as lang] = true
     let req: load_lessons_from_subject_req = {lang: params.lang as lang, id: where_subject}
-
+    
     let lessons: load_lessons_from_subject | undefined = await fetch("/api/subject", {method: "PUT", body: JSON.stringify(req)}).then(r=> r.json())
     
     return {lessons}

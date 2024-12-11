@@ -31,7 +31,7 @@ export type load_subjects_from_grade = Prisma.GradeGetPayload<{
 }>["Subjects"];
 
 export interface load_subjects_from_grade_req {
-  number?: number;
+  id: number;
   lang: lang;
 }
 
