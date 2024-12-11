@@ -21,7 +21,6 @@
       return subject.id
     } 
   ) || [])
-  type dataSubject = Exclude<typeof data.subjects, undefined>[number];
   let edit_subject_name_id: number | undefined = $state(undefined);
   function changeWindow(arg: string | number) {
     goto(`/${data.lang}/grade/${data.grade.id}/subject/${arg}`);
@@ -36,12 +35,17 @@
     if (!data.subjects) {
       throw "There should always exist a subject at this point";
     }
+    console.log(data.subjects);
+    
     edit_subject_name_id = data.subjects.find((subject) => {
+      
       if (!subject.name) {
         throw "There should always exist a subject at this point";
       }
-      return subject.name[$lang] == arg; // the combo of subject_id and name.de and name.en is unique on a database level
+      return subject.id == arg; // the combo of subject_id and name.de and name.en is unique on a database level
     })?.name?.id;
+    console.log(edit_subject_name_id);
+    
   }
 
   let display_subject_form = $state(false);

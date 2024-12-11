@@ -20,6 +20,7 @@
   import StringContent from "./forms/StringContentEdit.svelte";
   import StringContentCreate from "./forms/StringContentCreate.svelte";
   import AssignmentSingle from "./forms/AssignmentSingle.svelte";
+  import ReferTo from "./forms/ReferTo.svelte";
 
   let {
     lesson,
@@ -139,6 +140,8 @@
   let edit_assignment = $derived(
     editAssignmentIdx ? lesson.Assignments[editAssignmentIdx] : undefined
   );
+
+  let refer_to_by: number | undefined = $state(undefined);
   let create_assignment = $state(false);
   function setEditStringContent(
     forSelectChoice: forSelectType,
@@ -166,6 +169,8 @@
     forSelect = undefined;
     editAssignmentIdx = undefined;
     editForSelectId = undefined;
+    refer_to_by = undefined;
+    create_assignment = false;
     invalidate("/api/lesson");
   }
 </script>
@@ -185,10 +190,11 @@
       input_str={edit_assignment.solution}
       {notify}
     ></AssignmentSingle>
-  {:else if $edit_mode == "create"}
-    <AssignmentSingle lesson_id={lesson.id} {notify}>
-
-    </AssignmentSingle>
+  {:else if $edit_mode == "create" && create_assignment}
+    <AssignmentSingle lesson_id={lesson.id} {notify}></AssignmentSingle>
+  {:else if ($edit_mode == "edit" || $edit_mode == "create") && refer_to_by}
+    <ReferTo refer_to_by_id={refer_to_by} parent_subject_id={lesson.subject_id} {notify}
+    ></ReferTo>
   {/if}
   <div>
     {#if lesson.Header}
@@ -290,8 +296,8 @@
           {#if assignment.text}
             {assignment.text[$lang]}
           {/if}
-          {#if $edit_mode=="edit"}
-            <button onclick={()=>setEditAssignment(idx)}>ändern</button>
+          {#if $edit_mode == "edit"}
+            <button onclick={() => setEditAssignment(idx)}>ändern</button>
           {/if}
         </p>
         <div id={String(idx)} class="contain_sol animate_solution">
@@ -327,7 +333,9 @@
       </div>
     {/each}
     {#if $edit_mode == "create"}
-      <button> Assignment hinzufügen </button>
+      <button onclick={() => (create_assignment = true)}>
+        Assignment hinzufügen
+      </button>
     {/if}
     {#if $accessGranted}
       <h3>
@@ -341,9 +349,15 @@
     {/if}
     {#if lesson.ReferTo?.Header}
       <h3>{$keys.Verweis[$lang]}</h3>
+      {#if $edit_mode}
+        <button onclick={() => (refer_to_by = lesson.id)}>ändern</button>
+      {/if}
       <a href="/{$lang}/lesson/{lesson.ReferTo.Header[$lang]}">
         {lesson.ReferTo.Header[$lang]}
       </a>
+    {:else if $edit_mode}
+      <h3>{$keys.Verweis[$lang]}</h3>
+      <button onclick={() => (refer_to_by = lesson.id)}>anlegen</button>
     {/if}
   </div>
 </div>

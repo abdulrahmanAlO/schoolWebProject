@@ -35,7 +35,7 @@
     display_lesson_form = !display_lesson_form;
   }
 
-  let clickAction: typeof changeWindow = $state(changeWindow);
+  let clickAction = changeWindow;
 
   function editGrade(arg: string | number) {
     if (!data.lessons) {
@@ -49,13 +49,7 @@
     })?.Header?.id;
   }
 
-  edit_mode.subscribe((val) => {
-    if (val == "edit") {
-      clickAction = editGrade;
-    } else {
-      clickAction = changeWindow;
-    }
-  });
+  
 
   let calc_width = $state(0);
   $effect(() => {
