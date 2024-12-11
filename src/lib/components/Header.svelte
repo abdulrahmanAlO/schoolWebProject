@@ -1,16 +1,28 @@
 <script lang="ts">
   import { goto } from "$app/navigation";
+  import { page } from "$app/stores";
   import {
     accessGranted,
     edit_mode,
     password,
   } from "$lib/stores/Authentification.svelte";
   import { keys, lang } from "$lib/stores/lang.svelte";
-  let { lesson_topic, url }: { lesson_topic: string | undefined; url: string } =
-    $props();
+  import type { Grade, Prisma } from "@prisma/client";
+  let { url }: { url: string } = $props();
 
-  let url_decomposed = $derived(url.split("/").map((s)=> decodeURI(s)));
+  let url_decomposed = $derived(url.split("/"));
+  let lesson_topic = $derived(
+    url_decomposed.length == 7 ? url_decomposed[7] : undefined
+  );
   let inputpassword = $state("");
+
+  let visiting_grade: Grade | undefined = $derived($page.data.grade);
+  let visiting_subject:
+    | Prisma.SubjectGetPayload<{ include: { name: true } }>
+    | undefined = $derived($page.data.subject);
+  let visiting_lesson: Prisma.LessonGetPayload<{ include: { Header: true } }> =
+    $derived($page.data.lesson);
+
   function checkPassword() {
     if (inputpassword === $password) {
       $accessGranted = true; // Zugriff gewähren, wenn das Passwort korrekt ist
@@ -37,10 +49,6 @@
     goto(new_ref);
   }
 
-  function fill_url(index_of_url_part: number) {
-    return url_decomposed.slice(0, index_of_url_part + 1).join("/");
-  }
-
   function switchAuthMode() {
     switch ($edit_mode) {
       case "create":
@@ -61,15 +69,29 @@
     ><img src="/bild.png" alt="School Project Logo" /></a
   >
   <div class="router">
-    {#each url_decomposed as url_part, i}
-      {#if i % 2}
-        <a href={fill_url(i)}>
-          {url_part}
-        </a>/
-      {:else}
-        {url_part}/
+    <a href="/{$lang}">/{$lang}</a>
+    /
+    {#if visiting_grade}
+      <a href="/{$lang}/grade/{visiting_grade.id}"
+        >{$lang == "de" ? "Stufe" : "Grade"} {visiting_grade.number}</a
+      >
+      /
+      {#if visiting_subject && visiting_subject.name}
+        <a
+          href="/{$lang}/grade/{visiting_grade.id}/subject/{visiting_subject.id}"
+          >{$lang == "de" ? "Thema" : "Subject"}
+          {visiting_subject.name[$lang]}</a
+        >/
+        {#if visiting_lesson && visiting_lesson.Header}
+          <a
+            href="/{$lang}/grade/{visiting_grade.id}/subject/{visiting_subject.id}"
+          >
+            {$lang == "de" ? "Unterricht" : "Lesson"}
+            {visiting_lesson.Header[$lang]}
+          </a>
+        {/if}
       {/if}
-    {/each}
+    {/if}
   </div>
   <div>
     {$edit_mode}

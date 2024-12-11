@@ -6,7 +6,7 @@ import type { Prisma } from "@prisma/client";
 export const GET: RequestHandler = async ({ params }) => {
   let id: number = Number(params.id);
   let lesson = await db.lesson
-    .findUnique({ where: { id } })
+    .findUnique({ where: { id }, include: {Header: true} })
     .catch((e) => console.log(e));
   return json(lesson);
 };

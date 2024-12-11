@@ -19,6 +19,8 @@
   import SplitDecimal from "./of_assignment/split_decimal.svelte";
   import StringContent from "./forms/StringContentEdit.svelte";
   import StringContentCreate from "./forms/StringContentCreate.svelte";
+  import AssignmentSingle from "./forms/AssignmentSingle.svelte";
+  import ReferTo from "./forms/ReferTo.svelte";
 
   let {
     lesson,
@@ -133,69 +135,66 @@
     return solutions[idx].slice(1) as number[];
   }
   let forSelect: forSelectType | undefined = $state(undefined);
-  let createForSelectId: number | undefined = $state(undefined);
   let editForSelectId: number | undefined = $state(undefined);
+  let editAssignmentIdx: number | undefined = $state(undefined);
+  let edit_assignment = $derived(
+    editAssignmentIdx ? lesson.Assignments[editAssignmentIdx] : undefined
+  );
+
+  let refer_to_by: number | undefined = $state(undefined);
+  let create_assignment = $state(false);
   function setEditStringContent(
     forSelectChoice: forSelectType,
     id: number | undefined
   ) {
-    if (!id) throw "Id should exist here";
+    if (!id)
+      throw "We allow undefined as type but this function cannot be called without Id";
     forSelect = forSelectChoice;
     editForSelectId = id;
   }
 
-  function setCreateStringContent(
-    forSelectChoice: forSelectType,
-    forSelectIdChoice: number
-  ) {
+  function setCreateStringContent(forSelectChoice: forSelectType) {
     forSelect = forSelectChoice;
-    createForSelectId = forSelectIdChoice;
   }
 
-  function notifyCreator() {
+  function setEditAssignment(idx: number) {
+    editAssignmentIdx = idx;
+  }
+
+  function setCreateAssignment() {
+    create_assignment = true;
+  }
+
+  function notify() {
     forSelect = undefined;
-    createForSelectId = undefined;
-    invalidate("/api/lesson");
-  }
-
-  async function notifyEditor(new_text_de?: string, new_string_en?: string) {
+    editAssignmentIdx = undefined;
     editForSelectId = undefined;
-    if (forSelect == "forHeader") {
-      goto(
-        window.location.pathname.split("/").slice(0, -1).join("/") +
-          `/${$lang == "de" ? new_text_de : new_string_en}`
-      );
-    } else {
-      invalidate("/api/lesson");
-    }
-    forSelect = undefined;
-  }
-
-  let formula: string = $state("");
-  $effect(() => {
-    if ($edit_mode == "edit") formula = lesson.formula || "";
-  });
-  async function editFormula() {
-    let req: Prisma.LessonUpdateInput = { formula };
-    await fetch(`/api/lesson/${lesson.id}`, {
-      method: "PATCH",
-      body: JSON.stringify(req),
-    });
-    invalidate("/api/lesson")
+    refer_to_by = undefined;
+    create_assignment = false;
+    invalidate("/api/lesson");
   }
 </script>
 
 <div class="top">
   {#if $edit_mode == "edit" && editForSelectId}
-    <StringContent string_content_id={editForSelectId} notify={notifyEditor}
-    ></StringContent>
-  {/if}
-  {#if $edit_mode == "create" && forSelect && createForSelectId}
-    <StringContentCreate
-      {forSelect}
-      parent_id={createForSelectId}
-      notify={notifyCreator}
+    <StringContent string_content_id={editForSelectId} {notify}></StringContent>
+  {:else if $edit_mode == "create" && forSelect}
+    <StringContentCreate {forSelect} parent_id={lesson.id} {notify}
     ></StringContentCreate>
+  {:else if $edit_mode == "edit" && edit_assignment && editAssignmentIdx}
+    <AssignmentSingle
+      lesson_id={lesson.id}
+      edit_with_op={edit_assignment.op}
+      self_id={edit_assignment.id}
+      text_id={edit_assignment.text?.id}
+      input_str={edit_assignment.solution}
+      {notify}
+    ></AssignmentSingle>
+  {:else if $edit_mode == "create" && create_assignment}
+    <AssignmentSingle lesson_id={lesson.id} {notify}></AssignmentSingle>
+  {:else if ($edit_mode == "edit" || $edit_mode == "create") && refer_to_by}
+    <ReferTo refer_to_by_id={refer_to_by} parent_subject_id={lesson.subject_id} {notify}
+    ></ReferTo>
   {/if}
   <div>
     {#if lesson.Header}
@@ -210,7 +209,7 @@
       {/if}
     {:else if $edit_mode == "create"}
       <h2>Kopfzeile</h2>
-      <button onclick={() => setCreateStringContent("forHeader", lesson.id)}
+      <button onclick={() => setCreateStringContent("forHeader")}
         >anlegen</button
       >
     {/if}
@@ -226,8 +225,7 @@
       {/if}
     {:else if $edit_mode == "create"}
       <h2>Thema Zeile</h2>
-      <button onclick={() => setCreateStringContent("forTopic", lesson.id)}
-        >anlegen</button
+      <button onclick={() => setCreateStringContent("forTopic")}>anlegen</button
       >
     {/if}
     {#if lesson.Description}
@@ -244,24 +242,26 @@
       {/if}
     {:else if $edit_mode == "create"}
       <h2>Beschreibung</h2>
-      <button onclick={() => setCreateStringContent("forDesciption", lesson.id)}
+      <button onclick={() => setCreateStringContent("forDesciption")}
         >anlegen</button
       >
     {/if}
     {#if lesson.formula}
       <h3>{$keys.Formula[$lang]}</h3>
       <p>
-        {#if $edit_mode == "edit"}
-          <input bind:value={formula} />
-          <button onclick={editFormula}>ändern</button>
-        {:else}
-          {lesson.formula}
-        {/if}
+        {lesson.formula[$lang]}
       </p>
+      {#if $edit_mode == "edit"}
+        <button
+          onclick={() => setEditStringContent("forFormula", lesson.formula?.id)}
+          >edit</button
+        >
+      {/if}
     {:else if $edit_mode == "create"}
-      <h3>Formel</h3>
-      <input bind:value={formula} />
-      <button onclick={editFormula}>hinzufügen</button>
+      <h2>Formel</h2>
+      <button onclick={() => setCreateStringContent("forFormula")}
+        >hinzufügen</button
+      >
     {/if}
     {#if lesson.Example}
       <h3>{$keys.Example[$lang]}</h3>
@@ -276,7 +276,7 @@
       {/if}
     {:else if $edit_mode == "create"}
       <h2>Beispiel</h2>
-      <button onclick={() => setCreateStringContent("forExample", lesson.id)}
+      <button onclick={() => setCreateStringContent("forExample")}
         >anlegen</button
       >
     {/if}
@@ -292,8 +292,12 @@
     {#each lesson.Assignments as assignment, idx}
       <div>
         <p>
-          {idx + 1}&#41; {#if assignment.text}
+          {idx + 1}&#41;
+          {#if assignment.text}
             {assignment.text[$lang]}
+          {/if}
+          {#if $edit_mode == "edit"}
+            <button onclick={() => setEditAssignment(idx)}>ändern</button>
           {/if}
         </p>
         <div id={String(idx)} class="contain_sol animate_solution">
@@ -329,7 +333,9 @@
       </div>
     {/each}
     {#if $edit_mode == "create"}
-      <button> Assignment hinzufügen </button>
+      <button onclick={() => (create_assignment = true)}>
+        Assignment hinzufügen
+      </button>
     {/if}
     {#if $accessGranted}
       <h3>
@@ -343,9 +349,15 @@
     {/if}
     {#if lesson.ReferTo?.Header}
       <h3>{$keys.Verweis[$lang]}</h3>
+      {#if $edit_mode}
+        <button onclick={() => (refer_to_by = lesson.id)}>ändern</button>
+      {/if}
       <a href="/{$lang}/lesson/{lesson.ReferTo.Header[$lang]}">
         {lesson.ReferTo.Header[$lang]}
       </a>
+    {:else if $edit_mode}
+      <h3>{$keys.Verweis[$lang]}</h3>
+      <button onclick={() => (refer_to_by = lesson.id)}>anlegen</button>
     {/if}
   </div>
 </div>
