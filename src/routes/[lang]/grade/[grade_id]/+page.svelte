@@ -7,6 +7,7 @@
   import { lang } from "$lib/stores/lang.svelte";
   import { window_width } from "$lib/stores/window.store.js";
   import type { string_content } from "@prisma/client";
+  import { onDestroy } from "svelte";
 
   let { data } = $props();
   let string_contents = $derived(
@@ -15,10 +16,15 @@
       else return "";
     })
   );
+  let unique_keys = $derived(
+    data.subjects?.map((subject)=> {
+      return subject.id
+    } 
+  ) || [])
   type dataSubject = Exclude<typeof data.subjects, undefined>[number];
   let edit_subject_name_id: number | undefined = $state(undefined);
   function changeWindow(arg: string | number) {
-    goto(`/${data.lang}/grade/${data.grade_number}/subject/${arg}`);
+    goto(`/${data.lang}/grade/${data.grade.id}/subject/${arg}`);
   }
   let clickAction: typeof changeWindow = $state(changeWindow);
 
@@ -56,6 +62,7 @@
   $effect(() => {
     if (!($edit_mode=="edit" && edit_subject_name_id) && !($edit_mode == "create" && display_subject_form)) calc_width = 0;
   });
+
 </script>
 
 <div class="full_block" style="width: {$window_width - calc_width}px">
@@ -64,14 +71,14 @@
       {clickAction}
       {changeWindowToForm}
       {string_contents}
-      unique_keys={string_contents}
+      {unique_keys}
     ></EdublockList>
   {:else}
     Keine subjects :&#40;
   {/if}
 </div>
 {#if $edit_mode == "create" && display_subject_form}
-  <SubjectForm notify={reload} grade_id={data.grade_id} bind:width={calc_width}
+  <SubjectForm notify={reload} grade_id={data.grade.id} bind:width={calc_width}
   ></SubjectForm>
 {:else if $edit_mode == "edit" && edit_subject_name_id}
   <StringContent notify={reload} string_content_id={edit_subject_name_id} bind:width={calc_width}

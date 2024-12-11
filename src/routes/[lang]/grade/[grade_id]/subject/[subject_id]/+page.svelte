@@ -14,10 +14,13 @@
       else return "";
     })
   );
+  let unique_keys = $derived(data.lessons?.map((lesson)=> {
+    return lesson.id
+  }) ||[])
   
   function changeWindow(arg: string | number) {
     goto(
-      `/${data.lang}/grade/${data.grade_number}/subject/${data.subject_name}/lesson/${arg}`
+      `/${data.lang}/grade/${data.grade.id}/subject/${data.subject.id}/lesson/${arg}`
     );
   }
 
@@ -66,7 +69,7 @@
       {changeWindowToForm}
       {clickAction}
       {string_contents}
-      unique_keys={string_contents}
+      {unique_keys}
     ></EdublockList>
   {:else}
     Keine lessons :&#40;
@@ -74,7 +77,7 @@
 </div>
 
 {#if $edit_mode == "create" && display_lesson_form}
-  <LessonForm notify={reload} subject_id={data.subject_id} bind:width={calc_width}></LessonForm>
+  <LessonForm notify={reload} subject_id={data.subject.id} bind:width={calc_width}></LessonForm>
 {:else if $edit_mode == "edit" && edit_lesson_header_id}
   <StringContent notify={reload} string_content_id={edit_lesson_header_id} bind:width={calc_width}
   ></StringContent>
