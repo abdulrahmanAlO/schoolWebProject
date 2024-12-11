@@ -3,7 +3,17 @@
   import SubmitButton from "./SubmitButton.svelte";
   import { fly } from "svelte/transition";
 
-  let { number = 0, id }: { number?: number; id?: number } = $props();
+  let {
+    number = 0,
+    id,
+    notify,
+    width = $bindable(),
+  }: {
+    number?: number;
+    id?: number;
+    notify?: () => void;
+    width?: number;
+  } = $props();
 
   async function submit(event: MouseEvent) {
     let req: Prisma.GradeUpdateInput | Prisma.GradeCreateInput = { number };
@@ -19,11 +29,14 @@
         body: JSON.stringify(req),
       }).then((r) => r.json());
     }
+    if (notify) {
+      notify();
+    }
     console.log(res);
   }
 </script>
 
-<div in:fly={{ x: 100 }}>
+<div transition:fly={{ x: "100%", duration: 200 }} bind:clientWidth={width}>
   {#if id}
     Anpassen
   {:else}
@@ -42,9 +55,12 @@
     display: flex;
     flex-direction: column;
     gap: 1em;
-    width: 30%;
+    width: 20%;
     background-color: gray;
     padding: 2em;
     border-radius: 1em;
+    position: absolute;
+    right: 0;
+    top: 10px;
   }
 </style>

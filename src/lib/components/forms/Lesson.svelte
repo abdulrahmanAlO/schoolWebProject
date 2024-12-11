@@ -19,7 +19,7 @@
     topic: Optional<stringcontent>;
     assignments: AssignmentCreate[];
   }
-  let { subject_id }: { subject_id: number } = $props();
+  let { subject_id, notify, width=$bindable() }: { subject_id: number, notify?: ()=>void, width?: number } = $props();
 
   let lesson_recipe: lesson_recipe_type = $state({
     description: undefined,
@@ -39,6 +39,8 @@
   function unlockstring_content(key: keyof lesson_recipe_type) {
     if (!lesson_recipe[key]) {
       (lesson_recipe[key] as Optional<stringcontent>) = { de: "", en: "" };
+    } else {
+      (lesson_recipe[key] as Optional<stringcontent>) = undefined
     }
   }
   function unlockformula() {
@@ -104,11 +106,14 @@
       method: "POST",
       body: JSON.stringify(req),
     });
+    if (notify) {
+      notify();
+    }
     console.log(res);
   }
 </script>
 
-<div transition:fly={{ x: 100 }}>
+<div transition:fly={{ x: "100%", duration: 200 }} bind:clientWidth={width}>
   <input
     type="text"
     bind:value={lesson_recipe.header.de}
@@ -121,7 +126,11 @@
   />
 
   <button onclick={() => unlockstring_content("description")}>
-    Beschreibung hinzufügen
+    {#if lesson_recipe.description}
+      Beschreibung entfernen
+    {:else}
+      Beschreibung hinzufügen
+    {/if}
   </button>
   {#if lesson_recipe.description}
     <input
@@ -203,9 +212,12 @@
     display: flex;
     flex-direction: column;
     gap: 1em;
-    width: 30%;
+    width: 20%;
     background-color: gray;
     padding: 2em;
     border-radius: 1em;
+    position: absolute;
+    right: 0;
+    top: 10px;
   }
 </style>

@@ -4,12 +4,20 @@
   import SubmitButton from "./SubmitButton.svelte";
   import { goto, invalidateAll } from "$app/navigation";
 
-  let data: { string_content_id: number, notify?: (new_text_de?: string, new_string_en?: string)=>void } = $props();
+  let {
+    string_content_id,
+    notify,
+    width = $bindable(),
+  }: {
+    string_content_id: number;
+    notify?: (new_text_de?: string, new_string_en?: string) => void;
+    width?: number;
+  } = $props();
   let de_text = $state("");
   let en_text = $state("");
   $effect(() => {
     new Promise<string_content>(async (res) => {
-      return fetch(`/api/string_content/${data.string_content_id}`)
+      return fetch(`/api/string_content/${string_content_id}`)
         .then((r) => r.json())
         .then((r) => res(r));
     }).then((str) => {
@@ -22,19 +30,21 @@
       alert("Bitte vollständigen Namen angeben");
     }
     let req: Prisma.string_contentUpdateInput = { de: de_text, en: en_text };
-    let res = await fetch(`/api/string_content/${data.string_content_id}`, {
+    let res = await fetch(`/api/string_content/${string_content_id}`, {
       method: "PATCH",
       body: JSON.stringify(req),
-    }).then((r) => r.json()).then(async r=> {
-      if (data.notify) {
-        data.notify(de_text, en_text);
-      }
-    });
+    })
+      .then((r) => r.json())
+      .then(async (r) => {
+        if (notify) {
+          notify(de_text, en_text);
+        }
+      });
     console.log("udpated", res);
   }
 </script>
 
-<div transition:fly={{ x: 100 }}>
+<div transition:fly={{ x: "100%", duration: 200 }} bind:clientWidth={width}>
   <input
     type="text"
     bind:value={de_text}
@@ -50,15 +60,15 @@
 
 <style>
   div {
-    position: absolute;
-    top: 0;
-    right: 0;
     display: flex;
     flex-direction: column;
     gap: 1em;
-    width: 30%;
+    width: 20%;
     background-color: gray;
     padding: 2em;
     border-radius: 1em;
+    position: absolute;
+    right: 0;
+    top: 10px;
   }
 </style>
