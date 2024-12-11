@@ -23,15 +23,15 @@ export const POST: RequestHandler = async ({ request }) => {
 
 export const PUT: RequestHandler = async ({ request }) => {
   let req: load_lesson_req = await request.json();
-  let header_where: Prisma.string_contentWhereInput = {};
-  header_where[req.lang] = req.text_content;
+  let where: Prisma.LessonWhereUniqueInput = {id: req.id};
   let includes: load_lesson_includes = {
     Header: { select: {id: true} },
-    Assignments: { include: { text: { select: {} } } },
+    Assignments: { include: { text: { select: {id: true} } } },
     Description: { select: {id: true} },
     Example: { select: {id: true} },
     ReferTo: { select: { Header: { select: {} } } },
     Topic: { select: {id: true} },
+    formula: {select: {id: true}},
     Image: true,
   } satisfies Prisma.LessonInclude;
   includes["Assignments"]["include"]["text"]["select"][req.lang] = true;
@@ -40,9 +40,10 @@ export const PUT: RequestHandler = async ({ request }) => {
   includes["ReferTo"]["select"]["Header"]["select"][req.lang] = true;
   includes["Topic"]["select"][req.lang] = true;
   includes["Header"]["select"][req.lang] = true;
+  includes["formula"]["select"][req.lang] = true;
 
-  let lesson = (await db.lesson.findFirst({
-    where: { Header: header_where },
+  let lesson = (await db.lesson.findUnique({
+    where,
     include: includes,
   })) as load_lesson;
   return json(lesson);

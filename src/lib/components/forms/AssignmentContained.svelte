@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { extractSplitDecimal } from "$lib/assignment";
   import Chart from "$lib/components/of_assignment/chart.svelte";
   import Part from "$lib/components/of_assignment/part.svelte";
   import SplitDecimal from "$lib/components/of_assignment/split_decimal.svelte";
@@ -7,21 +8,43 @@
 
   let {
     solution_str = $bindable(""),
-    op,
+    op = $bindable(),
     en_text = $bindable(""),
     de_text = $bindable(""),
+    input_num,
   }: {
     solution_str: string;
     op: SolutionTypeEnum;
     en_text: string;
     de_text: string;
+    input_num?: number[] | number;
   } = $props();
   let solution_nums: number[] = $state([]);
   let solution_num = $state(0);
   let split_decimal_high: number = $state(1);
   let split_decimal_steps: number[] = $state([0]);
   let split_decimal_result: number[] = $state([0]);
-
+  $effect(() => {
+    if (input_num) {
+      switch (op) {
+        case "chart":
+          solution_nums = solution_str.split(";").map((val) => Number(val));
+          break;
+        case "str_comp":
+          solution_num = Number(solution_str);
+          break;
+        case "part":
+          solution_nums = solution_str.split(";").map((val) => Number(val));
+          break;
+        case "split_decimal":
+          let extracted = extractSplitDecimal(solution_str, true);
+          solution_nums = extracted.solution_nums;
+          split_decimal_high = extracted.split_decimal_high
+          split_decimal_steps = extracted.split_decimal_steps
+          split_decimal_result = extracted.split_decimal_result
+      }
+    }
+  });
   function mult10() {
     split_decimal_high *= 10;
   }

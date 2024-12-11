@@ -34,7 +34,5 @@ export const PUT: RequestHandler = async ({ params, request }) => {
     where: {number:req.number},
     include: {Subjects: {include: {name: {select: text_content}}}},
   });
-  console.log(grade, req.number, await db.grade.findMany());
-  
   return json(grade?.Subjects || []);
 };

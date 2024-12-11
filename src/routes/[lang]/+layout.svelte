@@ -6,7 +6,7 @@
   let {data, children}: {data: LayoutData, children: Snippet} = $props()
 </script>
 <div class="page" bind:clientHeight={$window_height}>
-  <Header lesson_topic={data.lesson} url={data.url.pathname}/>
+  <Header url={data.url.pathname} />
   <div class="head" bind:clientWidth={$window_width}>
     {@render children()}
   </div>
