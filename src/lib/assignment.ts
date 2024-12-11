@@ -47,13 +47,28 @@ export function mapAssignmentSolutions(lesson: load_lesson) {
   );
 }
 
+export function splitString(assignment_solution: string, op: SolutionTypeEnum) {
+  switch (op) {
+    case "str_comp":
+      return Number(assignment_solution)
+    case "part":
+    case "split_decimal":
+    case "chart":
+      return assignment_solution.split(";").map((val) => Number(val))
+    default:
+      break;
+  }
+}
+
 export function extractSplitDecimal(nums: string | number[], solved?: boolean) {
   let solution_nums: number[] =
-    typeof nums == "string" ? nums.split(";").map((val) => Number(val)) : nums;
+    typeof nums == "string" ? splitString(nums, "split_decimal") as number[]: nums;
   return {
     solution_nums,
     split_decimal_high: solution_nums[0],
     split_decimal_steps: solution_nums.slice(0, -1),
-    split_decimal_result: solved?solution_nums.slice(0, -1): Array(solution_nums.length-1),
+    split_decimal_result: solved
+      ? solution_nums.slice(0, -1)
+      : Array(solution_nums.length - 1),
   };
 }

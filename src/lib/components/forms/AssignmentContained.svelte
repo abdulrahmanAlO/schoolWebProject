@@ -8,7 +8,7 @@
 
   let {
     solution_str = $bindable(""),
-    op,
+    op = $bindable(),
     en_text = $bindable(""),
     de_text = $bindable(""),
     input_num,

@@ -41,7 +41,7 @@ export type load_lesson_includes = {
   Header: { select: lang_optional_arg };
   Assignments: {
     include: {
-      text: { select: lang_optional_arg_wo_id };
+      text: { select: lang_optional_arg };
     };
   };
   Description: {
@@ -60,13 +60,13 @@ export type load_lesson_includes = {
   Topic: {
     select: lang_optional_arg;
   };
+  formula: { select: lang_optional_arg };
   Image: true;
 };
 
 export type load_lesson = Prisma.LessonGetPayload<{
   include: load_lesson_includes;
 }>;
-
 
 export type forSelect = NonNullable<
   {
@@ -75,7 +75,7 @@ export type forSelect = NonNullable<
       : never;
   }[keyof Prisma.string_contentCreateInput]
 >;
-export type lang_defined = {[key in keyof lang_optional_arg_wo_id]-?: string};
+export type lang_defined = { [key in keyof lang_optional_arg_wo_id]-?: string };
 export type string_content_create_req = {
   forSelect: forSelect;
   id: number;
