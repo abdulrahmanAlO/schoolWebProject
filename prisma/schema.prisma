@@ -41,6 +41,7 @@ model Lesson {
   Topic       string_content? @relation("TopicContent", map: "topic_string_content_id")
   Description string_content? @relation("DescriptionContent", map: "description_string_content_id")
   Example     string_content? @relation("ExampleContent", map: "example_string_content_id")
+  formula     string_content? @relation("FormulaContent", map: "formula_string_content_id")
   Assignments Assignment[]
   ReferTo     Lesson?         @relation(fields: [refer_to_id], references: [id], name: "refer")
   refer_to_id Int?
@@ -48,8 +49,7 @@ model Lesson {
   category_id Int?
   Image       Image?          @relation(fields: [image_id], references: [id])
   image_id    Int?
-  formula     String?
-
+  
   ReferedToBy Lesson[] @relation(name: "refer")
 }
 
@@ -87,10 +87,12 @@ model string_content {
   forDesciption         Lesson?     @relation("DescriptionContent", fields: [lesson_description_id], references: [id], onDelete: Cascade)
   forTopic              Lesson?     @relation("TopicContent", fields: [lesson_topic_id], references: [id], onDelete: Cascade)
   forHeader             Lesson?     @relation("HeaderContent", fields: [lesson_header_id], references: [id], onDelete: Cascade)
+  forFormula            Lesson?     @relation("FormulaContent", fields: [lesson_formula_id], references: [id], onDelete: Cascade)
   lesson_example_id     Int?        @unique
   lesson_description_id Int?        @unique
   lesson_topic_id       Int?        @unique
   lesson_header_id      Int?        @unique
+  lesson_formula_id     Int?        @unique
   forSubject            Subject?    @relation(fields: [subject_id], references: [id], onDelete: Cascade)
   subject_id            Int?        @unique
   forCategory           Category?   @relation(fields: [category_id], references: [id], onDelete: Cascade)
