@@ -1,4 +1,4 @@
-import { Prisma, PrismaClient, SolutionTypeEnum } from "@prisma/client";
+import { Prisma, PrismaClient, SolutionTypeEnum, string_content } from "@prisma/client";
 import myDataDE from "./static/lectures/de.json";
 import myDataEN from "./static/lectures/en.json";
 import solutionTypeData from "./static/solutionType.json";
@@ -11,20 +11,22 @@ let solution = Object.keys(solutionData) as (keyof typeof solutionData)[];
 let solutionType = Object.keys(solutionTypeData) as (keyof typeof solutionTypeData)[];
 
 async function main() {
+
+    await prisma.grade.create({
+        data: {
+            number: 0
+        }
+    })
+
     let newSubject = await prisma.subject.create({
         data: {
-            Grade: { create: { number: 0 } }
+            Grade: { connect: { number: 0 } },
+            name: { create: { de: "Mathe", en: "Math"}}
         }
     });
 
     DE.forEach(async element => {
 
-
-        /*
-                    text: { create: { de: myDataDE[element1].Assignments[0], en: myDataEN[element1].Assignments[0] } },
-                    solution: typeof solutionData[element1].Loesung,
-                    op: solutionTypeData[solutionData[element1].Typ]             
-        */
         let solution_values: typeof solutionData[keyof typeof solutionData][] = myDataDE[element].Solutions.map(sol_val => solutionData[sol_val])
 
         let assignment_values = myDataDE[element].Assignments
@@ -35,9 +37,36 @@ async function main() {
                 return {
                     op: solutionType.op as SolutionTypeEnum,
                     solution: typeof solutionValue == "number" ? String(solutionValue) : solutionValue.join(";"),
-                    text: { create: { de: myDataDE[element].Assignments[0], en: myDataEN[element].Assignments[0] } }
+                    text: { create: { de: assignment_values[idx], en: assignment_values[idx] } }
                 }
             })
+
+        let descriptionDE = (myDataDE[element] as { Description: string | undefined }).Description;
+        let descriptionEN = (myDataEN[element] as { Description: string | undefined }).Description;
+        let description_val: string_content | undefined;
+
+        if (descriptionDE && descriptionEN) {
+            description_val = await prisma.string_content.create({
+                data: {
+                    de: descriptionDE,
+                    en: descriptionEN
+                }
+            })
+        }
+
+        let formulaDE = (myDataDE[element] as { Formula: string | undefined }).Formula;
+        let formulaEN = (myDataEN[element] as { Formula: string | undefined }).Formula;
+        let formula_val: string_content | undefined;
+
+        if (formulaDE && formulaEN) {
+            formula_val = await prisma.string_content.create({
+                data: {
+                    de: formulaDE,
+                    en: formulaEN
+                }
+            })
+        }
+
         await prisma.lesson.create({
             data: {
                 Header: { create: { de: myDataDE[element].Header, en: myDataEN[element].Header } },
@@ -46,7 +75,9 @@ async function main() {
 
                 Topic: { create: { de: myDataDE[element].Topic, en: myDataEN[element].Topic } },
 
-                //Description: { create: { de: myDataDE[element].Description, en: myDataEN[element].Description } },
+                Description: description_val ? { connect: { id: description_val.id } } : undefined,
+
+                formula: formula_val ? { connect: { id: formula_val.id } } : undefined,
 
                 Example: { create: { de: myDataDE[element].Example, en: myDataEN[element].Example } },
 
