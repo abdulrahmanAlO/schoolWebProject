@@ -3,7 +3,7 @@
   import SubmitButton from "./SubmitButton.svelte";
   import { fly } from "svelte/transition";
 
-  let data: { grade_id: number } = $props();
+  let { grade_id, notify, width = $bindable() }: { grade_id: number, notify?: ()=>void; width?: number } = $props();
   let de_text = $state("");
   let en_text = $state("");
 
@@ -13,7 +13,7 @@
     }
 
     let req = {
-      Grade: { connect: { id: data.grade_id } },
+      Grade: { connect: { id: grade_id } },
       name: { create: { de: de_text, en: en_text } },
     } satisfies Prisma.SubjectCreateInput;
 
@@ -22,10 +22,14 @@
       body: JSON.stringify(req),
     }).then((r) => r.json());
     console.log("created", res);
+
+    if (notify) {
+      notify()
+    }
   }
 </script>
 
-<div transition:fly={{ x: 100 }}>
+<div transition:fly={{ x: "100%", duration: 200 }} bind:clientWidth={width}>
   <input
     type="text"
     bind:value={de_text}
@@ -44,9 +48,12 @@
     display: flex;
     flex-direction: column;
     gap: 1em;
-    width: 30%;
+    width: 20%;
     background-color: gray;
     padding: 2em;
     border-radius: 1em;
+    position: absolute;
+    right: 0;
+    top: 10px;
   }
 </style>

@@ -13,7 +13,7 @@
     edit_mode,
   } from "$lib/stores/Authentification.svelte";
   import { keys, lang } from "$lib/stores/lang.svelte";
-  import type { SolutionTypeEnum } from "@prisma/client";
+  import type { Prisma, SolutionTypeEnum } from "@prisma/client";
   import Chart from "./of_assignment/chart.svelte";
   import Part from "./of_assignment/part.svelte";
   import SplitDecimal from "./of_assignment/split_decimal.svelte";
@@ -134,13 +134,13 @@
   }
   let forSelect: forSelectType | undefined = $state(undefined);
   let createForSelectId: number | undefined = $state(undefined);
-  let editForSelectId: number | undefined = $state(undefined)
+  let editForSelectId: number | undefined = $state(undefined);
   function setEditStringContent(
     forSelectChoice: forSelectType,
     id: number | undefined
   ) {
     if (!id) throw "Id should exist here";
-    forSelect = forSelectChoice
+    forSelect = forSelectChoice;
     editForSelectId = id;
   }
 
@@ -155,26 +155,39 @@
   function notifyCreator() {
     forSelect = undefined;
     createForSelectId = undefined;
-    invalidate("/api/lesson")
+    invalidate("/api/lesson");
   }
 
   async function notifyEditor(new_text_de?: string, new_string_en?: string) {
     editForSelectId = undefined;
     if (forSelect == "forHeader") {
-      goto(window.location.pathname.split("/").slice(0,-1).join("/")+`/${$lang == "de"? new_text_de: new_string_en}`)
+      goto(
+        window.location.pathname.split("/").slice(0, -1).join("/") +
+          `/${$lang == "de" ? new_text_de : new_string_en}`
+      );
     } else {
-      invalidate("/api/lesson")
+      invalidate("/api/lesson");
     }
-    forSelect = undefined
-    
+    forSelect = undefined;
+  }
+
+  let formula: string = $state("");
+  $effect(() => {
+    if ($edit_mode == "edit") formula = lesson.formula || "";
+  });
+  async function editFormula() {
+    let req: Prisma.LessonUpdateInput = { formula };
+    await fetch(`/api/lesson/${lesson.id}`, {
+      method: "PATCH",
+      body: JSON.stringify(req),
+    });
+    invalidate("/api/lesson")
   }
 </script>
 
 <div class="top">
   {#if $edit_mode == "edit" && editForSelectId}
-    <StringContent
-      string_content_id={editForSelectId}
-      notify={notifyEditor}
+    <StringContent string_content_id={editForSelectId} notify={notifyEditor}
     ></StringContent>
   {/if}
   {#if $edit_mode == "create" && forSelect && createForSelectId}
@@ -190,7 +203,8 @@
         {lesson.Header[$lang]}
       </h2>
       {#if $edit_mode == "edit"}
-        <button onclick={() => setEditStringContent("forHeader", lesson.Header?.id)}
+        <button
+          onclick={() => setEditStringContent("forHeader", lesson.Header?.id)}
           >edit</button
         >
       {/if}
@@ -205,7 +219,8 @@
         {lesson.Topic[$lang]}
       </h2>
       {#if $edit_mode == "edit"}
-        <button onclick={() => setEditStringContent("forTopic",lesson.Topic?.id)}
+        <button
+          onclick={() => setEditStringContent("forTopic", lesson.Topic?.id)}
           >edit</button
         >
       {/if}
@@ -221,7 +236,9 @@
         {lesson.Description[$lang]}
       </p>
       {#if $edit_mode == "edit"}
-        <button onclick={() => setEditStringContent("forDesciption",lesson.Description?.id)}
+        <button
+          onclick={() =>
+            setEditStringContent("forDesciption", lesson.Description?.id)}
           >edit</button
         >
       {/if}
@@ -234,8 +251,17 @@
     {#if lesson.formula}
       <h3>{$keys.Formula[$lang]}</h3>
       <p>
-        {lesson.formula}
+        {#if $edit_mode == "edit"}
+          <input bind:value={formula} />
+          <button onclick={editFormula}>ändern</button>
+        {:else}
+          {lesson.formula}
+        {/if}
       </p>
+    {:else if $edit_mode == "create"}
+      <h3>Formel</h3>
+      <input bind:value={formula} />
+      <button onclick={editFormula}>hinzufügen</button>
     {/if}
     {#if lesson.Example}
       <h3>{$keys.Example[$lang]}</h3>
@@ -243,7 +269,8 @@
         {lesson.Example[$lang]}
       </p>
       {#if $edit_mode == "edit"}
-        <button onclick={() => setEditStringContent("forExample", lesson.Example?.id)}
+        <button
+          onclick={() => setEditStringContent("forExample", lesson.Example?.id)}
           >edit</button
         >
       {/if}
@@ -261,6 +288,7 @@
       />
     {/if}
     <h3>{$keys.Assignments[$lang].title}</h3>
+
     {#each lesson.Assignments as assignment, idx}
       <div>
         <p>
@@ -300,6 +328,9 @@
         {/if}
       </div>
     {/each}
+    {#if $edit_mode == "create"}
+      <button> Assignment hinzufügen </button>
+    {/if}
     {#if $accessGranted}
       <h3>
         {$keys.Solution[$lang].head}
