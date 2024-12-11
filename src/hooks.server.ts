@@ -11,7 +11,7 @@ export const handle: Handle = async ({resolve, event}) => {
             solved = true
         }
         console.log(lang, lesson_header);
-        return await event.fetch("/api", {method: "POST", body: JSON.stringify({lang, lesson_header, solved})})
+        return await event.fetch("/api/file", {method: "POST", body: JSON.stringify({lang, lesson_header, solved})})
     }
     if (event.url.pathname == "/") {
         throw redirect(303,"/en");        
