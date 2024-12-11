@@ -1,7 +1,7 @@
 <script lang="ts">
   import { goto, invalidate } from "$app/navigation";
   import EdublockList from "$lib/components/EdublockList.svelte";
-  import LessonForm from "$lib/components/forms/Lesson.svelte";
+  import LessonForm from "$lib/components/forms/LessonFull.svelte";
   import StringContent from "$lib/components/forms/StringContentEdit.svelte";
   import { edit_mode } from "$lib/stores/Authentification.svelte";
   import { lang } from "$lib/stores/lang.svelte";

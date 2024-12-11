@@ -2,7 +2,7 @@
   import { SolutionTypeEnum, type Prisma } from "@prisma/client";
   import SubmitButton from "./SubmitButton.svelte";
   import { fly } from "svelte/transition";
-  import Assignment from "./Assignment.svelte";
+  import Assignment from "./AssignmentContained.svelte";
   import { keys, lang } from "$lib/stores/lang.svelte";
   type LessonCreate = Prisma.LessonCreateInput;
   type Optional<T> = T | undefined;

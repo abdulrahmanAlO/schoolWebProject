@@ -20,6 +20,9 @@
   let visiting_subject:
     | Prisma.SubjectGetPayload<{ include: { name: true } }>
     | undefined = $derived($page.data.subject);
+  let visiting_lesson: Prisma.LessonGetPayload<{ include: { Header: true } }> =
+    $derived($page.data.lesson);
+
   function checkPassword() {
     if (inputpassword === $password) {
       $accessGranted = true; // Zugriff gewähren, wenn das Passwort korrekt ist
@@ -74,9 +77,19 @@
       >
       /
       {#if visiting_subject && visiting_subject.name}
-        <a href="/{$lang}/grade/{visiting_grade.id}/subject/{visiting_subject.id}"
-          >{$lang == "de" ? "Thema" : "Subject"} {visiting_subject.name[$lang]}</a
-        >
+        <a
+          href="/{$lang}/grade/{visiting_grade.id}/subject/{visiting_subject.id}"
+          >{$lang == "de" ? "Thema" : "Subject"}
+          {visiting_subject.name[$lang]}</a
+        >/
+        {#if visiting_lesson && visiting_lesson.Header}
+          <a
+            href="/{$lang}/grade/{visiting_grade.id}/subject/{visiting_subject.id}"
+          >
+            {$lang == "de" ? "Unterricht" : "Lesson"}
+            {visiting_lesson.Header[$lang]}
+          </a>
+        {/if}
       {/if}
     {/if}
   </div>
