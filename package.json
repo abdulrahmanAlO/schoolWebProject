@@ -8,7 +8,8 @@
 		"preview": "vite preview",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
-		"dbscript": "tsx dbscript.ts"
+		"dbscript": "tsx dbscript.ts",
+		"search": "tsx search.ts"
 	},
 	"devDependencies": {
 		"@sveltejs/adapter-auto": "^3.2.5",
