@@ -29,7 +29,7 @@ export const PUT: RequestHandler = async ({ request }) => {
     Assignments: { include: { text: { select: {id: true} } } },
     Description: { select: {id: true} },
     Example: { select: {id: true} },
-    ReferTo: { select: { Header: { select: {} } } },
+    ReferTo: { select: { Header: { select: {} }, id: true, Subject: {select: {id: true, grade_id: true}} } },
     Topic: { select: {id: true} },
     formula: {select: {id: true}},
     Image: true,

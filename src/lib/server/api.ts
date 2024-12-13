@@ -10,10 +10,10 @@ export interface lang_based_request {
 
 export type load_lessons_from_subject =
   | Prisma.SubjectGetPayload<{
-      include: {
-        Lessons: { include: { Header: { select: lang_optional_arg } } };
-      };
-    }>["Lessons"]
+    include: {
+      Lessons: { include: { Header: { select: lang_optional_arg } } };
+    };
+  }>["Lessons"]
   | null;
 
 export type load_lessons_from_subject_req = lang_based_request;
@@ -54,7 +54,9 @@ export type load_lesson_includes = {
     select: {
       Header: {
         select: lang_optional_arg_wo_id;
-      };
+      },
+      id: true;
+      Subject: { select: { id: true, grade_id: true } }
     };
   };
   Topic: {
@@ -71,8 +73,8 @@ export type load_lesson = Prisma.LessonGetPayload<{
 export type forSelect = NonNullable<
   {
     [key in keyof Prisma.string_contentCreateInput]: key extends `for${string}`
-      ? key
-      : never;
+    ? key
+    : never;
   }[keyof Prisma.string_contentCreateInput]
 >;
 export type lang_defined = { [key in keyof lang_optional_arg_wo_id]-?: string };

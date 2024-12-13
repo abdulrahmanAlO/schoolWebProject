@@ -16,17 +16,19 @@
   } = $props();
 </script>
 
-  <div>
-    <div class="center">
-      {#each unique_keys as key, i}
+<div>
+  <div class="center">
+    {#each unique_keys as key, i}
+      {#key key}
         <Edublock click={() => clickAction(key)} display={string_contents[i]}
         ></Edublock>
-      {/each}
-    </div>
-    {#if $edit_mode == "create"}
-      <Edublock display="+" click={changeWindowToForm}></Edublock>    
-    {/if}
+      {/key}
+    {/each}
   </div>
+  {#if $edit_mode == "create"}
+    <Edublock display="+" click={changeWindowToForm}></Edublock>
+  {/if}
+</div>
 
 <style>
   div.center {

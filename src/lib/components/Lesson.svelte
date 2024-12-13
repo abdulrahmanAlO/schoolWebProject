@@ -21,6 +21,7 @@
   import StringContentCreate from "./forms/StringContentCreate.svelte";
   import AssignmentSingle from "./forms/AssignmentSingle.svelte";
   import ReferTo from "./forms/ReferTo.svelte";
+  import { page } from "$app/stores";
 
   let {
     lesson,
@@ -352,7 +353,7 @@
       {#if $edit_mode}
         <button onclick={() => (refer_to_by = lesson.id)}>ändern</button>
       {/if}
-      <a href="/{$lang}/lesson/{lesson.ReferTo.Header[$lang]}">
+      <a href="/{$lang}/grade/{lesson.ReferTo.Subject.grade_id}/subject/{lesson.ReferTo.Subject.id}/lesson/{lesson.ReferTo.id}">
         {lesson.ReferTo.Header[$lang]}
       </a>
     {:else if $edit_mode}
