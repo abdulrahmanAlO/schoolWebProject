@@ -1,25 +1,38 @@
+<script module lang="ts">
+  export type content_type = {unique_key: string | number, display_content:string};
+  export type content_container = (content_type & {sub_contents?: content_type[]})[]
+</script>
+
 <script lang="ts">
-  import { fly } from "svelte/transition";
   import Edublock from "./Edublock.svelte";
   import { edit_mode } from "$lib/stores/Authentification.svelte";
-
-  let {
-    unique_keys,
-    string_contents,
-    clickAction,
-    changeWindowToForm,
-  }: {
-    unique_keys: (string | number)[];
+  
+  let data: {
+    content: {unique_key: string | number, display_content:string, category_unique_key?: number}[];
     clickAction: (arg: string | number) => void;
-    string_contents: string[];
     changeWindowToForm: () => void;
+    categorize?: { unique_key: string | number; display_content: string };
   } = $props();
+  let content: content_container = $derived(formContent(data.content, data.categorize))
+  function formContent(content: typeof data.content, categorize: typeof data.categorize) {
+    if (!categorize) {
+      return content;
+    }
+    let categorized_content = [];
+    let uncategorized_content = [];
+    content.forEach(value=> {
+      if (value.category_unique_key) {
+        
+      }
+    })
+    return []
+  }
 </script>
 
 <div>
   <div class="center">
     {#each unique_keys as key, i}
-      {#key key}
+      {#key string_contents[i]}
         <Edublock click={() => clickAction(key)} display={string_contents[i]}
         ></Edublock>
       {/key}

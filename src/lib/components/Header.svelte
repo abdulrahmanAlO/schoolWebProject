@@ -158,6 +158,10 @@
 </div>
 
 <style>
+  div.area1 {
+    padding: 2em 0;
+    border-bottom: 0.125em solid black;
+  }
   .assignmentdownload {
     margin-right: 1em;
   }

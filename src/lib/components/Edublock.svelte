@@ -8,9 +8,9 @@
     svg_ref,
   }: { click: Function; display: string; svg_ref?: string } = $props();
 </script>
-<div in:fly={{x: 100, duration: 1000}}>
 
-  <button  class="edublock" onclick={() => click()}
+<div class="main" transition:fly={{ x: 100, duration: 250 }}>
+  <button class="edublock" onclick={() => click()}
     ><div class="flex">
       <p>{display}</p>
       <p class="grow"></p>
@@ -22,6 +22,9 @@
 </div>
 
 <style>
+  div.main {
+    text-align: center;
+  }
   .edublock {
     border: 0;
     cursor: pointer;
