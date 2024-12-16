@@ -21,7 +21,6 @@
   import StringContentCreate from "./forms/StringContentCreate.svelte";
   import AssignmentSingle from "./forms/AssignmentSingle.svelte";
   import ReferTo from "./forms/ReferTo.svelte";
-  import { page } from "$app/stores";
 
   let {
     lesson,
@@ -139,7 +138,9 @@
   let editForSelectId: number | undefined = $state(undefined);
   let editAssignmentIdx: number | undefined = $state(undefined);
   let edit_assignment = $derived(
-    editAssignmentIdx ? lesson.Assignments[editAssignmentIdx] : undefined
+    typeof editAssignmentIdx == "number"
+      ? lesson.Assignments[editAssignmentIdx]
+      : undefined
   );
 
   let refer_to_by: number | undefined = $state(undefined);
@@ -182,19 +183,24 @@
   {:else if $edit_mode == "create" && forSelect}
     <StringContentCreate {forSelect} parent_id={lesson.id} {notify}
     ></StringContentCreate>
-  {:else if $edit_mode == "edit" && edit_assignment && editAssignmentIdx}
-    <AssignmentSingle
-      lesson_id={lesson.id}
-      edit_with_op={edit_assignment.op}
-      self_id={edit_assignment.id}
-      text_id={edit_assignment.text?.id}
-      input_str={edit_assignment.solution}
-      {notify}
-    ></AssignmentSingle>
+  {:else if $edit_mode == "edit" && edit_assignment && typeof editAssignmentIdx == "number"}
+    {#key edit_assignment.id}
+      <AssignmentSingle
+        lesson_id={lesson.id}
+        edit_with_op={edit_assignment.op}
+        self_id={edit_assignment.id}
+        text_id={edit_assignment.text?.id}
+        input_str={edit_assignment.solution}
+        {notify}
+      ></AssignmentSingle>
+    {/key}
   {:else if $edit_mode == "create" && create_assignment}
     <AssignmentSingle lesson_id={lesson.id} {notify}></AssignmentSingle>
   {:else if ($edit_mode == "edit" || $edit_mode == "create") && refer_to_by}
-    <ReferTo refer_to_by_id={refer_to_by} parent_subject_id={lesson.subject_id} {notify}
+    <ReferTo
+      refer_to_by_id={refer_to_by}
+      parent_subject_id={lesson.subject_id}
+      {notify}
     ></ReferTo>
   {/if}
   <div>
@@ -353,7 +359,10 @@
       {#if $edit_mode}
         <button onclick={() => (refer_to_by = lesson.id)}>ändern</button>
       {/if}
-      <a href="/{$lang}/grade/{lesson.ReferTo.Subject.grade_id}/subject/{lesson.ReferTo.Subject.id}/lesson/{lesson.ReferTo.id}">
+      <a
+        href="/{$lang}/grade/{lesson.ReferTo.Subject.grade_id}/subject/{lesson
+          .ReferTo.Subject.id}/lesson/{lesson.ReferTo.id}"
+      >
         {lesson.ReferTo.Header[$lang]}
       </a>
     {:else if $edit_mode}

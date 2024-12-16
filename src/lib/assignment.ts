@@ -55,8 +55,6 @@ export function splitString(assignment_solution: string, op: SolutionTypeEnum) {
     case "split_decimal":
     case "chart":
       return assignment_solution.split(";").map((val) => Number(val))
-    default:
-      break;
   }
 }
 
@@ -66,9 +64,9 @@ export function extractSplitDecimal(nums: string | number[], solved?: boolean) {
   return {
     solution_nums,
     split_decimal_high: solution_nums[0],
-    split_decimal_steps: solution_nums.slice(0, -1),
+    split_decimal_steps: solution_nums.slice(1),
     split_decimal_result: solved
-      ? solution_nums.slice(0, -1)
+      ? solution_nums.slice(1)
       : Array(solution_nums.length - 1),
   };
 }

@@ -3,16 +3,10 @@
   import EdublockList from "$lib/components/EdublockList.svelte";
   import GradeForm from "$lib/components/forms/Grade.svelte";
   import { edit_mode } from "$lib/stores/Authentification.svelte.js";
-  import { keys, lang } from "$lib/stores/lang.svelte.js";
   import { window_width } from "$lib/stores/window.store.js";
   import type { Grade } from "@prisma/client";
 
   let { data } = $props();
-  let string_contents = $derived(
-    data.grades.map((grade) => `${$keys["Grade"][$lang]} ${grade.number}`)
-  );
-
-  let unique_keys = $derived(data.grades.map((grade) => grade.id));
 
   let display_grade_form = $state(false);
   let edit_grade: Grade | undefined = $state(undefined);
@@ -30,10 +24,8 @@
   }
 
   function editGrade(arg: string | number) {
-    edit_grade = data.grades.find((grade) => grade.number == Number(arg));
+    edit_grade = data.grades.find((grade) => grade.id == Number(arg));
   }
-
-  $inspect(edit_grade);
 
   let clickAction: typeof changeWindow = $state(changeWindow);
 
@@ -46,17 +38,13 @@
   });
 
   let calc_width = $state(0);
-  $effect(() => {
-    if (!($edit_mode=="edit" && edit_grade) && !($edit_mode == "create" && display_grade_form)) calc_width = 0;
-  });
 </script>
 
 <div class="full_block" style="width: {$window_width - calc_width}px">
   <EdublockList
     {changeWindowToForm}
     {clickAction}
-    {string_contents}
-    {unique_keys}
+    content={data.grades.map(grade=>{return {display_content: grade.number, unique_key: grade.id}})}
   ></EdublockList>
 </div>
 {#if $edit_mode == "edit" && edit_grade}

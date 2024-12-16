@@ -2,6 +2,7 @@
   import type { Prisma, string_content } from "@prisma/client";
   import SubmitButton from "./SubmitButton.svelte";
   import { fly } from "svelte/transition";
+  import { onDestroy } from "svelte";
 
   let { grade_id, notify, width = $bindable() }: { grade_id: number, notify?: ()=>void; width?: number } = $props();
   let de_text = $state("");
@@ -27,6 +28,8 @@
       notify()
     }
   }
+  onDestroy(()=>width=0)
+
 </script>
 
 <div transition:fly={{ x: "100%", duration: 200 }} bind:clientWidth={width}>

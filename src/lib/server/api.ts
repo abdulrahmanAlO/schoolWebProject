@@ -8,13 +8,13 @@ export interface lang_based_request {
   lang: lang;
 }
 
-export type load_lessons_from_subject =
-  | Prisma.SubjectGetPayload<{
-    include: {
-      Lessons: { include: { Header: { select: lang_optional_arg } } };
-    };
-  }>["Lessons"]
-  | null;
+export type load_lessons_from_subject = load_lesson_from_subject | null;
+
+export type load_lesson_from_subject = Prisma.SubjectGetPayload<{
+  include: {
+    Lessons: { include: { Header: { select: lang_optional_arg } } };
+  };
+}>["Lessons"]
 
 export type load_lessons_from_subject_req = lang_based_request;
 
@@ -29,6 +29,10 @@ export type load_subjects_from_grade = Prisma.GradeGetPayload<{
     };
   };
 }>["Subjects"];
+
+export type load_categories_from_subjects = Prisma.CategoryGetPayload<{ include: { name: true } }>[]
+export type load_categories_from_subject_req = { subject_id: number };
+
 
 export interface load_subjects_from_grade_req {
   id: number;

@@ -1,18 +1,28 @@
 <script lang="ts">
-  import { linear } from "svelte/easing";
-  import { fade, fly } from "svelte/transition";
+  import { fly } from "svelte/transition";
 
   let {
     click,
     display,
     svg_ref,
-  }: { click: Function; display: string; svg_ref?: string } = $props();
+    title,
+  }: {
+    click: Function;
+    display: string | number;
+    title?: string | number;
+    svg_ref?: string;
+  } = $props();
 </script>
 
 <div class="main" transition:fly={{ x: 100, duration: 250 }}>
   <button class="edublock" onclick={() => click()}
     ><div class="flex">
-      <p>{display}</p>
+      <div>
+        {#if title}
+          <p>{title}</p>
+        {/if}
+        <p>{display}</p>
+      </div>
       <p class="grow"></p>
       {#if svg_ref}
         <img src="/topic_svgs/{svg_ref}" alt="img" />

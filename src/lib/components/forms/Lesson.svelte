@@ -2,6 +2,7 @@
   import { type Prisma } from "@prisma/client";
   import SubmitButton from "./SubmitButton.svelte";
   import { fly } from "svelte/transition";
+  import { onDestroy } from "svelte";
   type LessonCreate = Prisma.LessonCreateInput;
   type Optional<T> = T | undefined;
   type stringcontent = Prisma.string_contentCreateInput;
@@ -42,6 +43,8 @@
     }
     console.log(res);
   }
+  onDestroy(()=>width=0)
+
 </script>
 
 <div transition:fly={{ x: "100%", duration: 200 }} bind:clientWidth={width}>

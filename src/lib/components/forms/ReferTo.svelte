@@ -7,6 +7,7 @@
   import { fly } from "svelte/transition";
   import SubmitButton from "./SubmitButton.svelte";
   import type { Prisma } from "@prisma/client";
+  import { onDestroy } from "svelte";
 
   let {
     refer_to_by_id,
@@ -47,6 +48,7 @@
   }
 
 
+  onDestroy(()=>width=0)
 
   let selected_lesson_idx: number = $state(0);
 </script>
