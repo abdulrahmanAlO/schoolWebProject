@@ -5,7 +5,7 @@ import type { Prisma } from "@prisma/client";
 
 export const GET: RequestHandler = async ({params}) => {
     let id: number = Number(params.id)
-    let subject = await db.subject.findUnique({where: {id}})
+    let subject = await db.subject.findUnique({where: {id}, include: {name: true}})
     return json(subject);
 };
 

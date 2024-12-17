@@ -9,12 +9,12 @@ import type { lang, load_lesson, load_lesson_req } from "$lib/server/api";
 import { mapAssignmentSolutions } from "$lib/assignment";
 interface requesttype {
   lang: lang;
-  lesson_header: string;
+  lesson_id: number;
   solved: undefined | boolean;
 }
 export const POST: RequestHandler = async ({ request, fetch }) => {
   let req: requesttype = await request.json();
-  let req_to_load: load_lesson_req = {lang: req.lang, text_content: req.lesson_header}
+  let req_to_load: load_lesson_req = {lang: req.lang, id: req.lesson_id}
 
   let lesson: load_lesson = await fetch("/api/lesson", {method: "PUT", body: JSON.stringify(req_to_load)}).then(r=>r.json())
   if (req.solved) {

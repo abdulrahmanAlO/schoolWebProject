@@ -1,7 +1,7 @@
 <script lang="ts">
   import { goto, invalidate } from "$app/navigation";
   import EdublockList from "$lib/components/EdublockList.svelte";
-  import LessonForm from "$lib/components/forms/Lesson.svelte";
+  import LessonForm from "$lib/components/forms/LessonFull.svelte";
   import StringContent from "$lib/components/forms/StringContentEdit.svelte";
   import { edit_mode } from "$lib/stores/Authentification.svelte";
   import { lang } from "$lib/stores/lang.svelte";
@@ -14,10 +14,13 @@
       else return "";
     })
   );
+  let unique_keys = $derived(data.lessons?.map((lesson)=> {
+    return lesson.id
+  }) ||[])
   
   function changeWindow(arg: string | number) {
     goto(
-      `/${data.lang}/grade/${data.grade_number}/subject/${data.subject_name}/lesson/${arg}`
+      `/${data.lang}/grade/${data.grade.id}/subject/${data.subject.id}/lesson/${arg}`
     );
   }
 
@@ -32,7 +35,7 @@
     display_lesson_form = !display_lesson_form;
   }
 
-  let clickAction: typeof changeWindow = $state(changeWindow);
+  let clickAction = changeWindow;
 
   function editGrade(arg: string | number) {
     if (!data.lessons) {
@@ -46,13 +49,7 @@
     })?.Header?.id;
   }
 
-  edit_mode.subscribe((val) => {
-    if (val == "edit") {
-      clickAction = editGrade;
-    } else {
-      clickAction = changeWindow;
-    }
-  });
+  
 
   let calc_width = $state(0);
   $effect(() => {
@@ -66,7 +63,7 @@
       {changeWindowToForm}
       {clickAction}
       {string_contents}
-      unique_keys={string_contents}
+      {unique_keys}
     ></EdublockList>
   {:else}
     Keine lessons :&#40;
@@ -74,7 +71,7 @@
 </div>
 
 {#if $edit_mode == "create" && display_lesson_form}
-  <LessonForm notify={reload} subject_id={data.subject_id} bind:width={calc_width}></LessonForm>
+  <LessonForm notify={reload} subject_id={data.subject.id} bind:width={calc_width}></LessonForm>
 {:else if $edit_mode == "edit" && edit_lesson_header_id}
   <StringContent notify={reload} string_content_id={edit_lesson_header_id} bind:width={calc_width}
   ></StringContent>

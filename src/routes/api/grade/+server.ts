@@ -30,11 +30,11 @@ export const PUT: RequestHandler = async ({ params, request }) => {
   let req: load_subjects_from_grade_req = await request.json();
   let text_content: Prisma.string_contentSelect = {id: true}
   text_content[req.lang] = true
-  let grade = await db.grade.findFirst({
-    where: {number:req.number},
+  let grade = await db.grade.findUnique({
+    where: {id:req.id},
     include: {Subjects: {include: {name: {select: text_content}}}},
   });
-  console.log(grade, req.number, await db.grade.findMany());
+  console.log(grade);
   
   return json(grade?.Subjects || []);
 };

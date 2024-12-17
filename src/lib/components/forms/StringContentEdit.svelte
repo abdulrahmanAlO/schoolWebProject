@@ -48,12 +48,12 @@
   <input
     type="text"
     bind:value={de_text}
-    placeholder="deutscher Name des Themas"
+    placeholder="deutscher text"
   />
   <input
     type="text"
     bind:value={en_text}
-    placeholder="english name of subject"
+    placeholder="english text"
   />
   <SubmitButton submit_func={submit}></SubmitButton>
 </div>

@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { SolutionTypeEnum, type Prisma } from "@prisma/client";
+  import { SolutionTypeEnum, type Prisma, type string_content } from "@prisma/client";
   import SubmitButton from "./SubmitButton.svelte";
   import { fly } from "svelte/transition";
-  import Assignment from "./Assignment.svelte";
+  import Assignment from "./AssignmentContained.svelte";
   import { keys, lang } from "$lib/stores/lang.svelte";
   type LessonCreate = Prisma.LessonCreateInput;
   type Optional<T> = T | undefined;
@@ -12,7 +12,7 @@
   interface lesson_recipe_type {
     description: Optional<stringcontent>;
     example: Optional<stringcontent>;
-    formula: Optional<string>;
+    formula: Optional<string_content>;
     header: stringcontent;
     image: Optional<ImageCreate>;
     refer_to: Optional<number>;
@@ -41,11 +41,6 @@
       (lesson_recipe[key] as Optional<stringcontent>) = { de: "", en: "" };
     } else {
       (lesson_recipe[key] as Optional<stringcontent>) = undefined
-    }
-  }
-  function unlockformula() {
-    if (lesson_recipe.formula != "") {
-      lesson_recipe.formula = "";
     }
   }
 
@@ -85,7 +80,7 @@
       req.Example = { create: lesson_recipe.example };
     }
     if (lesson_recipe.formula) {
-      req.formula = lesson_recipe.formula;
+      req.formula = { create: lesson_recipe.formula };
     }
     if (lesson_recipe.header) {
       req.Header = { create: lesson_recipe.header };
@@ -177,8 +172,8 @@
     />
   {/if}
 
-  <button onclick={unlockformula}> Formel hinzufügen </button>
-  {#if lesson_recipe.formula == ""}
+  <button onclick={() => unlockstring_content("formula")}> Formel hinzufügen </button>
+  {#if lesson_recipe.formula}
     <input
       type="text"
       bind:value={lesson_recipe.formula}

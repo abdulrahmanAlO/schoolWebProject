@@ -12,7 +12,7 @@
     data.grades.map((grade) => `${$keys["Grade"][$lang]} ${grade.number}`)
   );
 
-  let unique_keys = $derived(data.grades.map((grade) => grade.number));
+  let unique_keys = $derived(data.grades.map((grade) => grade.id));
 
   let display_grade_form = $state(false);
   let edit_grade: Grade | undefined = $state(undefined);
