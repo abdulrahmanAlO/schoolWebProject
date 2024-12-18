@@ -1,4 +1,4 @@
-import type { Prisma } from "@prisma/client";
+import type { Grade, Prisma } from "@prisma/client";
 
 export type lang_optional_arg = lang_optional_arg_wo_id & { id: true };
 export type lang_optional_arg_wo_id = { de?: true; en?: true };
@@ -87,3 +87,5 @@ export type string_content_create_req = {
   id: number;
 } & lang_defined;
 export type string_content_create_prep = Prisma.string_contentCreateInput;
+
+export type search_result =  { lesson?: Prisma.LessonGetPayload<{include: {Header: true}}>, subject?: Prisma.SubjectGetPayload<{include: {name: true}}>, grade?: Grade }
