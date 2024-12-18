@@ -3,6 +3,7 @@
   import { fly } from "svelte/transition";
   import SubmitButton from "./SubmitButton.svelte";
   import { goto, invalidateAll } from "$app/navigation";
+  import { onDestroy } from "svelte";
 
   let {
     string_content_id,
@@ -42,6 +43,8 @@
       });
     console.log("udpated", res);
   }
+  onDestroy(()=>width=0)
+
 </script>
 
 <div transition:fly={{ x: "100%", duration: 200 }} bind:clientWidth={width}>

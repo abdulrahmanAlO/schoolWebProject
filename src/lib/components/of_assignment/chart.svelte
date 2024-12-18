@@ -4,11 +4,20 @@
   import { keys, lang } from "$lib/stores/lang.svelte";
   import { afterNavigate, beforeNavigate } from "$app/navigation";
   let ctx: HTMLCanvasElement | null = $state(null);
-  let { result = $bindable() }: { result: number[] } = $props();
+  let {
+    result = $bindable(),
+    load_result = false,
+  }: { result: number[]; load_result?: boolean } = $props();
   let inputval = $state(1);
   let chart: Chart<"pie"> | null = null;
   let fill = 100;
-  afterNavigate(()=>{fill=100;render()})
+  afterNavigate(() => {
+    fill = 100;
+    render();
+  });
+
+  
+
   let unsubscribe = lang.subscribe((new_lang) => change_label_lang(new_lang));
   let error = $state({ overflow: false, negative_input: false });
   function render(ev?: MouseEvent) {
@@ -20,12 +29,21 @@
       chart.data.datasets[0].data = [fill, ...$state.snapshot(result)];
       chart.update();
     } else {
+      let data: number[] = []
+      if (load_result) {
+        data = result.map(res=> {
+          fill-= res
+          return res;
+        })
+      } else {
+        data[0] = fill;
+      }
       chart = new Chart(ctx, {
         type: "pie",
         data: {
           datasets: [
             {
-              data: [fill],
+              data,
               borderWidth: 1,
               label: $keys.Chart[$lang].label + "%",
               backgroundColor: [
@@ -91,6 +109,13 @@
   });
   onMount(() => {
     render();
+    if (load_result) {
+
+    result.forEach((res) => {
+      inputval = res;
+      add_to_valarr();
+    });
+  }
   });
 </script>
 

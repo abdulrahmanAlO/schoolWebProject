@@ -7,7 +7,7 @@
 </script>
 <div class="page" bind:clientHeight={$window_height}>
   <Header url={data.url.pathname} />
-  <div class="head" bind:clientWidth={$window_width}>
+  <div class="body" bind:clientWidth={$window_width}>
     {@render children()}
   </div>
 </div>
@@ -16,7 +16,7 @@
     height: 100%;
     overflow-x: hidden;
   }
-  div.head {
+  div.body {
     width: 100%;
     position: relative;
   }

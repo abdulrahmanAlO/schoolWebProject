@@ -7,6 +7,7 @@
     string_content_create_req,
   } from "$lib/server/api";
   import { invalidateAll } from "$app/navigation";
+  import { onDestroy } from "svelte";
 
   let {
     forSelect,
@@ -42,6 +43,8 @@
       });
     console.log("created", res);
   }
+  onDestroy(()=>width=0)
+
 </script>
 
 <div transition:fly={{ x: "100%", duration: 200 }} bind:clientWidth={width}>

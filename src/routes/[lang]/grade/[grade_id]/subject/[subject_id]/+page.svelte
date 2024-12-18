@@ -1,23 +1,19 @@
 <script lang="ts">
   import { goto, invalidate } from "$app/navigation";
-  import EdublockList from "$lib/components/EdublockList.svelte";
-  import LessonForm from "$lib/components/forms/LessonFull.svelte";
+  import EdublockList, {
+    type content_type,
+    type input_content_type,
+  } from "$lib/components/EdublockList.svelte";
+  import Category from "$lib/components/forms/Category.svelte";
+  import LessonForm from "$lib/components/forms/Lesson.svelte";
   import StringContent from "$lib/components/forms/StringContentEdit.svelte";
+  import type { load_lesson_from_subject } from "$lib/server/api.js";
   import { edit_mode } from "$lib/stores/Authentification.svelte";
   import { lang } from "$lib/stores/lang.svelte";
   import { window_width } from "$lib/stores/window.store.js";
 
   let { data } = $props();
-  let string_contents = $derived(
-    data.lessons?.map((lesson) => {
-      if (lesson.Header) return lesson.Header[$lang];
-      else return "";
-    })
-  );
-  let unique_keys = $derived(data.lessons?.map((lesson)=> {
-    return lesson.id
-  }) ||[])
-  
+
   function changeWindow(arg: string | number) {
     goto(
       `/${data.lang}/grade/${data.grade.id}/subject/${data.subject.id}/lesson/${arg}`
@@ -28,53 +24,85 @@
     invalidate("/api/subject");
   }
 
-  let edit_lesson_header_id: number | undefined = $state(undefined);
+  let edit_lesson_category: load_lesson_from_subject[number] | undefined =
+    $state(undefined);
   let display_lesson_form = $state(false);
 
   function changeWindowToForm() {
     display_lesson_form = !display_lesson_form;
   }
 
-  let clickAction = changeWindow;
+  let clickAction = $state(changeWindow);
 
-  function editGrade(arg: string | number) {
+  function editLessonCategory(arg: string | number) {
     if (!data.lessons) {
       throw "There should always exist a subject at this point";
     }
-    edit_lesson_header_id = data.lessons.find((lesson) => {
-      if (!lesson.Header) {
-        throw "There should always exist a subject at this point";
-      }
-      return lesson.Header[$lang] == arg; // the combo of lesson_id and name.de and name.en is unique on a database level
-    })?.Header?.id;
+
+    edit_lesson_category = data.lessons.find((lesson) => lesson.id == arg);
   }
 
-  
-
   let calc_width = $state(0);
-  $effect(() => {
-    if (!($edit_mode=="edit" && edit_lesson_header_id) && !($edit_mode == "create" && display_lesson_form)) calc_width = 0;
+
+  let edublockContent = $derived(mapLessons(data.lessons));
+  let eduBlockCategories = $derived(mapCategories(data.categories));
+  function mapCategories(categories: typeof data.categories) {
+    if (!categories) throw "Categories should be defined";
+    return categories.map((category) => {
+      if (!category.name) {
+        throw "Name should be defined here";
+      }
+      return {
+        display_content: category.name[$lang],
+        unique_key: category.id,
+      } satisfies content_type;
+    });
+  }
+  function mapLessons(lessons: typeof data.lessons) {
+    if (!lessons) throw "Subjects should be defined";
+    return lessons.map((lesson) => {
+      if (!lesson.Header) {
+        throw "Name should be defined here";
+      }
+
+      return {
+        display_content: lesson.Header[$lang],
+        unique_key: lesson.id,
+        category_unique_key: lesson.category_id || undefined,
+      } satisfies input_content_type;
+    });
+  }
+
+  edit_mode.subscribe((val) => {
+    if (val == "edit") {
+      clickAction = editLessonCategory;
+    } else {
+      clickAction = changeWindow;
+    }
   });
 </script>
 
 <div class="full_block" style="width: {$window_width - calc_width}px">
-  {#if string_contents}
-    <EdublockList
-      {changeWindowToForm}
-      {clickAction}
-      {string_contents}
-      {unique_keys}
-    ></EdublockList>
-  {:else}
-    Keine lessons :&#40;
-  {/if}
+  <EdublockList
+    {changeWindowToForm}
+    {clickAction}
+    content={edublockContent}
+    categorize={eduBlockCategories}
+  ></EdublockList>
 </div>
-
 {#if $edit_mode == "create" && display_lesson_form}
-  <LessonForm notify={reload} subject_id={data.subject.id} bind:width={calc_width}></LessonForm>
-{:else if $edit_mode == "edit" && edit_lesson_header_id}
-  <StringContent notify={reload} string_content_id={edit_lesson_header_id} bind:width={calc_width}
-  ></StringContent>
+  <LessonForm
+    notify={reload}
+    subject_id={data.subject.id}
+    bind:width={calc_width}
+  ></LessonForm>
+{:else if $edit_mode == "edit" && edit_lesson_category}
+  <Category
+    notify={reload}
+    lesson={edit_lesson_category}
+    subject_id={data.subject.id}
+    bind:width={calc_width}
+  ></Category>
 {/if}
 
 <style>
