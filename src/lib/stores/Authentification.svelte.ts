@@ -5,3 +5,4 @@ export const password = readable("meinPasswort");
 
 export const edit_mode: Writable<"create" | "edit" | undefined> =
   writable(undefined);
+export const Authenticated= writable(false);  

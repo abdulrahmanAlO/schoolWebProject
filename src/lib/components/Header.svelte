@@ -3,6 +3,7 @@
   import { page } from "$app/stores";
   import {
     accessGranted,
+    Authenticated,
     edit_mode,
     password,
   } from "$lib/stores/Authentification.svelte";
@@ -94,8 +95,12 @@
     {/if}
   </div>
   <div>
+    {#if $Authenticated}
     {$edit_mode}
     <button onclick={switchAuthMode}>Switch auth mode</button>
+    {:else}
+    <a href="/auth">Login</a>
+    {/if}
   </div>
   {#if lesson_topic}
     {#if !$accessGranted}
