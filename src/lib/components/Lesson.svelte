@@ -197,8 +197,8 @@
     {/if}
   {/if}
   {#if $edit_mode == "edit"}
-    {#if editForSelectId}
-      <StringContent string_content_id={editForSelectId} {notify}
+    {#if editForSelectId && forSelect}
+      <StringContent string_content_id={editForSelectId} delete_self={forSelect != "forHeader"} {notify}
       ></StringContent>
     {:else if edit_assignment && typeof editAssignmentIdx == "number"}
       {#key edit_assignment.id}

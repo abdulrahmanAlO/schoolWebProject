@@ -15,3 +15,9 @@ export const PATCH: RequestHandler = async ({request, params}) => {
     let res = await db.string_content.update({where: {id: text_content_id}, data: {de: req.de, en: req.en}})
     return json(res);
 };
+
+export const DELETE: RequestHandler = async ({params}) => {
+    let id: number = Number(params.id)
+    await db.string_content.delete({where: {id}})
+    return new Response();
+};
