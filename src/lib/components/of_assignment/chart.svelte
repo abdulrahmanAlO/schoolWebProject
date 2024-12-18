@@ -8,15 +8,16 @@
     result = $bindable(),
     load_result = false,
   }: { result: number[]; load_result?: boolean } = $props();
-  let inputval = $state(1);
+  let inputval = $state(0);
   let chart: Chart<"pie"> | null = null;
   let fill = 100;
   afterNavigate(() => {
     fill = 100;
     render();
   });
-
-  
+  onMount(() => {
+    render();
+  });
 
   let unsubscribe = lang.subscribe((new_lang) => change_label_lang(new_lang));
   let error = $state({ overflow: false, negative_input: false });
@@ -26,18 +27,22 @@
     }
 
     if (chart) {
-      chart.data.datasets[0].data = [fill, ...$state.snapshot(result)];
+      chart.data.datasets[0].data = [fill, ...result];
       chart.update();
     } else {
-      let data: number[] = []
+      let data: number[] = [];
       if (load_result) {
-        data = result.map(res=> {
-          fill-= res
+        data = result.map((res) => {
+          fill -= res;
           return res;
-        })
+        });
+        data = [0, ...data];
       } else {
         data[0] = fill;
       }
+
+      console.log(data);
+
       chart = new Chart(ctx, {
         type: "pie",
         data: {
@@ -63,6 +68,8 @@
     if (!chart) {
       throw "Chart expected to exist";
     }
+    console.log(chart.data.datasets[0].data, fill, result[index]);
+
     chart.data.datasets[0].data.splice(index + 1, 1);
     fill += result[index];
     chart.data.datasets[0].data[0] = fill;
@@ -78,8 +85,7 @@
   }
   function check_val_validity() {
     if (
-      inputval > 100 ||
-      (result.length > 0 && result.reduce((p, c) => p + c) + inputval > 100)
+      inputval > 100
     ) {
       error.overflow = true;
       error.negative_input = false;
@@ -106,16 +112,6 @@
       chart.destroy();
     }
     unsubscribe();
-  });
-  onMount(() => {
-    render();
-    if (load_result) {
-
-    result.forEach((res) => {
-      inputval = res;
-      add_to_valarr();
-    });
-  }
   });
 </script>
 

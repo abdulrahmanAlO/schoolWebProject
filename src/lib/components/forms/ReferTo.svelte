@@ -3,54 +3,74 @@
     load_lessons_from_subject,
     load_lessons_from_subject_req,
   } from "$lib/server/api";
-  import { lang } from "$lib/stores/lang.svelte";
+  import { keys, lang } from "$lib/stores/lang.svelte";
   import { fly } from "svelte/transition";
-  import SubmitButton from "./SubmitButton.svelte";
+  import SubmitButton from "./Buttons/Submit.svelte";
   import type { Prisma } from "@prisma/client";
   import { onDestroy } from "svelte";
 
   let {
     refer_to_by_id,
     parent_subject_id,
+    refer_to_id,
     width = $bindable(0),
-    notify
+    notify,
   }: {
     refer_to_by_id: number;
     parent_subject_id: number;
+    refer_to_id?: number;
     width?: number;
-    notify?: ()=> void
+    notify?: () => void;
   } = $props();
-  let req: load_lessons_from_subject_req = {
+  let req: load_lessons_from_subject_req = $derived({
     lang: $lang,
     id: parent_subject_id,
-  };
+  });
 
-  let lessons = fetch("/api/subject", {
-    method: "PUT",
-    body: JSON.stringify(req),
-  })
-    .then((r) => r.json() as Promise<load_lessons_from_subject | undefined>)
-    .then((r) => {
-      if (!r) {
-        return [];
-      }
-      return r.filter(lesson=> lesson.id != refer_to_by_id);
-    });
+  let lessons = $derived(loadLessons(req));
+
+  async function loadLessons(req:load_lessons_from_subject_req) {
+    return fetch("/api/subject", {
+      method: "PUT",
+      body: JSON.stringify(req),
+    })
+      .then((r) => r.json() as Promise<load_lessons_from_subject | undefined>)
+      .then((r) => {
+        if (!r) {
+          return [];
+        }
+        if (refer_to_id) {
+          selected_lesson_idx =
+            r.findIndex((lesson) => lesson.id == refer_to_id) || null;
+        }
+        return r.filter((lesson) => lesson.id != refer_to_by_id);
+      });
+  }
 
   async function submit() {
-    let req: Prisma.LessonUpdateInput = {ReferTo: {connect: {id: (await lessons)[selected_lesson_idx].id}}}
-    let res = await fetch(`/api/lesson/${refer_to_by_id}`, {method: "PATCH", body: JSON.stringify(req)})
-    console.log("connected", res);
-    
+    let req: Prisma.LessonUpdateInput;
+    if (selected_lesson_idx) {
+      req = {
+        ReferTo: { connect: { id: (await lessons)[selected_lesson_idx].id } },
+      };
+    } else {
+      req = {
+        ReferTo: { disconnect: true },
+      };
+    }
+    await fetch(`/api/lesson/${refer_to_by_id}`, {
+      method: "PATCH",
+      body: JSON.stringify(req),
+    });
+
     if (notify) {
-        notify()
+      notify();
     }
   }
 
+  onDestroy(() => (width = 0));
 
-  onDestroy(()=>width=0)
-
-  let selected_lesson_idx: number = $state(0);
+  let selected_lesson_idx: number | null = $state(null);
 </script>
 
 <div transition:fly={{ x: "100%", duration: 200 }} bind:clientWidth={width}>
@@ -58,9 +78,10 @@
     loading lessons
   {:then lesson_arr}
     <select bind:value={selected_lesson_idx} placeholder="keine ausgewählt">
-      {#each lesson_arr as lesson}
+      <option value={null}>{$keys["Category"][$lang]["none"]}</option>
+      {#each lesson_arr as lesson, i}
         {#if lesson.Header}
-          <option value={lesson.id}>
+          <option value={i}>
             {lesson.Header[$lang]}
           </option>
         {/if}

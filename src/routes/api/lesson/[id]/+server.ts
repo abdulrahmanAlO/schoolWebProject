@@ -14,6 +14,9 @@ export const GET: RequestHandler = async ({ params }) => {
 export const PATCH: RequestHandler = async ({ params, request }) => {
   let id: number = Number(params.id);
   let update_args: Prisma.LessonUpdateInput = await request.json();
+  if (update_args.Category?.disconnect) {
+    await db.category.findFirst({where:{Lessons: {some: {id}}}, include: {Lessons: true}})
+  }
   let updated = await db.lesson
     .update({ where: { id }, data: update_args })
     .catch((e) => console.log(e));

@@ -4,7 +4,7 @@
     type content_type,
     type input_content_type,
   } from "$lib/components/EdublockList.svelte";
-  import Category from "$lib/components/forms/Category.svelte";
+  import Category from "$lib/components/forms/LessonCategory.svelte";
   import LessonForm from "$lib/components/forms/Lesson.svelte";
   import StringContent from "$lib/components/forms/StringContentEdit.svelte";
   import type { load_lesson_from_subject } from "$lib/server/api.js";
@@ -14,38 +14,41 @@
 
   let { data } = $props();
 
+  
+  let edit_lesson_id: number | undefined = $state(undefined);
+  let edit_lesson_category: load_lesson_from_subject[number] | undefined =
+    $derived(data.lessons?.find((lesson) => lesson.id == edit_lesson_id));
+  let display_lesson_form = $state(false);
+
+  let clickAction = $state(changeWindow);
+  let calc_width = $state(0);
+
+  let edublockContent = $derived(mapLessons(data.lessons));
+  let eduBlockCategories = $derived(mapCategories(data.categories));
+  function editLessonCategory(arg: string | number) {
+    if (!data.lessons) {
+      throw "There should always exist a subject at this point";
+    }
+
+    edit_lesson_id = arg as number;
+  }
+  function changeWindowToForm() {
+    display_lesson_form = !display_lesson_form;
+  }
+
   function changeWindow(arg: string | number) {
     goto(
       `/${data.lang}/grade/${data.grade.id}/subject/${data.subject.id}/lesson/${arg}`
     );
   }
 
-  function reload() {
+  function reload(category?: boolean) {
+    if (category) {
+      edit_lesson_id = undefined;
+    }
     invalidate("/api/subject");
   }
 
-  let edit_lesson_category: load_lesson_from_subject[number] | undefined =
-    $state(undefined);
-  let display_lesson_form = $state(false);
-
-  function changeWindowToForm() {
-    display_lesson_form = !display_lesson_form;
-  }
-
-  let clickAction = $state(changeWindow);
-
-  function editLessonCategory(arg: string | number) {
-    if (!data.lessons) {
-      throw "There should always exist a subject at this point";
-    }
-
-    edit_lesson_category = data.lessons.find((lesson) => lesson.id == arg);
-  }
-
-  let calc_width = $state(0);
-
-  let edublockContent = $derived(mapLessons(data.lessons));
-  let eduBlockCategories = $derived(mapCategories(data.categories));
   function mapCategories(categories: typeof data.categories) {
     if (!categories) throw "Categories should be defined";
     return categories.map((category) => {
@@ -79,6 +82,8 @@
     } else {
       clickAction = changeWindow;
     }
+    display_lesson_form = false;
+    edit_lesson_id = undefined;
   });
 </script>
 
@@ -99,6 +104,7 @@
 {:else if $edit_mode == "edit" && edit_lesson_category}
   <Category
     notify={reload}
+    notifyDelete={() => reload(true)}
     lesson={edit_lesson_category}
     subject_id={data.subject.id}
     bind:width={calc_width}

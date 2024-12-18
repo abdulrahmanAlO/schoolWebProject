@@ -1,16 +1,21 @@
 <script lang="ts">
   import type { Prisma, string_content } from "@prisma/client";
   import { fly } from "svelte/transition";
-  import SubmitButton from "./SubmitButton.svelte";
+  import SubmitButton from "./Buttons/Submit.svelte";
   import { goto, invalidateAll } from "$app/navigation";
   import { onDestroy } from "svelte";
+  import Delete from "./Buttons/Delete.svelte";
 
   let {
     string_content_id,
     notify,
+    parent_id,
+    parent_string,
     width = $bindable(),
   }: {
     string_content_id: number;
+    parent_id?:number;
+    parent_string?: "subject" | "lesson"
     notify?: (new_text_de?: string, new_string_en?: string) => void;
     width?: number;
   } = $props();
@@ -41,7 +46,15 @@
           notify(de_text, en_text);
         }
       });
-    console.log("udpated", res);
+  }
+
+  async function deleteParent() {
+    if (parent_id && parent && confirm("sicher")) {
+      await fetch(`/api/${parent_string}/${parent_id}`, {method: "DELETE"})
+      if (notify) {
+        notify();
+      }
+    }
   }
   onDestroy(()=>width=0)
 
@@ -59,6 +72,9 @@
     placeholder="english text"
   />
   <SubmitButton submit_func={submit}></SubmitButton>
+  {#if parent_id}
+    <Delete submit_func={deleteParent}></Delete>
+  {/if}
 </div>
 
 <style>

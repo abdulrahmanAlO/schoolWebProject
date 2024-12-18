@@ -1,7 +1,7 @@
 <script lang="ts">
   import { fly } from "svelte/transition";
   import AssignmentContained from "./AssignmentContained.svelte";
-  import SubmitButton from "./SubmitButton.svelte";
+  import SubmitButton from "./Buttons/Submit.svelte";
   import {
     SolutionTypeEnum,
     type Prisma,

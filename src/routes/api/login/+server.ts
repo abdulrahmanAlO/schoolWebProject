@@ -13,10 +13,11 @@ export const POST: RequestHandler = async ({request}) => {
   
     // Validate teacher credentials
     if (username === 'teacher1' && password === 'teacherpassword') {
-      return json ({ message: 'Teacher login successful' },{status:200});
+      return json ({ message: 'teacher' },{status:200});
+    } else if (username === "parent1" && password === "parentpassword") {
+      return json({ message: 'parent' },{status:200});
     } else {
-      return json({ message: 'Invalid teacher credentials' },{status:401});
-    
+      return new Response(null, {status: 401})
     }
   
 };

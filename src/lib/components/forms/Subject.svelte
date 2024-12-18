@@ -1,10 +1,20 @@
 <script lang="ts">
   import type { Prisma, string_content } from "@prisma/client";
-  import SubmitButton from "./SubmitButton.svelte";
+  import SubmitButton from "./Buttons/Submit.svelte";
   import { fly } from "svelte/transition";
   import { onDestroy } from "svelte";
 
-  let { grade_id, notify, width = $bindable() }: { grade_id: number, notify?: ()=>void; width?: number } = $props();
+  let {
+    grade_id,
+    notify,
+    subject_id,
+    width = $bindable(),
+  }: {
+    grade_id: number;
+    subject_id?: number;
+    notify?: () => void;
+    width?: number;
+  } = $props();
   let de_text = $state("");
   let en_text = $state("");
 
@@ -25,11 +35,10 @@
     console.log("created", res);
 
     if (notify) {
-      notify()
+      notify();
     }
   }
-  onDestroy(()=>width=0)
-
+  onDestroy(() => (width = 0));
 </script>
 
 <div transition:fly={{ x: "100%", duration: 200 }} bind:clientWidth={width}>
