@@ -1,6 +1,7 @@
 <script lang="ts">
   import { goto } from "$app/navigation";
     import { Authenticated } from "$lib/stores/Authentification.svelte";
+  import { lang } from "$lib/stores/lang.svelte";
 
   let username = "";
   let password = "";
@@ -16,7 +17,7 @@
         });
 
         if (response.ok) {
-          goto("/");
+          goto(`/${$lang}`);
           $Authenticated = true; // Redirect to teacher dashboard
         } else {
           error = "Invalid credentials. Please try again.";
