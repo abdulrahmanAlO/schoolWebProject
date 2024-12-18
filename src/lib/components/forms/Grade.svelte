@@ -1,8 +1,10 @@
 <script lang="ts">
   import type { Prisma } from "@prisma/client";
-  import SubmitButton from "./SubmitButton.svelte";
+  import Submit from "./Buttons/Submit.svelte";
   import { fly } from "svelte/transition";
   import { onDestroy } from "svelte";
+  import { keys, lang } from "$lib/stores/lang.svelte";
+  import Delete from "./Buttons/Delete.svelte";
 
   let {
     number = 0,
@@ -33,24 +35,33 @@
     if (notify) {
       notify();
     }
-    console.log(res);
   }
-  onDestroy(()=>width=0)
 
+  async function deleteGrade() {
+    if (id && confirm("sicher")) {
+      await fetch(`/api/grade/${id}`, {method: "DELETE"})
+      if (notify) {
+        notify();
+      }
+    }
+  }
+  onDestroy(() => (width = 0));
 </script>
 
 <div transition:fly={{ x: "100%", duration: 200 }} bind:clientWidth={width}>
   {#if id}
-    Anpassen
+    {$keys["Action"][$lang]["edit"]}
   {:else}
-    Anlegen
+    {$keys["Action"][$lang]["create"]}
   {/if}
   <input
     type="number"
     bind:value={number}
     placeholder="Klassennummer bzw. grade number"
   />
-  <SubmitButton submit_func={submit}></SubmitButton>
+  <Submit submit_func={submit}></Submit>
+  <Delete submit_func={deleteGrade}></Delete>
+
 </div>
 
 <style>

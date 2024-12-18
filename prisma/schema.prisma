@@ -70,7 +70,7 @@ enum SolutionTypeEnum {
 
 model Assignment {
   id        Int              @id @default(autoincrement())
-  Lesson    Lesson           @relation(fields: [lesson_id], references: [id])
+  Lesson    Lesson           @relation(fields: [lesson_id], references: [id], onDelete: Cascade)
   lesson_id Int
   text      string_content?
   solution  String

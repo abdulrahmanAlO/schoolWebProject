@@ -9,7 +9,7 @@
     load_lesson,
   } from "$lib/server/api";
   import {
-    accessGranted,
+    parent_authenticated,
     edit_mode,
   } from "$lib/stores/Authentification.svelte";
   import { keys, lang } from "$lib/stores/lang.svelte";
@@ -30,17 +30,17 @@
     solutions: number[][];
   } = $props();
 
-  let type: SolutionTypeEnum[] = $derived(
+  let assignmentTypes: SolutionTypeEnum[] = $derived(
     Array.from(lesson.Assignments, (k, v) => k.op)
   );
   let response: number[] | undefined = $state(undefined);
   let response_complex: number[][] | undefined = $state(undefined);
-  $inspect(response);
+  let check_response: boolean[] = $state(new Array());
+
   $effect(() => {
     response = [];
     response_complex = Array.from(lesson.Assignments, (sol, i) => []);
   });
-  let check_response: boolean[] = $state(new Array());
   afterNavigate(() => (check_response = []));
   function ueberpruefung(idx: number) {
     check_response[idx] = compareResult(idx);
@@ -58,7 +58,7 @@
   function compareResult(idx: number) {
     let correct = true;
     let wrong = false;
-    switch (type[idx]) {
+    switch (assignmentTypes[idx]) {
       case "str_comp":
         // catching wrong formats
         if (!response) {
@@ -134,6 +134,8 @@
       throw solution_format_error("split_decimal", 127);
     return solutions[idx].slice(1) as number[];
   }
+
+  /**Edit and create utility*/
   let forSelect: forSelectType | undefined = $state(undefined);
   let editForSelectId: number | undefined = $state(undefined);
   let editAssignmentIdx: number | undefined = $state(undefined);
@@ -151,55 +153,71 @@
   ) {
     if (!id)
       throw "We allow undefined as type but this function cannot be called without Id";
+    resetCRUDs();
     forSelect = forSelectChoice;
     editForSelectId = id;
   }
 
   function setCreateStringContent(forSelectChoice: forSelectType) {
+    resetCRUDs();
     forSelect = forSelectChoice;
   }
 
   function setEditAssignment(idx: number) {
+    resetCRUDs();
     editAssignmentIdx = idx;
   }
 
-  function setCreateAssignment() {
-    create_assignment = true;
+  function notify() {
+    resetCRUDs();
+    invalidate("/api/lesson");
   }
 
-  function notify() {
+  function setReferTo() {
+    resetCRUDs();
+    refer_to_by = lesson.id
+  }
+
+  function resetCRUDs() {
     forSelect = undefined;
     editAssignmentIdx = undefined;
     editForSelectId = undefined;
     refer_to_by = undefined;
     create_assignment = false;
-    invalidate("/api/lesson");
   }
 </script>
 
 <div class="top">
-  {#if $edit_mode == "edit" && editForSelectId}
-    <StringContent string_content_id={editForSelectId} {notify}></StringContent>
-  {:else if $edit_mode == "create" && forSelect}
-    <StringContentCreate {forSelect} parent_id={lesson.id} {notify}
-    ></StringContentCreate>
-  {:else if $edit_mode == "edit" && edit_assignment && typeof editAssignmentIdx == "number"}
-    {#key edit_assignment.id}
-      <AssignmentSingle
-        lesson_id={lesson.id}
-        edit_with_op={edit_assignment.op}
-        self_id={edit_assignment.id}
-        text_id={edit_assignment.text?.id}
-        input_str={edit_assignment.solution}
-        {notify}
-      ></AssignmentSingle>
-    {/key}
-  {:else if $edit_mode == "create" && create_assignment}
-    <AssignmentSingle lesson_id={lesson.id} {notify}></AssignmentSingle>
-  {:else if ($edit_mode == "edit" || $edit_mode == "create") && refer_to_by}
+  {#if $edit_mode == "create"}
+    {#if forSelect}
+      <StringContentCreate {forSelect} parent_id={lesson.id} {notify}
+      ></StringContentCreate>
+    {:else if create_assignment}
+      <AssignmentSingle lesson_id={lesson.id} {notify}></AssignmentSingle>
+    {/if}
+  {/if}
+  {#if $edit_mode == "edit"}
+    {#if editForSelectId}
+      <StringContent string_content_id={editForSelectId} {notify}
+      ></StringContent>
+    {:else if edit_assignment && typeof editAssignmentIdx == "number"}
+      {#key edit_assignment.id}
+        <AssignmentSingle
+          lesson_id={lesson.id}
+          edit_with_op={edit_assignment.op}
+          self_id={edit_assignment.id}
+          text_id={edit_assignment.text?.id}
+          input_str={edit_assignment.solution}
+          {notify}
+        ></AssignmentSingle>
+      {/key}
+    {/if}
+  {/if}
+  {#if $edit_mode && refer_to_by}
     <ReferTo
       refer_to_by_id={refer_to_by}
       parent_subject_id={lesson.subject_id}
+      refer_to_id={lesson.ReferTo?.id}
       {notify}
     ></ReferTo>
   {/if}
@@ -308,18 +326,18 @@
           {/if}
         </p>
         <div id={String(idx)} class="contain_sol animate_solution">
-          {#if response && type[idx] == "str_comp"}
+          {#if response && assignmentTypes[idx] == "str_comp"}
             <input bind:value={response[idx]} type="number" />
           {:else if response_complex && response_complex[idx]}
-            {#if type[idx] == "split_decimal"}
+            {#if assignmentTypes[idx] == "split_decimal"}
               <SplitDecimal
                 high={getSplitDecimalHigh(idx)}
                 steps={getSplitDecimalsSteps(idx)}
                 bind:result={response_complex[idx]}
               ></SplitDecimal>
-            {:else if type[idx] == "part"}
+            {:else if assignmentTypes[idx] == "part"}
               <Part bind:result={response_complex[idx]}></Part>
-            {:else if type[idx] == "chart"}
+            {:else if assignmentTypes[idx] == "chart"}
               <Chart bind:result={response_complex[idx]}></Chart>
             {/if}
           {/if}
@@ -344,7 +362,7 @@
         Assignment hinzufügen
       </button>
     {/if}
-    {#if $accessGranted}
+    {#if $parent_authenticated}
       <h3>
         {$keys.Solution[$lang].head}
       </h3>
@@ -357,7 +375,7 @@
     {#if lesson.ReferTo?.Header}
       <h3>{$keys.Verweis[$lang]}</h3>
       {#if $edit_mode}
-        <button onclick={() => (refer_to_by = lesson.id)}>ändern</button>
+        <button onclick={setReferTo}>ändern</button>
       {/if}
       <a
         href="/{$lang}/grade/{lesson.ReferTo.Subject.grade_id}/subject/{lesson
@@ -365,9 +383,9 @@
       >
         {lesson.ReferTo.Header[$lang]}
       </a>
-    {:else if $edit_mode}
+    {:else if $edit_mode == "create"}
       <h3>{$keys.Verweis[$lang]}</h3>
-      <button onclick={() => (refer_to_by = lesson.id)}>anlegen</button>
+      <button onclick={setReferTo}>anlegen</button>
     {/if}
   </div>
 </div>

@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { Prisma, string_content } from "@prisma/client";
   import { fly } from "svelte/transition";
-  import SubmitButton from "./SubmitButton.svelte";
+  import SubmitButton from "./Buttons/Submit.svelte";
   import type {
     forSelect as forSelectType,
     string_content_create_req,
@@ -41,13 +41,12 @@
         invalidateAll();
         notify();
       });
-    console.log("created", res);
   }
   onDestroy(()=>width=0)
 
 </script>
 
-<div transition:fly={{ x: "100%", duration: 200 }} bind:clientWidth={width}>
+<div class="main" transition:fly={{ x: "100%", duration: 200 }} bind:clientWidth={width}>
   <div>
     {forSelect}
   </div>
@@ -65,7 +64,7 @@
 </div>
 
 <style>
-  div {
+  div.main {
     display: flex;
     flex-direction: column;
     gap: 1em;

@@ -35,6 +35,8 @@
     } else {
       clickAction = changeWindow;
     }
+    display_grade_form = false;
+    edit_grade = undefined;
   });
 
   let calc_width = $state(0);

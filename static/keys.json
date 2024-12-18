@@ -11,26 +11,34 @@
     "de": {
       "title": "Aufgaben",
       "solve": "überprüfen",
-      "download": "Lade Aufgaben herunter"
+      "download": "Lade Aufgaben herunter",
+      "text": "Aufgabentext"
     },
     "en": {
       "title": "Assignments",
       "solve": "solve",
-      "download": "Download assignment"
+      "download": "Download assignment",
+      "text": "Assignment text"
     }
   },
   "SolutionType": {
     "de": {
+      "chart": { "create": "Chart Daten eingeben", "op": "Diagram" },
+      "str_comp": { "create": "Vergleichswert eingeben", "op": "Calculate" },
+      "part": { "create": "Bruchwerte eingeben", "op": "Fraction" },
+      "split_decimal": {
+        "create": "Dezimalwerte eingeben",
+        "op": "Decimalpart"
+      }
+    },
+    "en": {
       "chart": { "create": "Enter chart data", "op": "Diagramm" },
       "str_comp": { "create": "Enter compare value", "op": "Rechnen" },
       "part": { "create": "Enter fraction values", "op": "Bruchrechnung" },
-      "split_decimal": { "create": "Enter decimal parts", "op":"Dezimalaufteilung" }
-    },
-    "en": {
-      "chart": {"create": "Chart Daten eingeben", "op":"Diagram"},
-      "str_comp": {"create": "Vergleichswert eingeben", "op":"Calculate"},
-      "part": {"create": "Bruchwerte eingeben", "op":"Fraction"},
-      "split_decimal": {"create": "Dezimalwerte eingeben", "op":"Decimalpart"}
+      "split_decimal": {
+        "create": "Enter decimal parts",
+        "op": "Dezimalaufteilung"
+      }
     }
   },
   "Verweis": {
@@ -40,10 +48,6 @@
   "Formula": {
     "de": "Formel",
     "en": "Formula"
-  },
-  "Password": {
-    "de": ["Bitte Passwort eingeben", "Zugang prüfen"],
-    "en": ["Enter password", "verify"]
   },
   "Solution": {
     "de": {
@@ -88,5 +92,61 @@
   "Grade": {
     "de": "Stufe",
     "en": "Grade"
+  },
+  "Login": {
+    "de": {
+      "enter_password": "Passwort eingeben",
+      "login": "Einloggen",
+      "logged_in_as_teacher": "Als Lehrer eingeloggt",
+      "logged_in_as_parent": "Als Eltern eingeloggt",
+      "teacher": "Lehrer",
+      "parent": "Eltern"
+    },
+    "en": {
+      "enter_password": "Enter password",
+      "login": "Login",
+      "logged_in_as_teacher": "Logged in as teacher",
+      "logged_in_as_parent": "Logged in as parent",
+      "teacher": "Lehrer",
+      "parent": "Parent"
+    }
+  },
+  "Action": {
+    "de": {
+      "delete": "Löschen",
+      "confirm": "Bestätigen",
+      "info": "Aktion",
+      "edit": "Ändern",
+      "navigate": "Navigieren",
+      "create": "Anlegen"
+    },
+    "en": {
+      "delete": "Delete",
+      "confirm": "Confirm",
+      "info": "Action",
+      "edit": "Edit",
+      "create": "Create",
+      "navigate": "Navigate"
+    }
+  },
+  "Category": {
+    "de": {
+      "cat_for": "Categorie auswählen",
+      "for": "für",
+      "loading": "Kategorien laden...",
+      "delete": "Kategorie * komplett löschen",
+      "none": "Keine",
+      "new": "Neue Kategorie",
+      "choose": "Wähle Kategorie"
+    },
+    "en": {
+      "cat_for": "Choose category",
+      "for": "for",
+      "loading": "loading categories...",
+      "delete": "Delete category * completely",
+      "none": "none",
+      "new": "New Category",
+      "choose": "Choose Category"
+    }
   }
 }

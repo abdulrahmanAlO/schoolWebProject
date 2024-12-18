@@ -55,7 +55,6 @@
         });
       }
     });
-    console.log(final_content);
 
     return final_content.sort((a, b) =>
       a.display_content < b.display_content

@@ -52,7 +52,6 @@
   }
 
   $effect(() => {
-    console.log(solution_str, solution_nums, solution_num);
 
     switch (op) {
       case "chart":
@@ -82,7 +81,7 @@
 </script>
 
 <div class="assignmentText">
-  <h4>Aufgabentext</h4>
+  <h4>{$keys["Assignments"][$lang]["text"]}</h4>
   <input bind:value={de_text} placeholder="deutsch" />
   <input bind:value={en_text} placeholder="englisch" />
 </div>

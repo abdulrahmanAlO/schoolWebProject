@@ -2,20 +2,22 @@
   import { goto } from "$app/navigation";
   import { page } from "$app/stores";
   import {
-    accessGranted,
-    Authenticated,
+    parent_authenticated,
+    teacher_authenticated,
     edit_mode,
     password,
   } from "$lib/stores/Authentification.svelte";
   import { keys, lang } from "$lib/stores/lang.svelte";
   import type { Grade, Prisma } from "@prisma/client";
+  import { FontAwesomeIcon } from "@fortawesome/svelte-fontawesome";
+  import {
+    faArrowRightFromBracket,
+    faUser,
+    faUserLock,
+  } from "@fortawesome/free-solid-svg-icons";
   let { url }: { url: string } = $props();
 
   let url_decomposed = $derived(url.split("/"));
-  let lesson_topic = $derived(
-    url_decomposed.length == 7 ? url_decomposed[7] : undefined
-  );
-  let inputpassword = $state("");
 
   let visiting_grade: Grade | undefined = $derived($page.data.grade);
   let visiting_subject:
@@ -24,16 +26,9 @@
   let visiting_lesson: Prisma.LessonGetPayload<{ include: { Header: true } }> =
     $derived($page.data.lesson);
 
-  function checkPassword() {
-    if (inputpassword === $password) {
-      $accessGranted = true; // Zugriff gewähren, wenn das Passwort korrekt ist
-    } else {
-      alert("Falsches Passwort!"); // Warnung bei falschem Passwort
-      $accessGranted = false;
-    }
-  }
   function logout() {
-    $accessGranted = false;
+    $parent_authenticated = false;
+    $teacher_authenticated = false;
   }
   function change_language(new_lang: "de" | "en") {
     let new_ref = "/" + new_lang;
@@ -48,20 +43,6 @@
       new_ref += keep_path;
     }
     goto(new_ref);
-  }
-
-  function switchAuthMode() {
-    switch ($edit_mode) {
-      case "create":
-        $edit_mode = "edit";
-        break;
-      case "edit":
-        $edit_mode = undefined;
-        break;
-      default:
-        $edit_mode = "create";
-        break;
-    }
   }
 </script>
 
@@ -84,61 +65,82 @@
           {visiting_subject.name[$lang]}</a
         >/
         {#if visiting_lesson && visiting_lesson.Header}
-          <a
-            href="/{$lang}/grade/{visiting_grade.id}/subject/{visiting_subject.id}"
-          >
+          <span>
             {$lang == "de" ? "Unterricht" : "Lesson"}
             {visiting_lesson.Header[$lang]}
-          </a>
+          </span>
         {/if}
       {/if}
     {/if}
   </div>
-  <div>
-    {#if $Authenticated}
-    {$edit_mode}
-    <button onclick={switchAuthMode}>Switch auth mode</button>
-    {:else}
-    <a href="/auth">Login</a>
-    {/if}
-  </div>
-  {#if lesson_topic}
-    {#if !$accessGranted}
+  {#if visiting_lesson}
+    {#if ($parent_authenticated || $teacher_authenticated) && visiting_lesson.Header}
       <div class="access assignmentdownload">
         <a
           class="download"
-          href="/generated/{$lang}/{lesson_topic}/format.pdf"
-          download="{lesson_topic?.replaceAll(' ', '_')}.pdf"
-          >{$keys.Assignments[$lang].download}</a
-        >
-      </div>
-    {:else}
-      <div class="access assignmentdownload">
-        <a
-          class="download"
-          href="/generated/{$lang}/{lesson_topic}/solved/format.pdf"
-          download="{lesson_topic?.replaceAll(' ', '_')}.pdf"
+          href="/generated/{$lang}/{visiting_lesson.id}/solved/format.pdf"
+          download="{visiting_lesson.Header[$lang]}.pdf"
           >{$keys.Solution[$lang].download}</a
         >
-        <button type="button" class="logout" onclick={logout}
-          ><img src="/right-from-bracket-solid.svg" alt="logout" /></button
+      </div>
+    {:else if visiting_lesson.Header}
+      <div class="access assignmentdownload">
+        <a
+          class="download"
+          href="/generated/{$lang}/{visiting_lesson.id}/format.pdf"
+          download="{visiting_lesson.Header[$lang]}.pdf"
+          >{$keys.Assignments[$lang].download}</a
         >
       </div>
     {/if}
   {/if}
-  <!-- Eingabefeld und Schaltfläche zur Passwortprüfung -->
-  {#if !$accessGranted}
-    <div class="pwinput">
-      <label for="password">{$keys.Password[$lang][0]}:</label>
-      <input type="password" bind:value={inputpassword} id="password" />
-      <button onclick={checkPassword}>{$keys.Password[$lang][1]}</button>
-    </div>
-  {:else if $accessGranted && !lesson_topic}
-    <div class="access">
-      {$keys.Solution[$lang].notice}
-      <button type="button" class="logout" onclick={logout}
-        ><img src="/right-from-bracket-solid.svg" alt="logout" /></button
+  <div>
+    {#if $teacher_authenticated}
+      <span>{$keys["Action"][$lang]["info"]}</span>
+      <button
+        class:selected={$edit_mode === "create"}
+        onclick={() => ($edit_mode = "create")}
+        >{$keys["Action"][$lang]["create"]}</button
       >
+      <button
+        class:selected={$edit_mode === "edit"}
+        onclick={() => ($edit_mode = "edit")}
+        >{$keys["Action"][$lang]["edit"]}</button
+      >
+      <button
+        class:selected={$edit_mode === undefined}
+        onclick={() => ($edit_mode = undefined)}
+        >{$keys["Action"][$lang]["navigate"]}</button
+      >
+    {/if}
+  </div>
+  <div>
+    {#if $teacher_authenticated}
+      {$keys.Login[$lang].logged_in_as_teacher}
+    {:else if $parent_authenticated}
+      {$keys.Login[$lang].logged_in_as_parent}
+    {/if}
+    <a href="/{$lang}/auth">
+      {#if $teacher_authenticated || $teacher_authenticated}
+        <div class="fa_container">
+          <FontAwesomeIcon icon={faUser} style="width: 100%; height: 100%"></FontAwesomeIcon>
+        </div>
+      {:else}
+        <div class="fa_container">
+          <FontAwesomeIcon icon={faUserLock} style="width: 100%; height: 100%"></FontAwesomeIcon>
+        </div>
+      {/if}
+    </a>
+  </div>
+
+  <!-- Eingabefeld und Schaltfläche zur Passwortprüfung -->
+  {#if $parent_authenticated || $teacher_authenticated}
+    <div class="access">
+      <button type="button" class="logout" onclick={logout}>
+        <div class="fa_container">
+          <FontAwesomeIcon icon={faArrowRightFromBracket} style="width: 100%; height: 100%"></FontAwesomeIcon>
+        </div>
+      </button>
     </div>
   {/if}
 
@@ -163,6 +165,13 @@
 </div>
 
 <style>
+  button.selected {
+    background-color: gray;
+  }
+  div.fa_container {
+    height: 1.5em;
+    width: 1.5em;
+  }
   div.area1 {
     padding: 2em 0;
     border-bottom: 0.125em solid black;
@@ -179,6 +188,7 @@
     height: min-content;
     margin-left: 0.5em;
   }
+
   img {
     display: inline-block;
     vertical-align: middle;

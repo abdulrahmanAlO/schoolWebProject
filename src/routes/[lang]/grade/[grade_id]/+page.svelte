@@ -5,6 +5,7 @@
   } from "$lib/components/EdublockList.svelte";
   import StringContent from "$lib/components/forms/StringContentEdit.svelte";
   import SubjectForm from "$lib/components/forms/Subject.svelte";
+  import type { load_subjects_from_grade } from "$lib/server/api.js";
   import { edit_mode } from "$lib/stores/Authentification.svelte";
   import { lang } from "$lib/stores/lang.svelte";
   import { window_width } from "$lib/stores/window.store.js";
@@ -16,7 +17,8 @@
       else return "";
     })
   );
-  let edit_subject_name_id: number | undefined = $state(undefined);
+  let edit_subject: load_subjects_from_grade[number] | undefined = $state();
+  let edit_subject_name_id = $derived(edit_subject?.name?.id)
   function changeWindow(arg: string | number) {
     goto(`/${data.lang}/grade/${data.grade.id}/subject/${arg}`);
   }
@@ -24,6 +26,7 @@
 
   function reload() {
     invalidate("/api/grade");
+    edit_subject = undefined
   }
 
   function editGrade(arg: string | number) {
@@ -31,12 +34,12 @@
       throw "There should always exist a subject at this point";
     }
 
-    edit_subject_name_id = data.subjects.find((subject) => {
+    edit_subject = data.subjects.find((subject) => {
       if (!subject.name) {
         throw "There should always exist a subject at this point";
       }
       return subject.id == arg; // the combo of subject_id and name.de and name.en is unique on a database level
-    })?.name?.id;
+    });
   }
 
   let display_subject_form = $state(false);
@@ -51,6 +54,8 @@
     } else {
       clickAction = changeWindow;
     }
+    display_subject_form = false;
+    edit_subject = undefined;
   });
 
   let calc_width = $state(0);
@@ -82,9 +87,11 @@
 {#if $edit_mode == "create" && display_subject_form}
   <SubjectForm notify={reload} grade_id={data.grade.id} bind:width={calc_width}
   ></SubjectForm>
-{:else if $edit_mode == "edit" && edit_subject_name_id}
+{:else if $edit_mode == "edit" && edit_subject && edit_subject_name_id}
   <StringContent
     notify={reload}
+    parent_id={edit_subject.id}
+    parent_string="subject"
     string_content_id={edit_subject_name_id}
     bind:width={calc_width}
   ></StringContent>

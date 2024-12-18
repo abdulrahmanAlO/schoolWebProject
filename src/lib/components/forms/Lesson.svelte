@@ -1,6 +1,6 @@
 <script lang="ts">
   import { type Prisma } from "@prisma/client";
-  import SubmitButton from "./SubmitButton.svelte";
+  import SubmitButton from "./Buttons/Submit.svelte";
   import { fly } from "svelte/transition";
   import { onDestroy } from "svelte";
   type LessonCreate = Prisma.LessonCreateInput;
@@ -41,7 +41,6 @@
     if (notify) {
       notify();
     }
-    console.log(res);
   }
   onDestroy(()=>width=0)
 

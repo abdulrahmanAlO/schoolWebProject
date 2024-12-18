@@ -17,15 +17,16 @@ export const POST: RequestHandler = async ({ request, fetch }) => {
   let req_to_load: load_lesson_req = {lang: req.lang, id: req.lesson_id}
 
   let lesson: load_lesson = await fetch("/api/lesson", {method: "PUT", body: JSON.stringify(req_to_load)}).then(r=>r.json())
+  let solutions: number[][] | undefined
   if (req.solved) {
-
+    solutions = mapAssignmentSolutions(lesson);
   }
 
   await mkdir("generated").catch((e) => {});
   let write_promise = fs.createWriteStream("generated/_.pdf")
   let doc = new PDFDocument();
   doc.pipe(write_promise);
-  generateLecture(doc, lesson, req.lang, mapAssignmentSolutions(lesson));
+  generateLecture(doc, lesson, req.lang, solutions);
   doc.end();
   return new Promise((res, rej)=> {
     write_promise.on("close",async ()=> {
@@ -58,7 +59,7 @@ function generateLecture(
     add_paragraph(doc, k.Example[lang], lesson.Example[lang])
   }
   if (lesson.formula) {
-    add_paragraph(doc, k.Example[lang], lesson.formula)
+    add_paragraph(doc, k.Example[lang], lesson.formula[lang])
   }
   add_paragraph(doc, k.Assignments[lang].title)
   for (let i = 0; i < lesson.Assignments.length; i++) {
