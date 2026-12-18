@@ -100,3 +100,5 @@ Die Sprache lässt sich auch über die "URI" im Browser einstellen. Kurz im Deta
 
 Alle Texte werden von der Website auf englisch und deutsch bedient.# schoolWebProject
 # schoolWebProject
+# schoolWebProject
+# schoolWebProject
